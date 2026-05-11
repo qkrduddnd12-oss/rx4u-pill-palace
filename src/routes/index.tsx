@@ -201,6 +201,76 @@ function Home() {
           </div>
         </section>
 
+        {/* Filter Section */}
+        <section id="filter" className="mt-10 rounded-[2.5rem] bg-card p-8 shadow-card md:p-12">
+          <div className="mb-8 flex flex-col gap-2 text-center">
+            <div className="mx-auto flex items-center gap-2 text-primary">
+              <Filter className="h-5 w-5" />
+              <span className="text-sm font-semibold uppercase tracking-wider">조건으로 찾기</span>
+            </div>
+            <h2 className="text-3xl font-bold md:text-4xl">모양·색상·크기로 알약 검색</h2>
+            <p className="text-muted-foreground">사진이 없어도 외형 정보만으로 알약을 찾아볼 수 있어요</p>
+          </div>
+
+          <div className="mb-6 flex items-center gap-3 rounded-2xl bg-muted/40 p-3">
+            <Search className="ml-2 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="약 이름, 각인, 효능으로 검색"
+              className="border-0 bg-transparent shadow-none focus-visible:ring-0"
+            />
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-4">
+            <FilterGroup label="모양" options={SHAPES as readonly string[]} value={shape} onChange={setShape} />
+            <FilterGroup label="색상" options={COLORS as readonly string[]} value={color} onChange={setColor} swatches={COLOR_SWATCH} />
+            <FilterGroup label="크기" options={SIZES as readonly string[]} value={size} onChange={setSize} />
+            <FilterGroup label="종류" options={TYPES as readonly string[]} value={pillType} onChange={setPillType} />
+          </div>
+
+          <div className="mt-6 flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">
+              총 <span className="font-semibold text-foreground">{filtered.length}</span>개의 결과
+            </p>
+            <Button variant="ghost" size="sm" onClick={resetFilters} className="rounded-full">
+              <X className="mr-1 h-3.5 w-3.5" /> 필터 초기화
+            </Button>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.length === 0 && (
+              <div className="col-span-full rounded-3xl bg-muted/40 p-10 text-center text-muted-foreground">
+                조건에 맞는 알약을 찾지 못했어요. 필터를 조정해 보세요.
+              </div>
+            )}
+            {filtered.map((p) => (
+              <div key={p.name} className="group rounded-3xl bg-gradient-to-br from-card to-muted/40 p-5 shadow-card transition hover:-translate-y-1">
+                <div className="mb-4 flex items-center gap-3">
+                  <div
+                    className="h-12 w-12 rounded-2xl shadow-soft"
+                    style={{
+                      background: `linear-gradient(135deg, ${COLOR_SWATCH[p.color]}, white)`,
+                    }}
+                  />
+                  <div>
+                    <h3 className="font-bold leading-tight">{p.name}</h3>
+                    <p className="text-xs text-muted-foreground">각인: {p.imprint}</p>
+                  </div>
+                </div>
+                <p className="mb-3 text-sm text-foreground/80">{p.use}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[p.shape, p.color, p.size, p.type].map((t) => (
+                    <span key={t} className="rounded-full bg-accent/60 px-2.5 py-0.5 text-xs text-accent-foreground">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
         {/* Scan Section */}
         <section id="scan" className="mt-10 rounded-[2.5rem] bg-card p-8 shadow-card md:p-12">
           <div className="mb-8 text-center">
