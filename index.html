@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RX4U — 알약 이미지 인식 서비스</title>
+  <meta name="description" content="RX4U는 알약 사진 한 장으로 약물 정보를 빠르게 알려주는 AI 알약 인식 서비스입니다.">
+  <meta property="og:title" content="RX4U — 알약 이미지 인식">
+  <meta property="og:description" content="사진으로 알약을 식별하세요. 빠르고 안전하게.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --radius: 1rem;
+      --background: oklch(0.985 0.012 95);
+      --foreground: oklch(0.32 0.04 280);
+      --card: oklch(1 0 0);
+      --primary: oklch(0.78 0.11 350);
+      --primary-foreground: oklch(0.25 0.04 340);
+      --muted: oklch(0.96 0.02 90);
+      --muted-foreground: oklch(0.55 0.03 280);
+      --accent: oklch(0.88 0.09 160);
+      --accent-foreground: oklch(0.28 0.06 180);
+      --border: oklch(0.92 0.02 320);
+      --mint: oklch(0.9 0.08 165);
+      --peach: oklch(0.88 0.09 50);
+      --lavender: oklch(0.85 0.08 300);
+      --sky: oklch(0.9 0.07 230);
+      --shadow-soft: 0 20px 60px -25px color-mix(in oklab, var(--primary) 45%, transparent);
+      --shadow-card: 0 10px 40px -20px oklch(0.6 0.05 280 / 0.25);
+    }
+
+    body {
+      background-color: var(--background);
+      color: var(--foreground);
+      font-family: "Quicksand", "Noto Sans KR", system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 15% 20%, oklch(0.94 0.07 350 / 0.55), transparent 50%),
+        radial-gradient(circle at 85% 15%, oklch(0.93 0.07 200 / 0.55), transparent 55%),
+        radial-gradient(circle at 70% 85%, oklch(0.93 0.07 160 / 0.45), transparent 50%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3 { font-family: "Quicksand", "Noto Sans KR", system-ui, sans-serif; letter-spacing: -0.02em; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+    input { font-family: inherit; font-size: inherit; }
+
+    /* ── Header ── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    .logo { display: flex; align-items: center; gap: 0.5rem; }
+
+    .logo-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 2.5rem; height: 2.5rem;
+      border-radius: 0.75rem;
+      background-image: linear-gradient(135deg, var(--peach), var(--lavender));
+      box-shadow: var(--shadow-soft);
+    }
+    .logo-icon svg { width: 1.25rem; height: 1.25rem; color: var(--primary-foreground); }
+
+    .logo-text { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.025em; }
+
+    nav { display: none; gap: 2rem; font-size: 0.875rem; color: var(--muted-foreground); }
+    @media (min-width: 768px) { nav { display: flex; } }
+    nav a:hover { color: var(--foreground); }
+
+    /* ── Main ── */
+    main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    /* ── Hero ── */
+    .hero { display: grid; gap: 2.5rem; padding: 3rem 0; }
+    @media (min-width: 768px) { .hero { grid-template-columns: 1fr 1fr; padding: 5rem 0; } }
+
+    .hero-content { display: flex; flex-direction: column; justify-content: center; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      border-radius: 9999px;
+      background-color: var(--accent);
+      padding: 0.375rem 1rem;
+      font-size: 0.875rem; font-weight: 500;
+      color: var(--accent-foreground);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 1.25rem; width: fit-content;
+    }
+    .badge svg { width: 1rem; height: 1rem; }
+
+    h1 { font-size: 3rem; font-weight: 700; line-height: 1.15; }
+    @media (min-width: 768px) { h1 { font-size: 3.75rem; } }
+
+    .gradient-text {
+      background: linear-gradient(to right, var(--primary), oklch(0.78 0.1 300), oklch(0.78 0.1 200));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .hero-desc { margin-top: 1.25rem; max-width: 28rem; font-size: 1.125rem; color: var(--muted-foreground); line-height: 1.6; }
+
+    .btn-row { display: flex; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+      border-radius: 9999px; padding: 0.75rem 1.75rem;
+      font-size: 1rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; transition: all 0.15s; text-decoration: none; border: none;
+    }
+    .btn svg { width: 1rem; height: 1rem; flex-shrink: 0; }
+
+    .btn-primary { background-color: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-soft); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-outline { background-color: transparent; color: var(--foreground); border: 1.5px solid var(--border); }
+    .btn-outline:hover { background-color: var(--muted); }
+
+    .btn-ghost { background: transparent; font-size: 0.875rem; font-weight: 500; padding: 0.375rem 0.875rem; border-radius: 9999px; }
+    .btn-ghost:hover { background-color: var(--muted); }
+
+    .btn-lg { padding: 0.875rem 2rem; }
+    .btn-full { width: 100%; margin-top: 1rem; }
+
+    /* ── Hero visual ── */
+    .hero-visual { position: relative; }
+
+    .hero-visual-bg {
+      position: absolute; inset: 0; z-index: -1;
+      border-radius: 3rem;
+      background: linear-gradient(135deg,
+        oklch(0.94 0.06 350) 0%, oklch(0.93 0.06 280) 35%,
+        oklch(0.93 0.07 200) 70%, oklch(0.94 0.07 160) 100%);
+      filter: blur(2rem); opacity: 0.7;
+    }
+
+    .glass {
+      background: color-mix(in oklab, white 70%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-radius: 2.5rem; padding: 2rem; box-shadow: var(--shadow-soft);
+    }
+
+    .pill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+
+    .pill-square {
+      aspect-ratio: 1; border-radius: 1.5rem;
+      box-shadow: var(--shadow-card); transition: transform 0.2s;
+    }
+    .pill-square:hover { transform: translateY(-4px); }
+
+    .pill-grid-caption { margin-top: 1.5rem; text-align: center; font-size: 0.875rem; color: var(--muted-foreground); }
+
+    /* ── Section card ── */
+    .section-card {
+      margin-top: 2.5rem; border-radius: 2.5rem;
+      background-color: var(--card); padding: 2rem; box-shadow: var(--shadow-card);
+    }
+    @media (min-width: 768px) { .section-card { padding: 3rem; } }
+
+    .section-header { margin-bottom: 2rem; text-align: center; display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .section-label {
+      display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+      color: var(--primary); font-size: 0.75rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+    }
+    .section-label svg { width: 1.25rem; height: 1.25rem; }
+
+    h2 { font-size: 1.875rem; font-weight: 700; }
+    @media (min-width: 768px) { h2 { font-size: 2.25rem; } }
+    .section-desc { color: var(--muted-foreground); }
+
+    /* ── Filter section ── */
+    .search-bar {
+      display: flex; align-items: center; gap: 0.75rem;
+      border-radius: 1rem; background-color: oklch(0.96 0.02 90 / 0.4);
+      padding: 0.75rem; margin-bottom: 1.5rem;
+    }
+    .search-bar svg { width: 1rem; height: 1rem; color: var(--muted-foreground); margin-left: 0.5rem; flex-shrink: 0; }
+
+    .search-input {
+      border: none; background: transparent; outline: none;
+      flex: 1; font-size: 0.875rem; color: var(--foreground);
+    }
+    .search-input::placeholder { color: var(--muted-foreground); }
+
+    .filter-groups { display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .filter-groups { grid-template-columns: repeat(4, 1fr); } }
+
+    .filter-group-label { font-size: 0.875rem; font-weight: 600; color: oklch(0.32 0.04 280 / 0.8); margin-bottom: 0.5rem; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 0.375rem;
+      border-radius: 9999px; padding: 0.375rem 0.75rem;
+      font-size: 0.75rem; font-weight: 500; transition: all 0.15s;
+      background-color: oklch(0.96 0.02 90 / 0.6);
+      color: oklch(0.32 0.04 280 / 0.7);
+      border: none; cursor: pointer; font-family: inherit;
+    }
+    .filter-btn:hover { background-color: var(--muted); }
+    .filter-btn.active { background-color: var(--primary); color: var(--primary-foreground); box-shadow: var(--shadow-soft); }
+
+    .swatch {
+      width: 0.75rem; height: 0.75rem; border-radius: 9999px;
+      border: 1px solid oklch(0.92 0.02 320 / 0.5);
+      display: inline-block; flex-shrink: 0;
+    }
+
+    .filter-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
+    .filter-count { font-size: 0.875rem; color: var(--muted-foreground); }
+    .filter-count strong { color: var(--foreground); }
+
+    /* ── Pill cards ── */
+    .pill-cards { display: grid; gap: 1rem; margin-top: 1.5rem; }
+    @media (min-width: 640px) { .pill-cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .pill-cards { grid-template-columns: repeat(3, 1fr); } }
+
+    .pill-card {
+      border-radius: 1.5rem;
+      background: linear-gradient(to bottom right, var(--card), oklch(0.96 0.02 90 / 0.4));
+      padding: 1.25rem; box-shadow: var(--shadow-card); transition: transform 0.2s;
+    }
+    .pill-card:hover { transform: translateY(-4px); }
+
+    .pill-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+
+    .pill-color-dot { width: 3rem; height: 3rem; border-radius: 0.75rem; flex-shrink: 0; box-shadow: var(--shadow-soft); }
+
+    .pill-card-name { font-weight: 700; line-height: 1.3; }
+    .pill-card-imprint { font-size: 0.75rem; color: var(--muted-foreground); }
+    .pill-card-use { font-size: 0.875rem; color: oklch(0.32 0.04 280 / 0.8); margin-bottom: 0.75rem; }
+    .pill-tags { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+
+    .pill-tag {
+      border-radius: 9999px; background-color: oklch(0.88 0.09 160 / 0.6);
+      padding: 0.125rem 0.625rem; font-size: 0.75rem; color: var(--accent-foreground);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1; border-radius: 1.5rem;
+      background-color: oklch(0.96 0.02 90 / 0.4);
+      padding: 2.5rem; text-align: center; color: var(--muted-foreground);
+    }
+
+    /* ── Scan section ── */
+    .scan-grid { display: grid; gap: 2rem; }
+    @media (min-width: 768px) { .scan-grid { grid-template-columns: 1fr 1fr; } }
+
+    .upload-area {
+      aspect-ratio: 1; width: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.75rem;
+      border-radius: 1.5rem; border: 2px dashed var(--border);
+      background-color: oklch(0.96 0.02 90 / 0.4);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .upload-area:hover { border-color: var(--primary); background-color: var(--muted); }
+
+    .upload-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 4rem; height: 4rem; border-radius: 1rem;
+      background-image: linear-gradient(135deg, var(--peach), var(--lavender));
+      box-shadow: var(--shadow-soft);
+    }
+    .upload-icon svg { width: 1.75rem; height: 1.75rem; color: var(--primary-foreground); }
+
+    .upload-text { font-weight: 500; }
+    .upload-hint { font-size: 0.875rem; color: var(--muted-foreground); }
+
+    .preview-container {
+      position: relative; aspect-ratio: 1; overflow: hidden;
+      border-radius: 1.5rem; box-shadow: var(--shadow-card); display: none;
+    }
+    .preview-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .remove-btn {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      display: flex; align-items: center; justify-content: center;
+      width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+      background-color: oklch(1 0 0 / 0.9); box-shadow: var(--shadow-card);
+      backdrop-filter: blur(4px); cursor: pointer; border: none; transition: background-color 0.15s;
+    }
+    .remove-btn:hover { background-color: white; }
+    .remove-btn svg { width: 1rem; height: 1rem; }
+
+    /* ── Result panel ── */
+    .result-panel { border-radius: 1.5rem; background-color: oklch(0.96 0.02 90 / 0.4); padding: 1.5rem; }
+
+    .result-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 600; margin-bottom: 0.75rem; }
+    .result-title svg { width: 1.25rem; height: 1.25rem; color: var(--primary); }
+
+    .result-hint { font-size: 0.875rem; color: var(--muted-foreground); }
+
+    .result-loading { display: none; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+    .result-loading svg { width: 1rem; height: 1rem; }
+
+    .result-text { display: none; font-size: 0.875rem; white-space: pre-wrap; line-height: 1.6; color: var(--foreground); }
+
+    .disclaimer {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      border-radius: 1rem; background-color: oklch(0.88 0.09 160 / 0.6);
+      padding: 1rem; font-size: 0.75rem; color: var(--accent-foreground); margin-top: 1.5rem;
+    }
+    .disclaimer svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.125rem; }
+
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .spin { animation: spin 1s linear infinite; display: inline-block; }
+
+    /* ── Features ── */
+    .features { margin-top: 5rem; display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .features { grid-template-columns: repeat(3, 1fr); } }
+
+    .feature-card {
+      border-radius: 1.5rem; background-color: var(--card);
+      padding: 1.5rem; box-shadow: var(--shadow-card); transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+
+    .feature-icon {
+      display: flex; align-items: center; justify-content: center;
+      width: 3rem; height: 3rem; border-radius: 1rem;
+      background-image: linear-gradient(135deg, var(--peach), var(--lavender));
+      box-shadow: var(--shadow-soft); margin-bottom: 1rem;
+    }
+    .feature-icon svg { width: 1.25rem; height: 1.25rem; color: var(--primary-foreground); }
+    .feature-title { font-size: 1.125rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .feature-desc { font-size: 0.875rem; color: var(--muted-foreground); }
+
+    /* ── How to ── */
+    .how-section { margin-top: 5rem; }
+    .how-section > h2 { text-align: center; margin-bottom: 2rem; }
+
+    .how-grid { display: grid; gap: 1.5rem; }
+    @media (min-width: 768px) { .how-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .how-card {
+      position: relative; overflow: hidden; border-radius: 1.5rem;
+      background: linear-gradient(135deg,
+        oklch(0.94 0.06 350) 0%, oklch(0.93 0.06 280) 35%,
+        oklch(0.93 0.07 200) 70%, oklch(0.94 0.07 160) 100%);
+      padding: 1.5rem; box-shadow: var(--shadow-card);
+    }
+    .how-number { font-size: 3rem; font-weight: 900; color: rgba(255,255,255,0.7); }
+    .how-title { margin-top: 0.75rem; font-size: 1.125rem; font-weight: 700; }
+    .how-desc { margin-top: 0.25rem; font-size: 0.875rem; color: oklch(0.32 0.04 280 / 0.7); }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid oklch(0.92 0.02 320 / 0.6);
+      padding: 2rem; text-align: center;
+      font-size: 0.875rem; color: var(--muted-foreground);
+    }
+
+    /* ── Toast ── */
+    .toast-container {
+      position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
+      z-index: 9999; display: flex; flex-direction: column; gap: 0.5rem;
+      pointer-events: none;
+    }
+    .toast {
+      display: flex; align-items: center; gap: 0.75rem;
+      border-radius: 0.75rem; padding: 0.75rem 1.25rem;
+      font-size: 0.875rem; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+      pointer-events: all; animation: slideDown 0.3s ease; white-space: nowrap;
+    }
+    .toast-error { background: oklch(0.74 0.15 25); color: white; }
+    .toast-success { background: oklch(0.5 0.15 150); color: white; }
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon"><i data-lucide="pill"></i></div>
+      <span class="logo-text">RX4U</span>
+    </div>
+    <nav>
+      <a href="#features">기능</a>
+      <a href="#how">이용방법</a>
+      <a href="#filter">조건 검색</a>
+      <a href="#scan">알약 검색</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">
+          <i data-lucide="sparkles"></i>
+          AI 기반 알약 식별
+        </span>
+        <h1>
+          사진 한 장으로<br>
+          <span class="gradient-text">알약을 알아내세요</span>
+        </h1>
+        <p class="hero-desc">
+          RX4U는 알약의 색상, 모양, 각인을 분석해 약물 정보를 친절하게 알려드립니다.
+          안전한 복약을 위한 첫 걸음이에요.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})">
+            지금 검색하기
+          </button>
+          <button class="btn btn-outline btn-lg">서비스 소개</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-visual-bg"></div>
+        <div class="glass">
+          <div class="pill-grid">
+            <div class="pill-square" style="background:linear-gradient(135deg,oklch(0.88 0.09 50),white)" title="캡슐"></div>
+            <div class="pill-square" style="background:linear-gradient(135deg,oklch(0.85 0.08 300),white)" title="정제"></div>
+            <div class="pill-square" style="background:linear-gradient(135deg,oklch(0.9 0.08 165),white)" title="당의정"></div>
+            <div class="pill-square" style="background:linear-gradient(135deg,oklch(0.9 0.07 230),white)" title="장용정"></div>
+            <div class="pill-square" style="background:linear-gradient(135deg,oklch(0.88 0.09 50),white)" title="서방정"></div>
+            <div class="pill-square" style="background:linear-gradient(135deg,oklch(0.85 0.08 300),white)" title="필름코팅"></div>
+          </div>
+          <p class="pill-grid-caption">다양한 형태의 알약을 인식할 수 있어요</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section id="filter" class="section-card">
+      <div class="section-header">
+        <div class="section-label">
+          <i data-lucide="filter"></i>
+          조건으로 찾기
+        </div>
+        <h2>모양·색상·크기로 알약 검색</h2>
+        <p class="section-desc">사진이 없어도 외형 정보만으로 알약을 찾아볼 수 있어요</p>
+      </div>
+
+      <div class="search-bar">
+        <i data-lucide="search"></i>
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="약 이름, 각인, 효능으로 검색"
+          oninput="applyFilters()"
+        >
+      </div>
+
+      <div class="filter-groups">
+        <div>
+          <p class="filter-group-label">모양</p>
+          <div class="filter-buttons">
+            <button class="filter-btn" onclick="toggleFilter('shape','원형',this)">원형</button>
+            <button class="filter-btn" onclick="toggleFilter('shape','타원형',this)">타원형</button>
+            <button class="filter-btn" onclick="toggleFilter('shape','장방형',this)">장방형</button>
+            <button class="filter-btn" onclick="toggleFilter('shape','캡슐',this)">캡슐</button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-group-label">색상</p>
+          <div class="filter-buttons">
+            <button class="filter-btn" onclick="toggleFilter('color','흰색',this)">
+              <span class="swatch" style="background:oklch(0.98 0 0)"></span>흰색
+            </button>
+            <button class="filter-btn" onclick="toggleFilter('color','노란색',this)">
+              <span class="swatch" style="background:oklch(0.88 0.09 50)"></span>노란색
+            </button>
+            <button class="filter-btn" onclick="toggleFilter('color','분홍색',this)">
+              <span class="swatch" style="background:oklch(0.88 0.07 10)"></span>분홍색
+            </button>
+            <button class="filter-btn" onclick="toggleFilter('color','파란색',this)">
+              <span class="swatch" style="background:oklch(0.9 0.07 230)"></span>파란색
+            </button>
+            <button class="filter-btn" onclick="toggleFilter('color','주황색',this)">
+              <span class="swatch" style="background:oklch(0.85 0.1 50)"></span>주황색
+            </button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-group-label">크기</p>
+          <div class="filter-buttons">
+            <button class="filter-btn" onclick="toggleFilter('size','소',this)">소</button>
+            <button class="filter-btn" onclick="toggleFilter('size','중',this)">중</button>
+            <button class="filter-btn" onclick="toggleFilter('size','대',this)">대</button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-group-label">종류</p>
+          <div class="filter-buttons">
+            <button class="filter-btn" onclick="toggleFilter('type','정제',this)">정제</button>
+            <button class="filter-btn" onclick="toggleFilter('type','캡슐',this)">캡슐</button>
+            <button class="filter-btn" onclick="toggleFilter('type','당의정',this)">당의정</button>
+            <button class="filter-btn" onclick="toggleFilter('type','필름코팅',this)">필름코팅</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <p class="filter-count">총 <strong id="resultCount">12</strong>개의 결과</p>
+        <button class="btn btn-ghost" onclick="resetFilters()">
+          <i data-lucide="x"></i> 필터 초기화
+        </button>
+      </div>
+
+      <div class="pill-cards" id="pillCards"></div>
+    </section>
+
+    <!-- Scan Section -->
+    <section id="scan" class="section-card">
+      <div class="section-header">
+        <h2>알약 이미지 업로드</h2>
+        <p class="section-desc">알약 사진을 올리면 AI가 즉시 분석해 드려요</p>
+      </div>
+
+      <div class="scan-grid">
+        <div>
+          <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileChange(event)">
+
+          <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon"><i data-lucide="upload"></i></div>
+            <p class="upload-text">클릭하여 이미지 선택</p>
+            <p class="upload-hint">PNG · JPG · WEBP</p>
+          </div>
+
+          <div class="preview-container" id="previewContainer">
+            <img id="previewImg" src="" alt="알약 미리보기">
+            <button class="remove-btn" onclick="removeImage()" aria-label="이미지 제거">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-full" id="analyzeBtn" onclick="onAnalyze()" disabled>
+            <i data-lucide="scan-search"></i>
+            알약 분석하기
+          </button>
+        </div>
+
+        <div class="result-panel">
+          <h3 class="result-title">
+            <i data-lucide="sparkles"></i>
+            분석 결과
+          </h3>
+          <p class="result-hint" id="resultHint">이미지를 업로드하고 "알약 분석하기" 버튼을 눌러 주세요.</p>
+          <div class="result-loading" id="resultLoading">
+            <i data-lucide="loader-2" class="spin"></i>
+            AI가 알약을 살펴보는 중이에요...
+          </div>
+          <div class="result-text" id="resultText"></div>
+          <div class="disclaimer">
+            <i data-lucide="shield-check"></i>
+            <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="features">
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="scan-search"></i></div>
+        <h3 class="feature-title">정확한 인식</h3>
+        <p class="feature-desc">색상·모양·각인까지 종합 분석합니다.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="sparkles"></i></div>
+        <h3 class="feature-title">친절한 설명</h3>
+        <p class="feature-desc">용도와 주의사항을 쉽게 안내해요.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+        <h3 class="feature-title">안전 우선</h3>
+        <p class="feature-desc">전문가 상담을 항상 함께 권장합니다.</p>
+      </div>
+    </section>
+
+    <!-- How To -->
+    <section id="how" class="how-section">
+      <h2>이용 방법</h2>
+      <div class="how-grid">
+        <div class="how-card">
+          <div class="how-number">01</div>
+          <h3 class="how-title">사진 촬영</h3>
+          <p class="how-desc">알약을 밝은 곳에서 또렷하게 촬영하세요.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-number">02</div>
+          <h3 class="how-title">이미지 업로드</h3>
+          <p class="how-desc">RX4U에 사진을 업로드합니다.</p>
+        </div>
+        <div class="how-card">
+          <div class="how-number">03</div>
+          <h3 class="how-title">결과 확인</h3>
+          <p class="how-desc">AI가 분석한 알약 정보를 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© 2026 RX4U · 알약 이미지 인식 서비스</footer>
+
+  <script>
+    lucide.createIcons();
+
+    // ── 데이터 ──────────────────────────────────────────────────────────────
+    const PILL_DB = [
+      { name: "타이레놀 500mg",   shape: "장방형", color: "흰색",   size: "중", type: "필름코팅", imprint: "TYLENOL 500", use: "해열·진통" },
+      { name: "애드빌 200mg",     shape: "타원형", color: "주황색", size: "소", type: "당의정",   imprint: "ADVIL",       use: "소염·진통" },
+      { name: "아스피린 100mg",   shape: "원형",   color: "흰색",   size: "소", type: "정제",     imprint: "BAYER",       use: "혈전 예방" },
+      { name: "오메프라졸 20mg",  shape: "캡슐",   color: "분홍색", size: "중", type: "캡슐",     imprint: "OME 20",      use: "위산 분비 억제" },
+      { name: "세트리진 10mg",    shape: "타원형", color: "흰색",   size: "소", type: "필름코팅", imprint: "C 10",        use: "알레르기" },
+      { name: "메트포르민 500mg", shape: "원형",   color: "흰색",   size: "중", type: "필름코팅", imprint: "M 500",       use: "당뇨 관리" },
+      { name: "암로디핀 5mg",     shape: "원형",   color: "노란색", size: "소", type: "정제",     imprint: "AML 5",       use: "고혈압" },
+      { name: "비타민D 1000IU",   shape: "캡슐",   color: "노란색", size: "소", type: "캡슐",     imprint: "VD",          use: "영양 보충" },
+      { name: "아목시실린 500mg", shape: "캡슐",   color: "파란색", size: "대", type: "캡슐",     imprint: "AMOX 500",    use: "항생제" },
+      { name: "로라타딘 10mg",    shape: "원형",   color: "분홍색", size: "소", type: "당의정",   imprint: "L 10",        use: "알레르기" },
+      { name: "로수바스타틴 10mg",shape: "원형",   color: "분홍색", size: "소", type: "필름코팅", imprint: "RSV 10",      use: "콜레스테롤" },
+      { name: "이부프로펜 400mg", shape: "장방형", color: "주황색", size: "중", type: "필름코팅", imprint: "IBU 400",     use: "소염·진통" },
+    ];
+
+    const COLOR_SWATCH = {
+      "흰색":   "oklch(0.98 0 0)",
+      "노란색": "oklch(0.88 0.09 50)",
+      "분홍색": "oklch(0.88 0.07 10)",
+      "파란색": "oklch(0.9 0.07 230)",
+      "주황색": "oklch(0.85 0.1 50)",
+    };
+
+    // ── 필터 상태 ──────────────────────────────────────────────────────────
+    const filters = { shape: null, color: null, size: null, type: null };
+    let imagePreview = null;
+
+    function toggleFilter(type, value, btn) {
+      if (filters[type] === value) {
+        filters[type] = null;
+        btn.classList.remove('active');
+      } else {
+        btn.closest('.filter-buttons').querySelectorAll('.filter-btn')
+           .forEach(b => b.classList.remove('active'));
+        filters[type] = value;
+        btn.classList.add('active');
+      }
+      applyFilters();
+    }
+
+    function resetFilters() {
+      Object.keys(filters).forEach(k => filters[k] = null);
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('searchInput').value = '';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const filtered = PILL_DB.filter(p => {
+        if (filters.shape && p.shape !== filters.shape) return false;
+        if (filters.color && p.color !== filters.color) return false;
+        if (filters.size  && p.size  !== filters.size)  return false;
+        if (filters.type  && p.type  !== filters.type)  return false;
+        if (query && !(`${p.name} ${p.imprint} ${p.use}`).toLowerCase().includes(query)) return false;
+        return true;
+      });
+      renderPillCards(filtered);
+    }
+
+    function renderPillCards(pills) {
+      document.getElementById('resultCount').textContent = pills.length;
+      const container = document.getElementById('pillCards');
+
+      if (pills.length === 0) {
+        container.innerHTML = '<div class="empty-state">조건에 맞는 알약을 찾지 못했어요. 필터를 조정해 보세요.</div>';
+        return;
+      }
+
+      container.innerHTML = pills.map(p => `
+        <div class="pill-card">
+          <div class="pill-card-header">
+            <div class="pill-color-dot" style="background:linear-gradient(135deg,${COLOR_SWATCH[p.color]},white)"></div>
+            <div>
+              <div class="pill-card-name">${p.name}</div>
+              <div class="pill-card-imprint">각인: ${p.imprint}</div>
+            </div>
+          </div>
+          <div class="pill-card-use">${p.use}</div>
+          <div class="pill-tags">
+            ${[p.shape, p.color, p.size, p.type].map(t => `<span class="pill-tag">${t}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── 이미지 업로드 ───────────────────────────────────────────────────────
+    function handleFileChange(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('이미지 파일을 업로드해 주세요', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        imagePreview = reader.result;
+        document.getElementById('uploadArea').style.display = 'none';
+        document.getElementById('previewContainer').style.display = 'block';
+        document.getElementById('previewImg').src = imagePreview;
+        document.getElementById('analyzeBtn').disabled = false;
+        document.getElementById('resultHint').style.display = 'block';
+        document.getElementById('resultText').style.display = 'none';
+        lucide.createIcons();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeImage() {
+      imagePreview = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('uploadArea').style.display = 'flex';
+      document.getElementById('previewContainer').style.display = 'none';
+      document.getElementById('analyzeBtn').disabled = true;
+      document.getElementById('resultText').style.display = 'none';
+      document.getElementById('resultHint').style.display = 'block';
+    }
+
+    // ── AI 분석 ────────────────────────────────────────────────────────────
+    async function onAnalyze() {
+      if (!imagePreview) return;
+
+      const btn = document.getElementById('analyzeBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> 분석 중...';
+      lucide.createIcons();
+
+      document.getElementById('resultHint').style.display = 'none';
+      document.getElementById('resultText').style.display = 'none';
+      document.getElementById('resultLoading').style.display = 'flex';
+
+      try {
+        const res = await fetch('/api/recognize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: imagePreview }),
+        });
+
+        if (!res.ok) {
+          const msg = await res.text();
+          if (res.status === 429) showToast('요청이 많습니다. 잠시 후 다시 시도해 주세요.', 'error');
+          else if (res.status === 402) showToast('크레딧이 소진되었습니다. 워크스페이스에 크레딧을 추가해 주세요.', 'error');
+          else showToast(msg || '분석에 실패했습니다', 'error');
+          return;
+        }
+
+        const data = await res.json();
+        const resultEl = document.getElementById('resultText');
+        resultEl.textContent = data.result;
+        resultEl.style.display = 'block';
+      } catch {
+        showToast('네트워크 오류가 발생했습니다', 'error');
+      } finally {
+        document.getElementById('resultLoading').style.display = 'none';
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="scan-search"></i> 알약 분석하기';
+        lucide.createIcons();
+      }
+    }
+
+    // ── 토스트 ─────────────────────────────────────────────────────────────
+    function showToast(message, type = 'error') {
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      document.getElementById('toastContainer').appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+
+    // ── 초기화 ─────────────────────────────────────────────────────────────
+    renderPillCards(PILL_DB);
+  </script>
+</body>
+</html>
