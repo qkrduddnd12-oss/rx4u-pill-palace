@@ -65,6 +65,25 @@ function Home() {
   const [result, setResult] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const [query, setQuery] = useState("");
+  const [shape, setShape] = useState<string | null>(null);
+  const [color, setColor] = useState<string | null>(null);
+  const [size, setSize] = useState<string | null>(null);
+  const [pillType, setPillType] = useState<string | null>(null);
+
+  const filtered = PILL_DB.filter((p) => {
+    if (shape && p.shape !== shape) return false;
+    if (color && p.color !== color) return false;
+    if (size && p.size !== size) return false;
+    if (pillType && p.type !== pillType) return false;
+    if (query && !(`${p.name} ${p.imprint} ${p.use}`.toLowerCase().includes(query.toLowerCase()))) return false;
+    return true;
+  });
+
+  const resetFilters = () => {
+    setQuery(""); setShape(null); setColor(null); setSize(null); setPillType(null);
+  };
+
   const handleFile = (file: File) => {
     if (!file.type.startsWith("image/")) {
       toast.error("이미지 파일을 업로드해 주세요");
