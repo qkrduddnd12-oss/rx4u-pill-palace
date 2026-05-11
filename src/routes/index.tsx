@@ -401,3 +401,48 @@ function Home() {
     </div>
   );
 }
+
+function FilterGroup({
+  label,
+  options,
+  value,
+  onChange,
+  swatches,
+}: {
+  label: string;
+  options: readonly string[];
+  value: string | null;
+  onChange: (v: string | null) => void;
+  swatches?: Record<string, string>;
+}) {
+  return (
+    <div>
+      <p className="mb-2 text-sm font-semibold text-foreground/80">{label}</p>
+      <div className="flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const active = value === opt;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(active ? null : opt)}
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                active
+                  ? "bg-primary text-primary-foreground shadow-soft"
+                  : "bg-muted/60 text-foreground/70 hover:bg-muted"
+              }`}
+            >
+              {swatches && (
+                <span
+                  className="h-3 w-3 rounded-full border border-border/50"
+                  style={{ background: swatches[opt] }}
+                />
+              )}
+              {opt}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
