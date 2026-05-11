@@ -1,8 +1,47 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { Pill, Upload, Sparkles, ShieldCheck, ScanSearch, Loader2, X } from "lucide-react";
+import { Pill, Upload, Sparkles, ShieldCheck, ScanSearch, Loader2, X, Filter, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+
+type PillItem = {
+  name: string;
+  shape: "원형" | "타원형" | "장방형" | "캡슐";
+  color: "흰색" | "노란색" | "분홍색" | "파란색" | "주황색";
+  size: "소" | "중" | "대";
+  type: "정제" | "캡슐" | "당의정" | "필름코팅";
+  imprint: string;
+  use: string;
+};
+
+const PILL_DB: PillItem[] = [
+  { name: "타이레놀 500mg", shape: "장방형", color: "흰색", size: "중", type: "필름코팅", imprint: "TYLENOL 500", use: "해열·진통" },
+  { name: "애드빌 200mg", shape: "타원형", color: "주황색", size: "소", type: "당의정", imprint: "ADVIL", use: "소염·진통" },
+  { name: "아스피린 100mg", shape: "원형", color: "흰색", size: "소", type: "정제", imprint: "BAYER", use: "혈전 예방" },
+  { name: "오메프라졸 20mg", shape: "캡슐", color: "분홍색", size: "중", type: "캡슐", imprint: "OME 20", use: "위산 분비 억제" },
+  { name: "세트리진 10mg", shape: "타원형", color: "흰색", size: "소", type: "필름코팅", imprint: "C 10", use: "알레르기" },
+  { name: "메트포르민 500mg", shape: "원형", color: "흰색", size: "중", type: "필름코팅", imprint: "M 500", use: "당뇨 관리" },
+  { name: "암로디핀 5mg", shape: "원형", color: "노란색", size: "소", type: "정제", imprint: "AML 5", use: "고혈압" },
+  { name: "비타민D 1000IU", shape: "캡슐", color: "노란색", size: "소", type: "캡슐", imprint: "VD", use: "영양 보충" },
+  { name: "아목시실린 500mg", shape: "캡슐", color: "파란색", size: "대", type: "캡슐", imprint: "AMOX 500", use: "항생제" },
+  { name: "로라타딘 10mg", shape: "원형", color: "분홍색", size: "소", type: "당의정", imprint: "L 10", use: "알레르기" },
+  { name: "로수바스타틴 10mg", shape: "원형", color: "분홍색", size: "소", type: "필름코팅", imprint: "RSV 10", use: "콜레스테롤" },
+  { name: "이부프로펜 400mg", shape: "장방형", color: "주황색", size: "중", type: "필름코팅", imprint: "IBU 400", use: "소염·진통" },
+];
+
+const SHAPES = ["원형", "타원형", "장방형", "캡슐"] as const;
+const COLORS = ["흰색", "노란색", "분홍색", "파란색", "주황색"] as const;
+const SIZES = ["소", "중", "대"] as const;
+const TYPES = ["정제", "캡슐", "당의정", "필름코팅"] as const;
+
+const COLOR_SWATCH: Record<string, string> = {
+  "흰색": "oklch(0.98 0 0)",
+  "노란색": "var(--peach)",
+  "분홍색": "oklch(0.88 0.07 10)",
+  "파란색": "var(--sky)",
+  "주황색": "oklch(0.85 0.1 50)",
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -25,6 +64,25 @@ function Home() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+
+  const [query, setQuery] = useState("");
+  const [shape, setShape] = useState<string | null>(null);
+  const [color, setColor] = useState<string | null>(null);
+  const [size, setSize] = useState<string | null>(null);
+  const [pillType, setPillType] = useState<string | null>(null);
+
+  const filtered = PILL_DB.filter((p) => {
+    if (shape && p.shape !== shape) return false;
+    if (color && p.color !== color) return false;
+    if (size && p.size !== size) return false;
+    if (pillType && p.type !== pillType) return false;
+    if (query && !(`${p.name} ${p.imprint} ${p.use}`.toLowerCase().includes(query.toLowerCase()))) return false;
+    return true;
+  });
+
+  const resetFilters = () => {
+    setQuery(""); setShape(null); setColor(null); setSize(null); setPillType(null);
+  };
 
   const handleFile = (file: File) => {
     if (!file.type.startsWith("image/")) {
@@ -77,6 +135,7 @@ function Home() {
         <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
           <a href="#features" className="hover:text-foreground">기능</a>
           <a href="#how" className="hover:text-foreground">이용방법</a>
+          <a href="#filter" className="hover:text-foreground">조건 검색</a>
           <a href="#scan" className="hover:text-foreground">알약 검색</a>
         </nav>
       </header>
@@ -139,6 +198,76 @@ function Home() {
                 다양한 형태의 알약을 인식할 수 있어요
               </p>
             </div>
+          </div>
+        </section>
+
+        {/* Filter Section */}
+        <section id="filter" className="mt-10 rounded-[2.5rem] bg-card p-8 shadow-card md:p-12">
+          <div className="mb-8 flex flex-col gap-2 text-center">
+            <div className="mx-auto flex items-center gap-2 text-primary">
+              <Filter className="h-5 w-5" />
+              <span className="text-sm font-semibold uppercase tracking-wider">조건으로 찾기</span>
+            </div>
+            <h2 className="text-3xl font-bold md:text-4xl">모양·색상·크기로 알약 검색</h2>
+            <p className="text-muted-foreground">사진이 없어도 외형 정보만으로 알약을 찾아볼 수 있어요</p>
+          </div>
+
+          <div className="mb-6 flex items-center gap-3 rounded-2xl bg-muted/40 p-3">
+            <Search className="ml-2 h-4 w-4 text-muted-foreground" />
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="약 이름, 각인, 효능으로 검색"
+              className="border-0 bg-transparent shadow-none focus-visible:ring-0"
+            />
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-4">
+            <FilterGroup label="모양" options={SHAPES as readonly string[]} value={shape} onChange={setShape} />
+            <FilterGroup label="색상" options={COLORS as readonly string[]} value={color} onChange={setColor} swatches={COLOR_SWATCH} />
+            <FilterGroup label="크기" options={SIZES as readonly string[]} value={size} onChange={setSize} />
+            <FilterGroup label="종류" options={TYPES as readonly string[]} value={pillType} onChange={setPillType} />
+          </div>
+
+          <div className="mt-6 flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">
+              총 <span className="font-semibold text-foreground">{filtered.length}</span>개의 결과
+            </p>
+            <Button variant="ghost" size="sm" onClick={resetFilters} className="rounded-full">
+              <X className="mr-1 h-3.5 w-3.5" /> 필터 초기화
+            </Button>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filtered.length === 0 && (
+              <div className="col-span-full rounded-3xl bg-muted/40 p-10 text-center text-muted-foreground">
+                조건에 맞는 알약을 찾지 못했어요. 필터를 조정해 보세요.
+              </div>
+            )}
+            {filtered.map((p) => (
+              <div key={p.name} className="group rounded-3xl bg-gradient-to-br from-card to-muted/40 p-5 shadow-card transition hover:-translate-y-1">
+                <div className="mb-4 flex items-center gap-3">
+                  <div
+                    className="h-12 w-12 rounded-2xl shadow-soft"
+                    style={{
+                      background: `linear-gradient(135deg, ${COLOR_SWATCH[p.color]}, white)`,
+                    }}
+                  />
+                  <div>
+                    <h3 className="font-bold leading-tight">{p.name}</h3>
+                    <p className="text-xs text-muted-foreground">각인: {p.imprint}</p>
+                  </div>
+                </div>
+                <p className="mb-3 text-sm text-foreground/80">{p.use}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {[p.shape, p.color, p.size, p.type].map((t) => (
+                    <span key={t} className="rounded-full bg-accent/60 px-2.5 py-0.5 text-xs text-accent-foreground">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -269,6 +398,51 @@ function Home() {
       <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
         © 2026 RX4U · 알약 이미지 인식 서비스
       </footer>
+    </div>
+  );
+}
+
+function FilterGroup({
+  label,
+  options,
+  value,
+  onChange,
+  swatches,
+}: {
+  label: string;
+  options: readonly string[];
+  value: string | null;
+  onChange: (v: string | null) => void;
+  swatches?: Record<string, string>;
+}) {
+  return (
+    <div>
+      <p className="mb-2 text-sm font-semibold text-foreground/80">{label}</p>
+      <div className="flex flex-wrap gap-2">
+        {options.map((opt) => {
+          const active = value === opt;
+          return (
+            <button
+              key={opt}
+              type="button"
+              onClick={() => onChange(active ? null : opt)}
+              className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition ${
+                active
+                  ? "bg-primary text-primary-foreground shadow-soft"
+                  : "bg-muted/60 text-foreground/70 hover:bg-muted"
+              }`}
+            >
+              {swatches && (
+                <span
+                  className="h-3 w-3 rounded-full border border-border/50"
+                  style={{ background: swatches[opt] }}
+                />
+              )}
+              {opt}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
