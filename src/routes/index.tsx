@@ -135,6 +135,7 @@ function Home() {
         <nav className="hidden gap-8 text-sm text-muted-foreground md:flex">
           <a href="#features" className="hover:text-foreground">기능</a>
           <a href="#how" className="hover:text-foreground">이용방법</a>
+          <a href="#filter" className="hover:text-foreground">조건 검색</a>
           <a href="#scan" className="hover:text-foreground">알약 검색</a>
         </nav>
       </header>
