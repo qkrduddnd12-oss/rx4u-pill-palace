@@ -83,7 +83,7 @@
     main { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 6rem; }
 
     /* ── Hero ── */
-    .hero { display: grid; gap: 2.5rem; padding: 3rem 0; }
+    .hero { display: grid; gap: 2.5rem; padding: 0; }
     @media (min-width: 768px) { .hero { grid-template-columns: 1fr 1fr; padding: 5rem 0; } }
 
     .hero-content { display: flex; flex-direction: column; justify-content: center; }
@@ -100,7 +100,7 @@
     }
     .badge svg { width: 1rem; height: 1rem; }
 
-    h1 { font-size: 3rem; font-weight: 700; line-height: 1.15; }
+    h1 { font-size: 2.5rem; font-weight: 700; line-height: 1.15; }
     @media (min-width: 768px) { h1 { font-size: 3.75rem; } }
 
     .gradient-text {
@@ -394,10 +394,11 @@
       <span class="logo-text">RX4U</span>
     </div>
     <nav>
-      <a href="#features">기능</a>
+      <a href="#">서비스 소개</a>
+      <!-- <a href="#features">기능</a>
       <a href="#how">이용방법</a>
       <a href="#filter">조건 검색</a>
-      <a href="#scan">알약 검색</a>
+      <a href="#scan">알약 검색</a> -->
     </nav>
   </header>
 
@@ -418,10 +419,10 @@
           안전한 복약을 위한 첫 걸음이에요.
         </p>
         <div class="btn-row">
-          <button class="btn btn-primary btn-lg" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})">
+          <button class="btn btn-primary btn-lg" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})" style="display: none;">
             지금 검색하기
           </button>
-          <button class="btn btn-outline btn-lg">서비스 소개</button>
+          <!-- <button class="btn btn-outline btn-lg">서비스 소개</button> -->
         </div>
       </div>
 
@@ -441,7 +442,56 @@
       </div>
     </section>
 
-    <!-- Filter Section -->
+    <!-- Scan Section -->
+    <section id="scan" class="section-card">
+      <div class="section-header">
+        <h2>알약 이미지 업로드</h2>
+        <p class="section-desc">알약 사진을 올리면 AI가 즉시 분석해 드려요</p>
+      </div>
+
+      <div class="scan-grid">
+        <div>
+          <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileChange(event)">
+
+          <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon"><i data-lucide="upload"></i></div>
+            <p class="upload-text">클릭하여 이미지 선택</p>
+            <p class="upload-hint">PNG · JPG · WEBP</p>
+          </div>
+
+          <div class="preview-container" id="previewContainer">
+            <img id="previewImg" src="" alt="알약 미리보기">
+            <button class="remove-btn" onclick="removeImage()" aria-label="이미지 제거">
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-full" id="analyzeBtn" onclick="onAnalyze()" disabled>
+            <i data-lucide="scan-search"></i>
+            알약 분석하기
+          </button>
+        </div>
+
+        <div class="result-panel">
+          <h3 class="result-title">
+            <i data-lucide="sparkles"></i>
+            분석 결과
+          </h3>
+          <p class="result-hint" id="resultHint">이미지를 업로드하고 "알약 분석하기" 버튼을 눌러 주세요.</p>
+          <div class="result-loading" id="resultLoading">
+            <i data-lucide="loader-2" class="spin"></i>
+            AI가 알약을 살펴보는 중이에요...
+          </div>
+          <div class="result-text" id="resultText"></div>
+          <div class="disclaimer">
+            <i data-lucide="shield-check"></i>
+            <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   <!-- Filter Section -->
     <section id="filter" class="section-card">
       <div class="section-header">
         <div class="section-label">
@@ -463,7 +513,7 @@
         >
       </div>
 
-      <div class="filter-groups">
+      <div class="filter-groups" style="display: none;">
         <div>
           <p class="filter-group-label">모양</p>
           <div class="filter-buttons">
@@ -514,61 +564,12 @@
 
       <div class="filter-footer">
         <p class="filter-count">총 <strong id="resultCount">12</strong>개의 결과</p>
-        <button class="btn btn-ghost" onclick="resetFilters()">
+        <button class="btn btn-ghost" onclick="resetFilters()" style="display: none;">
           <i data-lucide="x"></i> 필터 초기화
         </button>
       </div>
 
       <div class="pill-cards" id="pillCards"></div>
-    </section>
-
-    <!-- Scan Section -->
-    <section id="scan" class="section-card">
-      <div class="section-header">
-        <h2>알약 이미지 업로드</h2>
-        <p class="section-desc">알약 사진을 올리면 AI가 즉시 분석해 드려요</p>
-      </div>
-
-      <div class="scan-grid">
-        <div>
-          <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileChange(event)">
-
-          <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
-            <div class="upload-icon"><i data-lucide="upload"></i></div>
-            <p class="upload-text">클릭하여 이미지 선택</p>
-            <p class="upload-hint">PNG · JPG · WEBP</p>
-          </div>
-
-          <div class="preview-container" id="previewContainer">
-            <img id="previewImg" src="" alt="알약 미리보기">
-            <button class="remove-btn" onclick="removeImage()" aria-label="이미지 제거">
-              <i data-lucide="x"></i>
-            </button>
-          </div>
-
-          <button class="btn btn-primary btn-lg btn-full" id="analyzeBtn" onclick="onAnalyze()" disabled>
-            <i data-lucide="scan-search"></i>
-            알약 분석하기
-          </button>
-        </div>
-
-        <div class="result-panel">
-          <h3 class="result-title">
-            <i data-lucide="sparkles"></i>
-            분석 결과
-          </h3>
-          <p class="result-hint" id="resultHint">이미지를 업로드하고 "알약 분석하기" 버튼을 눌러 주세요.</p>
-          <div class="result-loading" id="resultLoading">
-            <i data-lucide="loader-2" class="spin"></i>
-            AI가 알약을 살펴보는 중이에요...
-          </div>
-          <div class="result-text" id="resultText"></div>
-          <div class="disclaimer">
-            <i data-lucide="shield-check"></i>
-            <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
-          </div>
-        </div>
-      </div>
     </section>
 
     <!-- Features -->
