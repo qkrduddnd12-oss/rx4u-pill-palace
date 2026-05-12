@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <defs>
+    <!-- 배경 그라데이션 (원본의 부드러운 톤 유지) -->
+    <linearGradient id="logo-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD1B3;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#D8BFFF;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- 둥근 사각형 배경 -->
+  <rect x="20" y="20" width="160" height="160" rx="48" fill="url(#logo-grad)" />
+
+  <!-- 알약 아이콘 (중앙 밸런스 조정) -->
+  <g transform="translate(100,100) rotate(-45) translate(-50,-32)">
+    <!-- 알약 몸체: 크기를 중간 정도로 최적화 -->
+    <rect x="0" y="0" width="100" height="64" rx="32" fill="none" stroke="#2D3748" stroke-width="10" />
+    <!-- 알약 중앙 구분선 -->
+    <line x1="50" y1="0" x2="50" y2="64" stroke="#2D3748" stroke-width="10" />
+  </g>
+</svg>
