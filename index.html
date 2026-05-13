@@ -646,6 +646,7 @@
     // ── 필터 상태 ──────────────────────────────────────────────────────────
     const filters = { shape: null, color: null, size: null, type: null };
     let imagePreview = null;
+    let imageFile = null;
 
     function toggleFilter(type, value, btn) {
       if (filters[type] === value) {
@@ -710,6 +711,7 @@
     function handleFileChange(e) {
       const file = e.target.files[0];
       if (!file) return;
+      imageFile = file
       if (!file.type.startsWith('image/')) {
         showToast('이미지 파일을 업로드해 주세요', 'error');
         return;
@@ -752,10 +754,12 @@
       document.getElementById('resultLoading').style.display = 'flex';
 
       try {
-        const res = await fetch('/api/recognize', {
+        const formData = new FormData();
+        formData.append('image', imageFile);
+
+        const res = await fetch('https://rx-for-you.koreacentral.cloudapp.azure.com/api/drugs/upload_drug_img', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ image: imagePreview }),
+          body: formData,
         });
 
         if (!res.ok) {
