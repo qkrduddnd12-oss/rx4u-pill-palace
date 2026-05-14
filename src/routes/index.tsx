@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { Pill, Upload, Sparkles, ShieldCheck, ScanSearch, Loader2, X, Filter, Search } from "lucide-react";
+import { Pill, Upload, Sparkles, ShieldCheck, ScanSearch, Loader2, X, Filter, Search, Camera, Sun, Contrast, Maximize2, Crosshair } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -281,7 +281,63 @@ function Home() {
           </div>
 
           <div className="grid gap-8 md:grid-cols-2">
-            <div>
+            {/* 왼쪽: 촬영 주의사항 패널 */}
+            <div className="rounded-3xl bg-muted/40 p-6">
+              <h3 className="mb-1 flex items-center gap-2 text-lg font-semibold">
+                <Camera className="h-5 w-5 text-primary" /> 촬영 주의사항
+              </h3>
+              <p className="mb-5 text-sm text-muted-foreground">정확한 인식을 위해 아래 사항을 지켜 주세요</p>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div className="rounded-2xl bg-card p-4 shadow-card">
+                  <div className="mb-3 overflow-hidden rounded-xl">
+                    <LightingIllustration />
+                  </div>
+                  <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
+                    <Sun className="h-3.5 w-3.5 text-yellow-500" /> 빛 (조명)
+                  </p>
+                  <p className="text-xs text-muted-foreground">밝고 균일한 자연광·실내조명 사용, 역광·그림자 금지</p>
+                </div>
+
+                <div className="rounded-2xl bg-card p-4 shadow-card">
+                  <div className="mb-3 overflow-hidden rounded-xl">
+                    <ContrastIllustration />
+                  </div>
+                  <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
+                    <Contrast className="h-3.5 w-3.5 text-blue-500" /> 대비 (배경)
+                  </p>
+                  <p className="text-xs text-muted-foreground">흰색·단색 배경으로 알약 색상과 각인을 뚜렷하게</p>
+                </div>
+
+                <div className="rounded-2xl bg-card p-4 shadow-card">
+                  <div className="mb-3 overflow-hidden rounded-xl">
+                    <PositionIllustration />
+                  </div>
+                  <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
+                    <Crosshair className="h-3.5 w-3.5 text-green-500" /> 위치 (구도)
+                  </p>
+                  <p className="text-xs text-muted-foreground">화면 중앙에 수평으로 놓고, 기울어지지 않게 촬영</p>
+                </div>
+
+                <div className="rounded-2xl bg-card p-4 shadow-card">
+                  <div className="mb-3 overflow-hidden rounded-xl">
+                    <SizeIllustration />
+                  </div>
+                  <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold">
+                    <Maximize2 className="h-3.5 w-3.5 text-purple-500" /> 사이즈 (거리)
+                  </p>
+                  <p className="text-xs text-muted-foreground">알약이 화면의 50% 이상 차지하도록 가까이 촬영</p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-start gap-2 rounded-2xl bg-accent/60 p-4 text-xs text-accent-foreground">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+                <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
+              </div>
+            </div>
+
+            {/* 오른쪽: 이미지 업로드 + 분석결과 */}
+            <div className="flex flex-col gap-4">
               <input
                 ref={inputRef}
                 type="file"
@@ -316,11 +372,12 @@ function Home() {
                   </button>
                 </div>
               )}
+
               <Button
                 onClick={onAnalyze}
                 disabled={!preview || loading}
                 size="lg"
-                className="mt-4 w-full rounded-full shadow-soft"
+                className="w-full rounded-full shadow-soft"
               >
                 {loading ? (
                   <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> 분석 중...</>
@@ -328,33 +385,24 @@ function Home() {
                   <><ScanSearch className="mr-2 h-4 w-4" /> 알약 분석하기</>
                 )}
               </Button>
-            </div>
 
-            <div className="rounded-3xl bg-muted/40 p-6">
-              <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-                <Sparkles className="h-5 w-5 text-primary" /> 분석 결과
-              </h3>
-              {!result && !loading && (
-                <p className="text-sm text-muted-foreground">
-                  이미지를 업로드하고 "알약 분석하기" 버튼을 눌러 주세요.
-                </p>
-              )}
-              {loading && (
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Loader2 className="h-4 w-4 animate-spin" /> AI가 알약을 살펴보는 중이에요...
+              {(result || loading) && (
+                <div className="rounded-3xl bg-muted/40 p-6">
+                  <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
+                    <Sparkles className="h-5 w-5 text-primary" /> 분석 결과
+                  </h3>
+                  {loading && (
+                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                      <Loader2 className="h-4 w-4 animate-spin" /> AI가 알약을 살펴보는 중이에요...
+                    </div>
+                  )}
+                  {result && (
+                    <div className="prose prose-sm max-w-none whitespace-pre-wrap text-foreground">
+                      {result}
+                    </div>
+                  )}
                 </div>
               )}
-              {result && (
-                <div className="prose prose-sm max-w-none whitespace-pre-wrap text-foreground">
-                  {result}
-                </div>
-              )}
-              <div className="mt-6 flex items-start gap-2 rounded-2xl bg-accent/60 p-4 text-xs text-accent-foreground">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
-                <p>
-                  본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.
-                </p>
-              </div>
             </div>
           </div>
         </section>
@@ -399,6 +447,142 @@ function Home() {
         © 2026 RX4U · 알약 이미지 인식 서비스
       </footer>
     </div>
+  );
+}
+
+function LightingIllustration() {
+  return (
+    <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="160" height="110" rx="10" fill="#FFFBEB" />
+      {/* surface */}
+      <rect x="10" y="78" width="140" height="3" rx="1.5" fill="#D4B896" />
+      {/* sun */}
+      <circle cx="80" cy="16" r="10" fill="#FBBF24" />
+      <line x1="80" y1="28" x2="80" y2="35" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      <line x1="93" y1="24" x2="98" y2="29" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      <line x1="67" y1="24" x2="62" y2="29" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      <line x1="98" y1="16" x2="105" y2="16" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      <line x1="62" y1="16" x2="55" y2="16" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      <line x1="93" y1="8" x2="98" y2="3" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      <line x1="67" y1="8" x2="62" y2="3" stroke="#FBBF24" strokeWidth="2" strokeLinecap="round" />
+      {/* light rays */}
+      <line x1="55" y1="30" x2="35" y2="76" stroke="#FDE68A" strokeWidth="1.2" strokeDasharray="4,3" />
+      <line x1="80" y1="28" x2="80" y2="76" stroke="#FDE68A" strokeWidth="1.2" strokeDasharray="4,3" />
+      <line x1="105" y1="30" x2="125" y2="76" stroke="#FDE68A" strokeWidth="1.2" strokeDasharray="4,3" />
+      {/* pill */}
+      <ellipse cx="80" cy="72" rx="34" ry="14" fill="white" stroke="#D1D5DB" strokeWidth="1.5" />
+      <ellipse cx="80" cy="72" rx="34" ry="14" fill="url(#lightGrad)" />
+      <line x1="80" y1="59" x2="80" y2="85" stroke="#E5E7EB" strokeWidth="1" />
+      <text x="63" y="75" fontSize="7.5" fill="#9CA3AF" fontFamily="monospace">RX · 4U</text>
+      <defs>
+        <linearGradient id="lightGrad" x1="46" y1="60" x2="114" y2="84" gradientUnits="userSpaceOnUse">
+          <stop stopColor="white" stopOpacity="0.9" />
+          <stop offset="1" stopColor="#F9FAFB" stopOpacity="0.4" />
+        </linearGradient>
+      </defs>
+      {/* badge */}
+      <circle cx="138" cy="20" r="11" fill="#22C55E" />
+      <path d="M133 20 L137 24 L143 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ContrastIllustration() {
+  return (
+    <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="160" height="110" rx="10" fill="#EFF6FF" />
+      {/* white sheet background */}
+      <rect x="18" y="15" width="124" height="82" rx="8" fill="white" stroke="#E5E7EB" strokeWidth="1" />
+      {/* shadow */}
+      <rect x="22" y="19" width="124" height="82" rx="8" fill="#F3F4F6" opacity="0.5" />
+      <rect x="18" y="15" width="124" height="82" rx="8" fill="white" />
+      {/* pill on white background */}
+      <ellipse cx="80" cy="58" rx="36" ry="17" fill="#FB923C" />
+      <ellipse cx="80" cy="58" rx="36" ry="17" fill="url(#contrastGrad)" />
+      <ellipse cx="65" cy="50" rx="12" ry="6" fill="white" fillOpacity="0.35" />
+      <line x1="80" y1="42" x2="80" y2="74" stroke="#EA580C" strokeWidth="1.2" strokeOpacity="0.6" />
+      <text x="62" y="61" fontSize="7.5" fill="#7C2D12" fontFamily="monospace" fontWeight="600">RX · 4U</text>
+      {/* label */}
+      <text x="80" y="107" fontSize="8" fill="#6B7280" textAnchor="middle" fontFamily="sans-serif">흰색 단색 배경</text>
+      <defs>
+        <linearGradient id="contrastGrad" x1="44" y1="44" x2="116" y2="74" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FDBA74" />
+          <stop offset="1" stopColor="#F97316" />
+        </linearGradient>
+      </defs>
+      {/* badge */}
+      <circle cx="138" cy="25" r="11" fill="#3B82F6" />
+      <path d="M133 25 L137 29 L143 20" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function PositionIllustration() {
+  return (
+    <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="160" height="110" rx="10" fill="#F0FDF4" />
+      {/* camera frame */}
+      <rect x="12" y="8" width="136" height="94" rx="10" fill="white" stroke="#D1D5DB" strokeWidth="1.5" />
+      {/* corner brackets */}
+      <path d="M22 18 L22 31 M22 18 L35 18" stroke="#22C55E" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M138 18 L138 31 M138 18 L125 18" stroke="#22C55E" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M22 92 L22 79 M22 92 L35 92" stroke="#22C55E" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M138 92 L138 79 M138 92 L125 92" stroke="#22C55E" strokeWidth="2.5" strokeLinecap="round" />
+      {/* crosshair guide lines */}
+      <line x1="80" y1="16" x2="80" y2="84" stroke="#22C55E" strokeWidth="0.8" strokeDasharray="5,4" strokeOpacity="0.45" />
+      <line x1="20" y1="55" x2="140" y2="55" stroke="#22C55E" strokeWidth="0.8" strokeDasharray="5,4" strokeOpacity="0.45" />
+      <circle cx="80" cy="55" r="3" fill="#22C55E" fillOpacity="0.5" />
+      {/* pill centered */}
+      <ellipse cx="80" cy="55" rx="30" ry="13" fill="white" stroke="#A78BFA" strokeWidth="1.5" />
+      <ellipse cx="80" cy="55" rx="30" ry="13" fill="url(#posGrad)" />
+      <ellipse cx="67" cy="49" rx="9" ry="4.5" fill="white" fillOpacity="0.4" />
+      <line x1="80" y1="43" x2="80" y2="67" stroke="#7C3AED" strokeWidth="1" strokeOpacity="0.4" />
+      <defs>
+        <linearGradient id="posGrad" x1="50" y1="44" x2="110" y2="68" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#EDE9FE" />
+          <stop offset="1" stopColor="#C4B5FD" />
+        </linearGradient>
+      </defs>
+      {/* badge */}
+      <circle cx="138" cy="20" r="11" fill="#22C55E" />
+      <path d="M133 20 L137 24 L143 15" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function SizeIllustration() {
+  return (
+    <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
+      <rect width="160" height="110" rx="10" fill="#FAF5FF" />
+      {/* camera frame */}
+      <rect x="12" y="6" width="136" height="96" rx="10" fill="white" stroke="#D1D5DB" strokeWidth="1.5" />
+      {/* corner brackets */}
+      <path d="M22 16 L22 29 M22 16 L35 16" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M138 16 L138 29 M138 16 L125 16" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M22 96 L22 83 M22 96 L35 96" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" />
+      <path d="M138 96 L138 83 M138 96 L125 96" stroke="#A855F7" strokeWidth="2.5" strokeLinecap="round" />
+      {/* large pill filling most of frame */}
+      <ellipse cx="80" cy="54" rx="52" ry="24" fill="url(#sizeGrad)" stroke="#A855F7" strokeWidth="1.5" />
+      <ellipse cx="62" cy="43" rx="16" ry="8" fill="white" fillOpacity="0.35" />
+      <line x1="80" y1="31" x2="80" y2="77" stroke="#7E22CE" strokeWidth="1.2" strokeOpacity="0.4" />
+      <text x="60" y="57" fontSize="8.5" fill="#6B21A8" fontFamily="monospace" fontWeight="700">RX · 4U</text>
+      {/* width arrows */}
+      <path d="M18 54 L26 54" stroke="#A855F7" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M18 54 L23 50 M18 54 L23 58" stroke="#A855F7" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M142 54 L134 54" stroke="#A855F7" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M142 54 L137 50 M142 54 L137 58" stroke="#A855F7" strokeWidth="1.5" strokeLinecap="round" />
+      {/* label */}
+      <text x="80" y="106" fontSize="8" fill="#7C3AED" textAnchor="middle" fontFamily="sans-serif">화면의 50% 이상</text>
+      <defs>
+        <linearGradient id="sizeGrad" x1="28" y1="34" x2="132" y2="74" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#E9D5FF" />
+          <stop offset="1" stopColor="#C084FC" />
+        </linearGradient>
+      </defs>
+      {/* badge */}
+      <circle cx="138" cy="18" r="11" fill="#A855F7" />
+      <path d="M133 18 L137 22 L143 13" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
