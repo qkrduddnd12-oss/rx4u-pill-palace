@@ -1,9 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
-import { Pill, Upload, Sparkles, ShieldCheck, ScanSearch, Loader2, X, Filter, Search, Camera, Sun, Contrast, Maximize2, Crosshair } from "lucide-react";
+import { Pill, Upload, Sparkles, ShieldCheck, ScanSearch, Loader2, X, Filter, Search, Camera, Sun, Contrast, Maximize2, Crosshair, Info, FlaskConical, Activity, ShieldAlert, Trophy, AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { toast } from "sonner";
+
+type PillAnalysisResult = {
+  name: string;
+  category: string;
+  appearance: { color: string; shape: string; imprint: string; size: string };
+  ingredients: { korean: string[]; english: string[] };
+  effects: string[];
+  durInfo: { level: string; warnings: string[]; interactions: string[]; contraindications: string[] };
+  dopingInfo: { prohibited: boolean; substance: string; details: string };
+  precautions: string[];
+};
 
 type PillItem = {
   name: string;
@@ -62,7 +74,33 @@ export const Route = createFileRoute("/")({
 function Home() {
   const [preview, setPreview] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<string | null>(null);
+  const [result, setResult] = useState<PillAnalysisResult | null>({
+    name: "타이레놀 500mg (Acetaminophen)",
+    category: "해열진통제",
+    appearance: { color: "흰색", shape: "장방형", imprint: "TYLENOL 500", size: "중" },
+    ingredients: {
+      korean: ["아세트아미노펜 500mg", "옥수수전분", "히드록시프로필셀룰로오스"],
+      english: ["Acetaminophen 500mg", "Corn Starch", "Hydroxypropyl Cellulose"],
+    },
+    effects: ["해열 (발열 증상 완화)", "진통 (두통, 치통, 근육통, 생리통 완화)", "감기로 인한 통증 및 발열 완화"],
+    durInfo: {
+      level: "주의",
+      warnings: ["간질환 환자 복용 주의", "알코올 섭취 시 간독성 위험 증가"],
+      interactions: ["와파린(혈액희석제)", "이소니아지드(결핵약)"],
+      contraindications: ["중증 간질환 환자", "아세트아미노펜 과민 반응자"],
+    },
+    dopingInfo: {
+      prohibited: false,
+      substance: "해당 없음",
+      details: "아세트아미노펜(파라세타몰)은 세계반도핑기구(WADA) 금지약물 목록에 포함되지 않아 운동선수가 자유롭게 사용할 수 있습니다.",
+    },
+    precautions: [
+      "1일 최대 4,000mg을 초과하여 복용하지 마세요",
+      "음주 중이거나 습관적으로 음주하는 경우 복용 전 의사와 상담하세요",
+      "다른 해열진통제와 함께 복용하지 마세요",
+      "임산부·수유부는 복용 전 전문가와 상담하세요",
+    ],
+  });
   const inputRef = useRef<HTMLInputElement>(null);
 
   const [query, setQuery] = useState("");
@@ -114,7 +152,7 @@ function Home() {
         else toast.error(msg || "분석에 실패했습니다");
         return;
       }
-      const data = (await res.json()) as { result: string };
+      const data = (await res.json()) as { result: PillAnalysisResult };
       setResult(data.result);
     } catch {
       toast.error("네트워크 오류가 발생했습니다");
@@ -386,24 +424,207 @@ function Home() {
                 )}
               </Button>
 
-              {(result || loading) && (
-                <div className="rounded-3xl bg-muted/40 p-6">
-                  <h3 className="mb-3 flex items-center gap-2 text-lg font-semibold">
-                    <Sparkles className="h-5 w-5 text-primary" /> 분석 결과
-                  </h3>
-                  {loading && (
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Loader2 className="h-4 w-4 animate-spin" /> AI가 알약을 살펴보는 중이에요...
-                    </div>
-                  )}
-                  {result && (
-                    <div className="prose prose-sm max-w-none whitespace-pre-wrap text-foreground">
-                      {result}
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
+          </div>
+
+          {/* 분석 결과 탭 */}
+          <div className="mt-8">
+            <div className="mb-4 flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-primary" />
+              <h3 className="text-lg font-semibold">분석 결과</h3>
+            </div>
+
+            {!result && !loading && (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-border bg-muted/30 py-14 text-center text-muted-foreground">
+                <ScanSearch className="h-10 w-10 opacity-30" />
+                <p className="text-sm">알약 이미지를 업로드하고 분석하기 버튼을 눌러 주세요</p>
+              </div>
+            )}
+
+            {loading && (
+              <div className="flex flex-col items-center justify-center gap-3 rounded-3xl bg-muted/30 py-14">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <p className="text-sm text-muted-foreground">AI가 알약을 분석하는 중이에요...</p>
+              </div>
+            )}
+
+            {result && (
+              <Tabs defaultValue="basic" className="w-full">
+                <TabsList className="mb-4 flex h-auto w-full flex-wrap gap-1 rounded-2xl bg-muted/60 p-1.5">
+                  <TabsTrigger value="basic" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium">
+                    <Info className="h-3.5 w-3.5" /> 기본정보
+                  </TabsTrigger>
+                  <TabsTrigger value="ingredients" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium">
+                    <FlaskConical className="h-3.5 w-3.5" /> 성분
+                  </TabsTrigger>
+                  <TabsTrigger value="effects" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium">
+                    <Activity className="h-3.5 w-3.5" /> 효과
+                  </TabsTrigger>
+                  <TabsTrigger value="dur" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium">
+                    <ShieldAlert className="h-3.5 w-3.5" /> DUR 안전성
+                  </TabsTrigger>
+                  <TabsTrigger value="doping" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium">
+                    <Trophy className="h-3.5 w-3.5" /> 도핑금지
+                  </TabsTrigger>
+                  <TabsTrigger value="precautions" className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium">
+                    <AlertTriangle className="h-3.5 w-3.5" /> 주의사항
+                  </TabsTrigger>
+                </TabsList>
+
+                {/* 기본정보 */}
+                <TabsContent value="basic">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-2xl bg-muted/40 p-5">
+                      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">약물명</p>
+                      <p className="text-xl font-bold">{result.name}</p>
+                    </div>
+                    <div className="rounded-2xl bg-muted/40 p-5">
+                      <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">카테고리</p>
+                      <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-sm font-semibold text-primary">{result.category}</span>
+                    </div>
+                    <div className="rounded-2xl bg-muted/40 p-5 sm:col-span-2">
+                      <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">외형 정보</p>
+                      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        {[
+                          { label: "색상", value: result.appearance.color },
+                          { label: "모양", value: result.appearance.shape },
+                          { label: "각인", value: result.appearance.imprint },
+                          { label: "크기", value: result.appearance.size },
+                        ].map((item) => (
+                          <div key={item.label} className="rounded-xl bg-card p-3 text-center shadow-card">
+                            <p className="text-xs text-muted-foreground">{item.label}</p>
+                            <p className="mt-1 font-semibold">{item.value}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* 성분 */}
+                <TabsContent value="ingredients">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="rounded-2xl bg-muted/40 p-5">
+                      <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        <FlaskConical className="h-3.5 w-3.5" /> 성분명 (한글)
+                      </p>
+                      <ul className="space-y-2">
+                        {result.ingredients.korean.map((ing, i) => (
+                          <li key={i} className="flex items-center gap-2 rounded-xl bg-card px-4 py-2.5 shadow-card">
+                            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                            <span className="text-sm font-medium">{ing}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="rounded-2xl bg-muted/40 p-5">
+                      <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                        <FlaskConical className="h-3.5 w-3.5" /> Ingredients (English)
+                      </p>
+                      <ul className="space-y-2">
+                        {result.ingredients.english.map((ing, i) => (
+                          <li key={i} className="flex items-center gap-2 rounded-xl bg-card px-4 py-2.5 shadow-card">
+                            <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
+                            <span className="font-mono text-sm">{ing}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* 효과 */}
+                <TabsContent value="effects">
+                  <div className="rounded-2xl bg-muted/40 p-5">
+                    <p className="mb-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      <Activity className="h-3.5 w-3.5" /> 효능·효과
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      {result.effects.map((effect, i) => (
+                        <div key={i} className="flex items-start gap-3 rounded-xl bg-card p-4 shadow-card">
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-green-500" />
+                          <p className="text-sm">{effect}</p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* DUR 안전성 */}
+                <TabsContent value="dur">
+                  <div className="grid gap-4">
+                    <div className="flex items-center gap-3 rounded-2xl bg-muted/40 p-5">
+                      <ShieldAlert className="h-6 w-6 text-blue-500" />
+                      <div>
+                        <p className="text-xs text-muted-foreground">DUR 점검 등급</p>
+                        <p className="font-bold">{result.durInfo.level}</p>
+                      </div>
+                    </div>
+                    {[
+                      { label: "경고 사항", items: result.durInfo.warnings, color: "text-red-500" },
+                      { label: "병용주의 약물", items: result.durInfo.interactions, color: "text-orange-500" },
+                      { label: "금기 대상", items: result.durInfo.contraindications, color: "text-yellow-600" },
+                    ].map(({ label, items, color }) => items.length > 0 && (
+                      <div key={label} className="rounded-2xl bg-muted/40 p-5">
+                        <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{label}</p>
+                        <ul className="space-y-2">
+                          {items.map((item, i) => (
+                            <li key={i} className="flex items-start gap-2 rounded-xl bg-card px-4 py-2.5 shadow-card">
+                              <AlertTriangle className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${color}`} />
+                              <span className="text-sm">{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                {/* 도핑금지 */}
+                <TabsContent value="doping">
+                  <div className="grid gap-4">
+                    <div className={`flex items-center gap-4 rounded-2xl p-5 ${result.dopingInfo.prohibited ? "border border-red-200 bg-red-50" : "border border-green-200 bg-green-50"}`}>
+                      {result.dopingInfo.prohibited ? (
+                        <XCircle className="h-10 w-10 shrink-0 text-red-500" />
+                      ) : (
+                        <CheckCircle2 className="h-10 w-10 shrink-0 text-green-500" />
+                      )}
+                      <div>
+                        <p className={`text-lg font-bold ${result.dopingInfo.prohibited ? "text-red-700" : "text-green-700"}`}>
+                          {result.dopingInfo.prohibited ? "도핑금지 약물 포함" : "도핑금지 약물 해당 없음"}
+                        </p>
+                        <p className="text-sm text-muted-foreground">금지 성분: {result.dopingInfo.substance}</p>
+                      </div>
+                    </div>
+                    <div className="rounded-2xl bg-muted/40 p-5">
+                      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">상세 정보</p>
+                      <p className="text-sm leading-relaxed">{result.dopingInfo.details}</p>
+                    </div>
+                  </div>
+                </TabsContent>
+
+                {/* 주의사항 */}
+                <TabsContent value="precautions">
+                  <div className="rounded-2xl bg-muted/40 p-5">
+                    <p className="mb-4 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      <AlertTriangle className="h-3.5 w-3.5" /> 복용 주의사항
+                    </p>
+                    <ul className="space-y-3">
+                      {result.precautions.map((p, i) => (
+                        <li key={i} className="flex items-start gap-3 rounded-xl bg-card px-4 py-3 shadow-card">
+                          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-yellow-500" />
+                          <span className="text-sm">{p}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-4 flex items-start gap-2 rounded-2xl bg-accent/60 p-4 text-xs text-accent-foreground">
+                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+                      <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
+                    </div>
+                  </div>
+                </TabsContent>
+              </Tabs>
+            )}
           </div>
         </section>
 

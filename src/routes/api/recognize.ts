@@ -22,8 +22,35 @@ export const Route = createFileRoute("/api/recognize")({
             messages: [
               {
                 role: "system",
-                content:
-                  "당신은 의약품(알약) 식별 전문가입니다. 제공된 알약 이미지를 분석하여 다음 정보를 한국어로 친절하게 제공하세요: 1) 알약의 외형(색상, 모양, 각인) 2) 추정되는 약물명 또는 종류 3) 일반적인 용도 4) 주의사항. 확신할 수 없는 경우 반드시 약사·의사 상담을 권하세요. 반드시 마크다운 형식으로 깔끔하게 정리하세요.",
+                content: `당신은 의약품(알약) 식별 전문가입니다. 제공된 알약 이미지를 분석하여 반드시 아래 JSON 형식만으로 응답하세요. 마크다운 코드블록 없이 순수 JSON만 반환하세요.
+
+{
+  "name": "추정 약물명 (식별 불가 시 '미상')",
+  "category": "약물 카테고리 (예: 해열진통제, 항생제, 위장약, 고혈압약, 당뇨약, 영양제 등)",
+  "appearance": {
+    "color": "색상",
+    "shape": "모양 (예: 원형, 타원형, 장방형, 캡슐형)",
+    "imprint": "각인 문자 (없으면 '없음')",
+    "size": "크기 (소/중/대)"
+  },
+  "ingredients": {
+    "korean": ["성분명1", "성분명2"],
+    "english": ["Ingredient1", "Ingredient2"]
+  },
+  "effects": ["효과1", "효과2"],
+  "durInfo": {
+    "level": "DUR 주요 점검 등급 또는 '해당정보없음'",
+    "warnings": ["DUR 경고1"],
+    "interactions": ["병용주의 약물1"],
+    "contraindications": ["금기 대상1"]
+  },
+  "dopingInfo": {
+    "prohibited": false,
+    "substance": "금지 성분명 (해당 없으면 '해당 없음')",
+    "details": "도핑금지 관련 설명"
+  },
+  "precautions": ["주의사항1", "주의사항2"]
+}`,
               },
               {
                 role: "user",
@@ -35,7 +62,9 @@ export const Route = createFileRoute("/api/recognize")({
             ],
           });
 
-          return Response.json({ result: text });
+          const cleaned = text.trim().replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "");
+          const analysis = JSON.parse(cleaned);
+          return Response.json({ result: analysis });
         } catch (e) {
           const msg = e instanceof Error ? e.message : "알 수 없는 오류";
           return new Response(msg, { status: 500 });
