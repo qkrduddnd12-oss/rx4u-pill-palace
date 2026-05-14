@@ -456,7 +456,7 @@
           <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
             <div class="upload-icon"><i data-lucide="upload"></i></div>
             <p class="upload-text">클릭하여 이미지 선택</p>
-            <p class="upload-hint">PNG · JPG · WEBP</p>
+            <p class="upload-hint">PNG · JPG · JPEG · HEIC · SVG</p>
           </div>
 
           <div class="preview-container" id="previewContainer">
@@ -708,6 +708,45 @@
     }
 
     // ── 이미지 업로드 ───────────────────────────────────────────────────────
+
+    // 3. 드롭 (파일을 내려놓았을 때)
+    const uploadArea = document.querySelector('.upload-area');
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+    });
+
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        
+        const files = e.dataTransfer.files; // 드롭된 파일들
+        if (files.length > 0) {
+            // 파일이 선택되었을 때 실행되는 기존 로직이 있다면 호출 (예: 이미지 미리보기 등)
+            handleFileChange_drop(files[0]);
+        }
+    });
+
+    function handleFileChange_drop(pFile) {
+        const file = pFile;
+        if (!file) return;
+        imageFile = file
+        if (!file.type.startsWith('image/')) {
+          showToast('이미지 파일을 업로드해 주세요', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          imagePreview = reader.result;
+          document.getElementById('uploadArea').style.display = 'none';
+          document.getElementById('previewContainer').style.display = 'block';
+          document.getElementById('previewImg').src = imagePreview;
+          document.getElementById('analyzeBtn').disabled = false;
+          document.getElementById('resultHint').style.display = 'block';
+          document.getElementById('resultText').style.display = 'none';
+          lucide.createIcons();
+        };
+        reader.readAsDataURL(file);
+    }
+
     function handleFileChange(e) {
       const file = e.target.files[0];
       if (!file) return;
