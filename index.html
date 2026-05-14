@@ -725,7 +725,7 @@
         </div>
 
               <!-- 헤더: 이미지 + 기본정보 -->
-      <div class="rc-header">
+      <div class="rc-header" id="rc-header" style="display:none">
         <div class="rc-img-wrap">
           <img id="rc-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:0.75rem;" />
           <div id="rc-img-placeholder" class="rc-img-placeholder">
@@ -734,9 +734,9 @@
           </div>
         </div>
         <div class="rc-meta">
-          <p class="rc-drug-name" id="rc-drug-name">—</p>
+          <p class="rc-drug-name" id="rc-drug-name"></p>
           <div class="rc-badges">
-            <span class="badge-pill" id="rc-catego">—</span>
+            <span class="badge-pill" id="rc-catego"></span>
             <span class="rc-confidence" id="rc-confidence" style="display:none">
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
               신뢰도 <span id="rc-prob-val">0</span>%
@@ -746,7 +746,7 @@
       </div>
 
       <!-- 카드 그리드 -->
-      <div class="rc-grid">
+      <div class="rc-grid" id="rc-grid" style="display:none">
 
         <!-- 성분 -->
         <div class="rc-card">
@@ -757,7 +757,7 @@
           <div class="rc-ingr-list" id="rc-ingr-list">
             <div class="rc-ingr-item">
               <span class="dot dot-primary"></span>
-              <span style="color:var(--muted-fg)">—</span>
+              <span style="color:var(--muted-fg)"></span>
             </div>
           </div>
         </div>
@@ -768,7 +768,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             효능·효과
           </p>
-          <p class="rc-text" id="rc-effect-text" style="color:var(--muted-fg)">—</p>
+          <p class="rc-text" id="rc-effect-text" style="color:var(--muted-fg)"></p>
         </div>
 
         <!-- 용법·용량 -->
@@ -777,7 +777,7 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
             용법·용량
           </p>
-          <p class="rc-text" id="rc-dosage-text" style="color:var(--muted-fg)">—</p>
+          <p class="rc-text" id="rc-dosage-text" style="color:var(--muted-fg)"></p>
         </div>
 
         <!-- 주의사항 -->
@@ -786,11 +786,11 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
             주의사항
           </p>
-          <p class="rc-text" id="rc-precau-text" style="color:var(--muted-fg)">—</p>
+          <p class="rc-text" id="rc-precau-text" style="color:var(--muted-fg)"></p>
         </div>
 
         <!-- 동일 카테고리 -->
-        <div class="rc-card rc-card-full" id="rc-same-card" style="display:none">
+        <div class="rc-card rc-card-full" id="rc-same-card" style="display:block">
           <p class="rc-card-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
             동일 카테고리 약품 (<span id="rc-same-count">0</span>개)
@@ -816,7 +816,7 @@
       <div class="search-bar">
         <!-- Search icon -->
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" placeholder="약 이름, 각인, 효능으로 검색" oninput="renderPills()" />
+        <input type="text" id="searchInput" placeholder="약 이름, 각인, 효능으로 검색" oninput="renderPills_api()" />
       </div>
 
       <div class="filter-grid">
@@ -914,17 +914,17 @@
         <div class="how-card">
           <div class="how-num">01</div>
           <h3 class="how-title">사진 촬영</h3>
-          <p class="how-desc">알약을 밝은 곳에서 또렷하게 촬영하세요.</p>
+          <p class="how-desc">밝은 곳에서 알약이 잘 보이게 찍어주세요.</br> 각인이 보일수록 더 정확해요.</p>
         </div>
         <div class="how-card">
           <div class="how-num">02</div>
           <h3 class="how-title">이미지 업로드</h3>
-          <p class="how-desc">RX4U에 사진을 업로드합니다.</p>
+          <p class="how-desc">찍은 사진을 올리면 AI가 바로 분석을 시작해요.</p>
         </div>
         <div class="how-card">
           <div class="how-num">03</div>
           <h3 class="how-title">결과 확인</h3>
-          <p class="how-desc">AI가 분석한 알약 정보를 확인하세요.</p>
+          <p class="how-desc">약 이름, 용도, 주의사항 등을 한눈에 확인하세요.</p>
         </div>
       </div>
     </section>
@@ -1021,6 +1021,32 @@
     `).join('');
   }
 
+  // 검색기능
+  async function renderPills_api() {
+      const keyword = document.querySelector('#searchInput').value.trim();
+      
+      if (!keyword) return;
+
+      try {
+          const response = await fetch('/api/drugs/select_drug', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json'
+              },
+              body: JSON.stringify({ keyword: keyword })
+          });
+
+          if (!response.ok) throw new Error('서버 오류');
+
+          const data = await response.json();
+          console.log('검색 결과:', data);
+          // TODO: 결과 렌더링 처리
+
+      } catch (err) {
+          console.error('검색 실패:', err);
+      }
+  }
+
   /* ── 이미지 처리 ── */
   function handleFileChange(e) {
     const file = e.target.files?.[0];
@@ -1062,7 +1088,12 @@
   /* ── AI 분석 ── */
   async function onAnalyze() {
     if (!previewDataUrl) return;
+
+    document.getElementById('resultEmpty').style.display = 'none';
+    document.getElementById('rc-header').style.display = 'none';
+    document.getElementById('rc-grid').style.display = 'none';
     document.getElementById('resultLoading').style.display = 'flex';
+
     const btn = document.getElementById('analyzeBtn');
     btn.disabled = true;
     btn.innerHTML = `
@@ -1103,6 +1134,9 @@
   /* ── 결과 렌더링 ── */
   function renderResult(r) {
     document.getElementById('resultLoading').style.display = 'none';
+    // ✅ 결과 표시
+    document.getElementById('rc-header').style.display = 'grid';
+    document.getElementById('rc-grid').style.display = 'grid';
 
     // 이미지
     const imgEl = document.getElementById('rc-img');
@@ -1172,7 +1206,7 @@
   }
 
   /* ── 초기 렌더링 ── */
-  renderPills();
+  // renderPills();
 </script>
 </body>
 </html>
