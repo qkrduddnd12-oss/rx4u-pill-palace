@@ -541,12 +541,12 @@
         <div class="hero-visual-bg"></div>
         <div class="glass-card">
           <div class="pill-grid">
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/drug_img/닥터베아제.png'); background-size: cover; background-position: center;" title="캡슐"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/drug_img/씬지로이드0.075mg.png'); background-size: cover; background-position: center;" title="정제"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--mint),white); background-image: url('/drug_img/이지엔6이브연질캡슐.png'); background-size: cover; background-position: center;" title="당의정"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--sky),white); background-image: url('/drug_img/지르텍정.png'); background-size: cover; background-position: center;" title="장용정"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/drug_img/타이레놀정500mg.png'); background-size: cover; background-position: center;" title="서방정"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/drug_img/탁센.png'); background-size: cover; background-position: center;" title="필름코팅"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/web_img6/닥터베아제.png'); background-size: cover; background-position: center;" title="캡슐"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/web_img6/씬지로이드0.075mg.png'); background-size: cover; background-position: center;" title="정제"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--mint),white); background-image: url('/web_img6/이지엔6이브연질캡슐.png'); background-size: cover; background-position: center;" title="당의정"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--sky),white); background-image: url('/web_img6/지르텍정.png'); background-size: cover; background-position: center;" title="장용정"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/web_img6/타이레놀정500mg.png'); background-size: cover; background-position: center;" title="서방정"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/web_img6/탁센.png'); background-size: cover; background-position: center;" title="필름코팅"></div>
           </div>
           <p class="glass-caption">다양한 형태의 알약을 인식할 수 있어요</p>
         </div>
@@ -814,9 +814,15 @@
       </div>
 
       <div class="search-bar">
-        <!-- Search icon -->
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" placeholder="약 이름, 각인, 효능으로 검색" oninput="renderPills_api()" />
+          <button onclick="renderPills_api()" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <input 
+              type="text" 
+              id="searchInput" 
+              placeholder="약 이름, 각인, 효능으로 검색"
+              onkeydown="if(event.key === 'Enter') renderPills_api()"
+          />
       </div>
 
       <div class="filter-grid">
@@ -1023,28 +1029,69 @@
 
   // 검색기능
   async function renderPills_api() {
-      const keyword = document.querySelector('#searchInput').value.trim();
-      
-      if (!keyword) return;
+    const keyword = document.querySelector('#searchInput').value.trim();
+    const grid = document.getElementById('pillGrid');
 
-      try {
-          const response = await fetch('/api/drugs/select_drug', {
-              method: 'POST',
-              headers: {
-                  'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({ keyword: keyword })
-          });
+    if (!keyword) {
+        grid.innerHTML = '';
+        document.getElementById('resultCount').textContent = 0;
+        return;
+    }
 
-          if (!response.ok) throw new Error('서버 오류');
+    grid.innerHTML = `<div class="empty-state">검색 중...</div>`;
 
-          const data = await response.json();
-          console.log('검색 결과:', data);
-          // TODO: 결과 렌더링 처리
+    try {
+        const response = await fetch('/api/drugs/select_drug', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ keyword: keyword })
+        });
 
-      } catch (err) {
-          console.error('검색 실패:', err);
-      }
+        if (!response.ok) throw new Error('서버 오류');
+
+        const result = await response.json();
+        const data = result.data; // ✅ result.data 배열 접근
+
+        if (!data || data.length === 0) {
+            document.getElementById('resultCount').textContent = 0;
+            grid.innerHTML = `<div class="empty-state">조건에 맞는 알약을 찾지 못했어요.</div>`;
+            return;
+        }
+
+        document.getElementById('resultCount').textContent = result.count;
+
+        grid.innerHTML = data.map(p => `
+            <div class="pill-card">
+                <div class="pill-card-header">
+                    <div class="pill-color-icon" style="
+                        background: linear-gradient(135deg, var(--muted), white);
+                        overflow: hidden;
+                        display: flex; align-items: center; justify-content: center;
+                    ">
+                        ${p.imgurl
+                            ? `<img src="${p.imgurl}" alt="${p.drugnm}" style="width:100%;height:100%;object-fit:contain;">`
+                            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
+                        }
+                    </div>
+                    <div>
+                        <p class="pill-card-name">${p.drugnm || '—'}</p>
+                        <p class="pill-card-imprint" style="color:var(--muted-fg);font-size:0.75rem;">${p.ingrkr || '—'}</p>
+                    </div>
+                </div>
+                <p class="pill-card-use">${p.catego || '—'}</p>
+                <div class="pill-tags">
+                    ${p.aspect
+                        ? p.aspect.split(' ').map(a => `<span class="pill-tag">${a}</span>`).join('')
+                        : ''
+                    }
+                </div>
+            </div>
+        `).join('');
+
+    } catch (err) {
+        console.error('검색 실패:', err);
+        grid.innerHTML = `<div class="empty-state">오류가 발생했어요. 잠시 후 다시 시도해 주세요.</div>`;
+    }
   }
 
   /* ── 이미지 처리 ── */
