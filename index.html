@@ -11,6 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
   <style>
     /* ── CSS 변수 ── */
     :root {
@@ -242,7 +243,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 0.75rem; border-radius: 1.5rem; border: 2px dashed var(--border);
       background-color: color-mix(in oklab, var(--muted) 40%, transparent);
-      aspect-ratio: 1; cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
+      aspect-ratio: 0.9; cursor: pointer; transition: border-color 0.15s, background-color 0.15s;
     }
     .upload-zone:hover { border-color: var(--primary); background-color: var(--muted); }
     .upload-icon {
@@ -252,7 +253,7 @@
     .upload-icon svg { color: var(--primary-fg); }
     .upload-label { font-weight: 600; }
     .upload-hint { font-size: 0.875rem; color: var(--muted-fg); }
-    .preview-wrapper { position: relative; aspect-ratio: 1; border-radius: 1.5rem; overflow: hidden; box-shadow: var(--shadow-card); }
+    .preview-wrapper { position: relative; aspect-ratio: 0.9; border-radius: 1.5rem; overflow: hidden; box-shadow: var(--shadow-card); }
     .preview-wrapper img { width: 100%; height: 100%; object-fit: cover; }
     .preview-clear {
       position: absolute; top: 0.75rem; right: 0.75rem;
@@ -436,10 +437,11 @@
         <span class="logo-text">RX4U</span>
       </div>
       <nav>
-        <a href="#features">기능</a>
+        <a href="#">서비스 소개</a>
+        <!-- <a href="#features">기능</a>
         <a href="#how">이용방법</a>
         <a href="#filter">조건 검색</a>
-        <a href="#scan">알약 검색</a>
+        <a href="#scan">알약 검색</a> -->
       </nav>
     </div>
   </div>
@@ -465,22 +467,22 @@
           RX4U는 알약의 색상, 모양, 각인을 분석해 약물 정보를 친절하게 알려드립니다.
           안전한 복약을 위한 첫 걸음이에요.
         </p>
-        <div class="hero-btns">
+        <!-- <div class="hero-btns">
           <button class="btn btn-primary btn-lg" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})">
             지금 검색하기
           </button>
           <button class="btn btn-outline btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
             서비스 소개
           </button>
-        </div>
+        </div> -->
       </div>
 
       <div class="hero-visual">
         <div class="hero-visual-bg"></div>
         <div class="glass-card">
           <div class="pill-grid">
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white)" title="캡슐"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white)" title="정제"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/drug_img/4mmn5udgx7cjw.png'); background-size: cover; background-position: left;" title="캡슐"></div>
+            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/drug_img/4mmn5udgx7cjw.png'); background-size: cover; background-position: left;" title="정제"></div>
             <div class="pill-swatch" style="background:linear-gradient(135deg,var(--mint),white)" title="당의정"></div>
             <div class="pill-swatch" style="background:linear-gradient(135deg,var(--sky),white)" title="장용정"></div>
             <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white)" title="서방정"></div>
@@ -491,84 +493,7 @@
       </div>
     </section>
 
-    <!-- ── Filter Section ── -->
-    <section id="filter" class="card-section">
-      <div class="section-head">
-        <div class="section-eyebrow">
-          <!-- Filter icon -->
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-          조건으로 찾기
-        </div>
-        <h2 class="section-title">모양·색상·크기로 알약 검색</h2>
-        <p class="section-sub">사진이 없어도 외형 정보만으로 알약을 찾아볼 수 있어요</p>
-      </div>
 
-      <div class="search-bar">
-        <!-- Search icon -->
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input type="text" id="searchInput" placeholder="약 이름, 각인, 효능으로 검색" oninput="renderPills()" />
-      </div>
-
-      <div class="filter-grid">
-        <div>
-          <p class="filter-label">모양</p>
-          <div class="filter-chips" id="chips-shape">
-            <button class="chip" data-filter="shape" data-value="원형" onclick="toggleFilter('shape','원형')">원형</button>
-            <button class="chip" data-filter="shape" data-value="타원형" onclick="toggleFilter('shape','타원형')">타원형</button>
-            <button class="chip" data-filter="shape" data-value="장방형" onclick="toggleFilter('shape','장방형')">장방형</button>
-            <button class="chip" data-filter="shape" data-value="캡슐" onclick="toggleFilter('shape','캡슐')">캡슐</button>
-          </div>
-        </div>
-        <div>
-          <p class="filter-label">색상</p>
-          <div class="filter-chips" id="chips-color">
-            <button class="chip" data-filter="color" data-value="흰색" onclick="toggleFilter('color','흰색')">
-              <span class="color-dot" style="background:oklch(0.98 0 0)"></span>흰색
-            </button>
-            <button class="chip" data-filter="color" data-value="노란색" onclick="toggleFilter('color','노란색')">
-              <span class="color-dot" style="background:var(--peach)"></span>노란색
-            </button>
-            <button class="chip" data-filter="color" data-value="분홍색" onclick="toggleFilter('color','분홍색')">
-              <span class="color-dot" style="background:oklch(0.88 0.07 10)"></span>분홍색
-            </button>
-            <button class="chip" data-filter="color" data-value="파란색" onclick="toggleFilter('color','파란색')">
-              <span class="color-dot" style="background:var(--sky)"></span>파란색
-            </button>
-            <button class="chip" data-filter="color" data-value="주황색" onclick="toggleFilter('color','주황색')">
-              <span class="color-dot" style="background:oklch(0.85 0.1 50)"></span>주황색
-            </button>
-          </div>
-        </div>
-        <div>
-          <p class="filter-label">크기</p>
-          <div class="filter-chips" id="chips-size">
-            <button class="chip" data-filter="size" data-value="소" onclick="toggleFilter('size','소')">소</button>
-            <button class="chip" data-filter="size" data-value="중" onclick="toggleFilter('size','중')">중</button>
-            <button class="chip" data-filter="size" data-value="대" onclick="toggleFilter('size','대')">대</button>
-          </div>
-        </div>
-        <div>
-          <p class="filter-label">종류</p>
-          <div class="filter-chips" id="chips-type">
-            <button class="chip" data-filter="type" data-value="정제" onclick="toggleFilter('type','정제')">정제</button>
-            <button class="chip" data-filter="type" data-value="캡슐" onclick="toggleFilter('type','캡슐')">캡슐</button>
-            <button class="chip" data-filter="type" data-value="당의정" onclick="toggleFilter('type','당의정')">당의정</button>
-            <button class="chip" data-filter="type" data-value="필름코팅" onclick="toggleFilter('type','필름코팅')">필름코팅</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="filter-footer">
-        <p class="result-count">총 <strong id="resultCount">12</strong>개의 결과</p>
-        <button class="btn btn-ghost" onclick="resetFilters()">
-          <!-- X icon -->
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-          필터 초기화
-        </button>
-      </div>
-
-      <div class="pill-result-grid" id="pillGrid"></div>
-    </section>
 
     <!-- ── Scan Section ── -->
     <section id="scan" class="card-section">
@@ -687,11 +612,6 @@
               <p class="tip-card-desc">알약이 화면의 50% 이상 차지하도록 가까이 촬영</p>
             </div>
           </div>
-          <div class="disclaimer">
-            <!-- ShieldCheck icon -->
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-            <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
-          </div>
         </div>
 
         <!-- 업로드 + 분석 -->
@@ -722,13 +642,20 @@
         </div>
       </div>
 
-      <!-- 분석 결과 -->
-      <div class="result-area">
-        <div class="result-title">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-          분석 결과
-        </div>
+     
+    </section>
 
+    <!-- 결과 섹션 -->
+    <section id="result" class="card-section">
+      <div class="section-head">
+        <h2 class="section-title">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+          분석 결과
+        </h2>
+      </div>
+
+       <!-- 분석 결과 -->
+      <div class="result-area">
         <div id="resultEmpty" class="result-empty">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
           <p style="font-size:0.875rem">알약 이미지를 업로드하고 분석하기 버튼을 눌러 주세요</p>
@@ -739,7 +666,7 @@
           <p style="font-size:0.875rem;color:var(--muted-fg)">AI가 알약을 분석하는 중이에요...</p>
         </div>
 
-        <div id="resultContent" style="display:none">
+        <div id="resultContent" style="display:block">
           <!-- 탭 목록 -->
           <div class="tabs-list">
             <button class="tab-btn active" data-tab="basic" onclick="switchTab('basic')">
@@ -777,6 +704,85 @@
           <div id="tab-precautions" class="tab-panel"></div>
         </div>
       </div>
+    </section>
+
+    <!-- ── Filter Section ── -->
+    <section id="filter" class="card-section">
+      <div class="section-head">
+        <div class="section-eyebrow">
+          <!-- Filter icon -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+          조건으로 찾기
+        </div>
+        <h2 class="section-title">모양·색상·크기로 알약 검색</h2>
+        <p class="section-sub">사진이 없어도 외형 정보만으로 알약을 찾아볼 수 있어요</p>
+      </div>
+
+      <div class="search-bar">
+        <!-- Search icon -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchInput" placeholder="약 이름, 각인, 효능으로 검색" oninput="renderPills()" />
+      </div>
+
+      <div class="filter-grid">
+        <div>
+          <p class="filter-label">모양</p>
+          <div class="filter-chips" id="chips-shape">
+            <button class="chip" data-filter="shape" data-value="원형" onclick="toggleFilter('shape','원형')">원형</button>
+            <button class="chip" data-filter="shape" data-value="타원형" onclick="toggleFilter('shape','타원형')">타원형</button>
+            <button class="chip" data-filter="shape" data-value="장방형" onclick="toggleFilter('shape','장방형')">장방형</button>
+            <button class="chip" data-filter="shape" data-value="캡슐" onclick="toggleFilter('shape','캡슐')">캡슐</button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-label">색상</p>
+          <div class="filter-chips" id="chips-color">
+            <button class="chip" data-filter="color" data-value="흰색" onclick="toggleFilter('color','흰색')">
+              <span class="color-dot" style="background:oklch(0.98 0 0)"></span>흰색
+            </button>
+            <button class="chip" data-filter="color" data-value="노란색" onclick="toggleFilter('color','노란색')">
+              <span class="color-dot" style="background:var(--peach)"></span>노란색
+            </button>
+            <button class="chip" data-filter="color" data-value="분홍색" onclick="toggleFilter('color','분홍색')">
+              <span class="color-dot" style="background:oklch(0.88 0.07 10)"></span>분홍색
+            </button>
+            <button class="chip" data-filter="color" data-value="파란색" onclick="toggleFilter('color','파란색')">
+              <span class="color-dot" style="background:var(--sky)"></span>파란색
+            </button>
+            <button class="chip" data-filter="color" data-value="주황색" onclick="toggleFilter('color','주황색')">
+              <span class="color-dot" style="background:oklch(0.85 0.1 50)"></span>주황색
+            </button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-label">크기</p>
+          <div class="filter-chips" id="chips-size">
+            <button class="chip" data-filter="size" data-value="소" onclick="toggleFilter('size','소')">소</button>
+            <button class="chip" data-filter="size" data-value="중" onclick="toggleFilter('size','중')">중</button>
+            <button class="chip" data-filter="size" data-value="대" onclick="toggleFilter('size','대')">대</button>
+          </div>
+        </div>
+        <div>
+          <p class="filter-label">종류</p>
+          <div class="filter-chips" id="chips-type">
+            <button class="chip" data-filter="type" data-value="정제" onclick="toggleFilter('type','정제')">정제</button>
+            <button class="chip" data-filter="type" data-value="캡슐" onclick="toggleFilter('type','캡슐')">캡슐</button>
+            <button class="chip" data-filter="type" data-value="당의정" onclick="toggleFilter('type','당의정')">당의정</button>
+            <button class="chip" data-filter="type" data-value="필름코팅" onclick="toggleFilter('type','필름코팅')">필름코팅</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <p class="result-count">총 <strong id="resultCount">12</strong>개의 결과</p>
+        <button class="btn btn-ghost" onclick="resetFilters()">
+          <!-- X icon -->
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          필터 초기화
+        </button>
+      </div>
+
+      <div class="pill-result-grid" id="pillGrid"></div>
     </section>
 
     <!-- ── Features ── -->
@@ -865,6 +871,7 @@
   /* ── 필터 상태 ── */
   const filters = { shape: null, color: null, size: null, type: null };
   let previewDataUrl = null;
+  let imageFile = null;
 
   /* ── 필터 토글 ── */
   function toggleFilter(key, val) {
@@ -933,6 +940,7 @@
 
   function loadFile(file) {
     if (!file.type.startsWith('image/')) { showToast('이미지 파일을 업로드해 주세요', 'error'); return; }
+    imageFile = file
     const reader = new FileReader();
     reader.onload = () => {
       previewDataUrl = reader.result;
@@ -973,10 +981,12 @@
       분석 중...`;
 
     try {
-      const res = await fetch('/api/recognize', {
+      const formData = new FormData();
+      formData.append('image', imageFile);
+
+      const res = await fetch('https://rx-for-you.koreacentral.cloudapp.azure.com/api/drugs/upload_drug_img', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: previewDataUrl }),
+        body: formData,
       });
 
       if (!res.ok) {
