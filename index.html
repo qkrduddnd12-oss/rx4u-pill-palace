@@ -742,6 +742,7 @@
               신뢰도 <span id="rc-prob-val">0</span>%
             </span>
           </div>
+          <div class="pill-tags" id="rc-aspect-tags" style="margin-top:0.25rem"></div>
         </div>
       </div>
 
@@ -1208,6 +1209,18 @@
       confEl.style.display = 'inline-flex';
     } else {
       confEl.style.display = 'none';
+    }
+
+    // 외형 태그 (aspect)
+    const aspectEl = document.getElementById('rc-aspect-tags');
+    if (r.aspect) {
+      aspectEl.innerHTML = r.aspect
+        .split(' ')
+        .filter(Boolean)
+        .map(a => `<span class="pill-tag">${a}</span>`)
+        .join('');
+    } else {
+      aspectEl.innerHTML = '';
     }
 
     // 성분
