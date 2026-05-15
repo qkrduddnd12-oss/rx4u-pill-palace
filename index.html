@@ -174,7 +174,7 @@
     .filter-grid { display: grid; gap: 1.5rem; }
     @media (min-width: 768px) { .filter-grid { grid-template-columns: repeat(4, 1fr); } }
     .filter-label { font-size: 0.875rem; font-weight: 600; margin-bottom: 0.5rem; opacity: 0.8; }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .chip {
       display: inline-flex; align-items: center; gap: 0.375rem;
       border-radius: 9999px; padding: 0.375rem 0.75rem;
@@ -511,7 +511,7 @@
   <div class="container">
 
     <!-- ── Hero ── -->
-    <section class="hero">
+    <section class="hero" style="margin: 0; padding-top: 0;">
       <div class="hero-content">
         <span class="hero-badge">
           <!-- Sparkles -->
@@ -554,7 +554,7 @@
     </section>
 
     <!-- ── Scan Section ── -->
-    <section id="scan" class="card-section">
+    <section id="scan" class="card-section" style="margin: 0;">
       <div class="section-head">
         <h2 class="section-title">알약 이미지 업로드</h2>
         <p class="section-sub">알약 사진을 올리면 AI가 즉시 분석해 드려요</p>
@@ -767,7 +767,7 @@
         <div class="rc-card">
           <p class="rc-card-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            효능·효과
+            효능 · 효과
           </p>
           <p class="rc-text" id="rc-effect-text" style="color:var(--muted-fg)"></p>
         </div>
@@ -776,7 +776,7 @@
         <div class="rc-card">
           <p class="rc-card-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
-            용법·용량
+            용법 · 용량
           </p>
           <p class="rc-text" id="rc-dosage-text" style="color:var(--muted-fg)"></p>
         </div>
@@ -794,7 +794,7 @@
         <div class="rc-card">
           <p class="rc-card-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
-            DUR 정보
+            의약품 안전성 정보 (DUR)
           </p>
           <p class="rc-text" id="rc-dur-text" style="color:var(--muted-fg)">—</p>
         </div>
@@ -803,7 +803,7 @@
         <div class="rc-card">
           <p class="rc-card-title">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            도핑 정보
+            도핑금지 약물정보
           </p>
           <p class="rc-text" id="rc-doping-text" style="color:var(--muted-fg)">—</p>
         </div>
@@ -828,7 +828,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           조건으로 찾기
         </div>
-        <h2 class="section-title">모양·색상·크기로 알약 검색</h2>
+        <h2 class="section-title">모양 · 색상 · 제형 · 카테고리로 알약 검색</h2>
         <p class="section-sub">사진이 없어도 외형 정보만으로 알약을 찾아볼 수 있어요</p>
       </div>
 
@@ -839,7 +839,7 @@
           <input 
               type="text" 
               id="searchInput" 
-              placeholder="약 이름, 각인, 효능으로 검색"
+              placeholder="약 이름, 성분으로 검색"
               onkeydown="if(event.key === 'Enter') renderPills_api()"
           />
       </div>
@@ -848,53 +848,76 @@
         <div>
           <p class="filter-label">모양</p>
           <div class="filter-chips" id="chips-shape">
-            <button class="chip" data-filter="shape" data-value="원형" onclick="toggleFilter('shape','원형')">원형</button>
-            <button class="chip" data-filter="shape" data-value="타원형" onclick="toggleFilter('shape','타원형')">타원형</button>
-            <button class="chip" data-filter="shape" data-value="장방형" onclick="toggleFilter('shape','장방형')">장방형</button>
-            <button class="chip" data-filter="shape" data-value="캡슐" onclick="toggleFilter('shape','캡슐')">캡슐</button>
+            <button class="chip" data-filter="shape" data-value="타원 계열">타원 계열</button>
+            <button class="chip" data-filter="shape" data-value="원형 계열">원형 계열</button>
+            <button class="chip" data-filter="shape" data-value="삼각형">삼각형</button>
+            <button class="chip" data-filter="shape" data-value="사각형">사각형</button>
+            <button class="chip" data-filter="shape" data-value="팔각형">팔각형</button>
+            <button class="chip" data-filter="shape" data-value="아몬드 계열">아몬드 계열</button>
           </div>
         </div>
         <div>
           <p class="filter-label">색상</p>
           <div class="filter-chips" id="chips-color">
-            <button class="chip" data-filter="color" data-value="흰색" onclick="toggleFilter('color','흰색')">
-              <span class="color-dot" style="background:oklch(0.98 0 0)"></span>흰색
+            <button class="chip" data-filter="color" data-value="백/회색 계열">
+              <span class="color-dot" style="background: oklch(0.98 0.01 280)"></span>백/회색 계열
             </button>
-            <button class="chip" data-filter="color" data-value="노란색" onclick="toggleFilter('color','노란색')">
-              <span class="color-dot" style="background:var(--peach)"></span>노란색
+
+            <button class="chip" data-filter="color" data-value="황색 계열">
+              <span class="color-dot" style="background: oklch(0.89 0.15 95)"></span>황색 계열
             </button>
-            <button class="chip" data-filter="color" data-value="분홍색" onclick="toggleFilter('color','분홍색')">
-              <span class="color-dot" style="background:oklch(0.88 0.07 10)"></span>분홍색
+
+            <button class="chip" data-filter="color" data-value="적색 계열">
+              <span class="color-dot" style="background: oklch(0.75 0.18 25)"></span>적색 계열
             </button>
-            <button class="chip" data-filter="color" data-value="파란색" onclick="toggleFilter('color','파란색')">
-              <span class="color-dot" style="background:var(--sky)"></span>파란색
+
+            <button class="chip" data-filter="color" data-value="청/녹색 계열">
+              <span class="color-dot" style="background: oklch(0.82 0.12 195)"></span>청/녹색 계열
             </button>
-            <button class="chip" data-filter="color" data-value="주황색" onclick="toggleFilter('color','주황색')">
-              <span class="color-dot" style="background:oklch(0.85 0.1 50)"></span>주황색
+
+            <button class="chip" data-filter="color" data-value="자색 계열">
+              <span class="color-dot" style="background: oklch(0.78 0.1 300)"></span>자색 계열
             </button>
           </div>
         </div>
-        <div>
+        <!-- <div>
           <p class="filter-label">크기</p>
           <div class="filter-chips" id="chips-size">
             <button class="chip" data-filter="size" data-value="소" onclick="toggleFilter('size','소')">소</button>
             <button class="chip" data-filter="size" data-value="중" onclick="toggleFilter('size','중')">중</button>
             <button class="chip" data-filter="size" data-value="대" onclick="toggleFilter('size','대')">대</button>
           </div>
+        </div> -->
+        <div>
+          <p class="filter-label">제형</p>
+          <div class="filter-chips" id="chips-dosageForm">
+            <button class="chip" data-filter="dosageForm" data-value="정제" >정제</button>
+            <button class="chip" data-filter="dosageForm" data-value="경질 캡슐" >경질 캡슐</button>
+            <button class="chip" data-filter="dosageForm" data-value="연질 캡슐" >연질 캡슐</button>
+          </div>
         </div>
         <div>
-          <p class="filter-label">종류</p>
-          <div class="filter-chips" id="chips-type">
-            <button class="chip" data-filter="type" data-value="정제" onclick="toggleFilter('type','정제')">정제</button>
-            <button class="chip" data-filter="type" data-value="캡슐" onclick="toggleFilter('type','캡슐')">캡슐</button>
-            <button class="chip" data-filter="type" data-value="당의정" onclick="toggleFilter('type','당의정')">당의정</button>
-            <button class="chip" data-filter="type" data-value="필름코팅" onclick="toggleFilter('type','필름코팅')">필름코팅</button>
+          <p class="filter-label">카테고리</p>
+          <div class="filter-chips" id="chips-category">
+            <button class="chip" data-filter="category" data-value="감기/알레르기" >감기/알레르기</button>
+            <button class="chip" data-filter="category" data-value="정신과" >정신과</button>
+            <button class="chip" data-filter="category" data-value="비뇨기" >비뇨기</button>
+            <button class="chip" data-filter="category" data-value="심혈관/대사" >심혈관/대사</button>
+            <button class="chip" data-filter="category" data-value="소화기" >소화기</button>
+            <button class="chip" data-filter="category" data-value="진통/해열" >진통/해열</button>
+            <button class="chip" data-filter="category" data-value="호흡기/천식" >호흡기/천식</button>
+            <button class="chip" data-filter="category" data-value="간/담도" >간/담도</button>
+            <button class="chip" data-filter="category" data-value="항생제" >항생제</button>
+            <button class="chip" data-filter="category" data-value="근골격" >근골격</button>
+            <button class="chip" data-filter="category" data-value="눈/귀" >눈/귀</button>
+            <button class="chip" data-filter="category" data-value="피부" >피부</button>
+            <button class="chip" data-filter="category" data-value="갑상선" >갑상선</button>
           </div>
         </div>
       </div>
 
       <div class="filter-footer">
-        <p class="result-count">총 <strong id="resultCount">12</strong>개의 결과</p>
+        <p class="result-count">총 <strong id="resultCount">0</strong>개의 결과</p>
         <button class="btn btn-ghost" onclick="resetFilters()">
           <!-- X icon -->
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
@@ -1005,8 +1028,14 @@
   function resetFilters() {
     Object.keys(filters).forEach(k => filters[k] = null);
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    document.getElementById('searchInput').value = '';
-    renderPills();
+    // document.getElementById('searchInput').value = '';
+    currentFilters = {
+        shape: '',
+        color: '',
+        dosageForm: '',
+        category: ''
+    };
+    renderPills_api();
   }
 
   /* ── 알약 목록 렌더링 ── */
@@ -1046,6 +1075,35 @@
     `).join('');
   }
 
+  // 필터링 기능
+  let currentFilters = {
+    shape: '',
+    color: '',
+    dosageForm: '',
+    category: ''
+  };
+
+  const filterChips = document.querySelectorAll('.chip');
+
+  filterChips.forEach(chip => {
+      chip.addEventListener('click', function() {
+          // 해당 필터 그룹 내에서만 active 클래스 토글 (다중 그룹 대응)
+          const parentGroup = this.closest('.filter-chips');
+          parentGroup.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          // 필터 종류(data-type)와 값(data-value) 가져오기
+          // 예: <div class="chip" data-type="color" data-value="white">...</div>
+          const filterType = this.dataset.filter; // shape, color, category 등
+          const filterValue = this.dataset.value || this.innerText.trim();
+
+          // 필터 상태 업데이트
+          currentFilters[filterType] = filterValue;
+
+          // 모든 필터 조건이 담긴 객체를 인자로 전달하여 API 호출
+          renderPills_api();
+      });
+  });
+
   // 검색기능
   async function renderPills_api() {
     const keyword = document.querySelector('#searchInput').value.trim();
@@ -1053,8 +1111,8 @@
 
     if (!keyword) {
         grid.innerHTML = '';
-        document.getElementById('resultCount').textContent = 0;
-        return;
+        // document.getElementById('resultCount').textContent = 0;
+        // return;
     }
 
     grid.innerHTML = `<div class="empty-state">검색 중...</div>`;
@@ -1063,7 +1121,7 @@
         const response = await fetch('/api/drugs/select_drug', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ keyword: keyword })
+            body: JSON.stringify({ keyword: keyword, filters: currentFilters })
         });
 
         if (!response.ok) throw new Error('서버 오류');
