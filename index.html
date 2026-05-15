@@ -75,7 +75,7 @@
     .logo-text { font-size: 1.25rem; font-weight: 700; }
     nav { display: flex; gap: 2rem; font-size: 0.875rem; color: var(--muted-fg); }
     nav a:hover { color: var(--foreground); }
-    @media (max-width: 768px) { nav { display: none; } }
+    @media (max-width: 768px) { nav { display: flex; } }
 
     /* ── 버튼 ── */
     .btn {
@@ -192,6 +192,7 @@
     @media (min-width: 640px) { .pill-result-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (min-width: 1024px) { .pill-result-grid { grid-template-columns: repeat(3, 1fr); } }
     .pill-card {
+      position: relative;
       border-radius: 1.5rem;
       background: linear-gradient(to bottom right, var(--card), color-mix(in oklab, var(--muted) 40%, transparent));
       padding: 1.25rem; box-shadow: var(--shadow-card); transition: transform 0.2s, box-shadow 0.2s;
@@ -375,6 +376,63 @@
     .toast-error { border-left: 4px solid oklch(0.74 0.15 25); }
     .toast-success { border-left: 4px solid oklch(0.7 0.15 150); }
     @keyframes slideIn { from { opacity: 0; transform: translateY(-0.5rem); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── 즐겨찾기 하트 버튼 ── */
+    .fav-btn {
+      width: 2rem; height: 2rem; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9999px; background: var(--card);
+      box-shadow: var(--shadow-card); transition: transform 0.15s;
+    }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn svg { fill: none; color: var(--muted-fg); transition: fill 0.15s, color 0.15s; }
+    .fav-btn.active svg { fill: #ef4444; color: #ef4444; }
+    .pill-card .fav-btn { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; }
+
+    /* ── 헤더 즐겨찾기 버튼 ── */
+    .fav-nav-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.4rem 0.9rem; border-radius: 9999px;
+      font-size: 0.875rem; font-weight: 600;
+      color: var(--muted-fg); border: 1.5px solid var(--border);
+      background: var(--card); transition: background 0.15s, color 0.15s;
+    }
+    .fav-nav-btn:hover { background: var(--muted); color: var(--foreground); }
+    .fav-badge {
+      background: #ef4444; color: #fff; font-size: 0.65rem; font-weight: 700;
+      min-width: 1.1rem; height: 1.1rem; border-radius: 9999px;
+      display: none; align-items: center; justify-content: center; padding: 0 0.25rem;
+    }
+    .fav-badge.show { display: inline-flex; }
+
+    /* ── 이용 고지 배너 ── */
+    #consent-banner {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 3rem); max-width: 36rem;
+      background: var(--card); border-radius: 1rem;
+      box-shadow: 0 8px 32px -8px oklch(0.3 0.06 280 / 0.35);
+      border: 1px solid var(--border); padding: 1rem 1.25rem;
+      display: none; align-items: flex-start; gap: 0.75rem; z-index: 7000;
+    }
+    #consent-banner.show { display: flex; animation: slideInUp 0.3s ease-out; }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateX(-50%) translateY(1rem); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    .consent-icon {
+      width: 2rem; height: 2rem; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 0.5rem; background: oklch(0.95 0.05 10);
+    }
+    .consent-text { flex: 1; }
+    .consent-text strong { font-size: 0.875rem; font-weight: 700; display: block; margin-bottom: 0.2rem; }
+    .consent-text p { font-size: 0.78rem; color: var(--muted-fg); line-height: 1.4; }
+    .consent-close {
+      width: 1.75rem; height: 1.75rem; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 9999px; color: var(--muted-fg); transition: background 0.15s;
+    }
+    .consent-close:hover { background: var(--muted); color: var(--foreground); }
 
     /* ════════════════════════════════════════
        ★ 모달 팝업 스타일 (새로 추가)
@@ -821,6 +879,24 @@
 <!-- ── Toast 컨테이너 ── -->
 <div id="toast-container"></div>
 
+<!-- ── 즐겨찾기 이용 고지 배너 ── -->
+<div id="consent-banner" role="alert">
+  <div class="consent-icon">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+    </svg>
+  </div>
+  <div class="consent-text">
+    <strong>즐겨찾기 저장 안내</strong>
+    <p>즐겨찾기 목록은 이 기기의 브라우저 저장소(localStorage)에 저장됩니다. 브라우저 데이터 삭제 시 초기화될 수 있습니다.</p>
+  </div>
+  <button class="consent-close" onclick="closeConsentBanner()" aria-label="닫기">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+    </svg>
+  </button>
+</div>
+
 <!-- ════════════════════════════════════════
      ★ 약품 상세 모달 (새로 추가)
 ════════════════════════════════════════ -->
@@ -836,11 +912,18 @@
         </svg>
         약품 상세 정보
       </span>
-      <button class="modal-close-btn" onclick="closeModal()" aria-label="닫기">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
-        </svg>
-      </button>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <button class="fav-btn" id="modal-fav-btn" data-drugcd="" onclick="toggleFavorite(this.dataset.drugcd, this)" aria-label="즐겨찾기" style="position:static;box-shadow:none;background:var(--muted)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+        </button>
+        <button class="modal-close-btn" onclick="closeModal()" aria-label="닫기">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- 모달 본문 -->
@@ -980,7 +1063,15 @@
         </div>
         <span class="logo-text">RX4U</span>
       </div>
-      <nav></nav>
+      <nav>
+        <a href="favorites.html" class="fav-nav-btn" id="fav-nav-btn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+          </svg>
+          즐겨찾기
+          <span class="fav-badge" id="fav-badge"></span>
+        </a>
+      </nav>
     </div>
   </div>
 </header>
@@ -1183,7 +1274,12 @@
           <p style="font-size:0.875rem;color:var(--muted-fg)">AI가 알약을 분석하는 중이에요...</p>
         </div>
 
-        <div class="rc-header" id="rc-header" style="display:none">
+        <div class="rc-header" id="rc-header" style="display:none; position:relative">
+          <button class="fav-btn" id="rc-fav-btn" data-drugcd="" onclick="toggleFavorite(this.dataset.drugcd, this)" aria-label="즐겨찾기" style="position:absolute;top:0;right:0;z-index:1">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </button>
           <div class="rc-img-wrap">
             <img id="rc-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:0.75rem;" />
             <div id="rc-img-placeholder" class="rc-img-placeholder">
@@ -1474,6 +1570,12 @@
     // 약품명 / 카테고리
     document.getElementById('modal-drug-name').textContent = r.drugnm || '—';
     document.getElementById('modal-catego').textContent    = r.catego || '—';
+    const modalFavBtn = document.getElementById('modal-fav-btn');
+    if (modalFavBtn && r.drugcd) {
+      modalFavBtn.dataset.drugcd = r.drugcd;
+      if (isFavorite(r.drugcd)) modalFavBtn.classList.add('active');
+      else modalFavBtn.classList.remove('active');
+    }
 
     // 외형 태그
     const aspectEl = document.getElementById('modal-aspect-tags');
@@ -1632,8 +1734,14 @@
 
       document.getElementById('resultCount').textContent = result.count;
 
+      const favs = getFavorites();
       grid.innerHTML = data.map(p => `
         <div class="pill-card" data-drugcd="${p.drugcd || ''}" onclick="handlePillCardClick(this)">
+          <button class="fav-btn${favs.includes(p.drugcd) ? ' active' : ''}" data-drugcd="${p.drugcd || ''}" onclick="event.stopPropagation();toggleFavorite('${p.drugcd || ''}',this)" aria-label="즐겨찾기">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </button>
           <div class="pill-card-header">
             <div class="pill-color-icon" style="
               background: linear-gradient(135deg, var(--muted), white);
@@ -1786,6 +1894,12 @@
 
     document.getElementById('rc-drug-name').textContent = r.drugnm || '—';
     document.getElementById('rc-catego').textContent    = r.catego || '—';
+    const rcFavBtn = document.getElementById('rc-fav-btn');
+    if (rcFavBtn && r.drugcd) {
+      rcFavBtn.dataset.drugcd = r.drugcd;
+      if (isFavorite(r.drugcd)) rcFavBtn.classList.add('active');
+      else rcFavBtn.classList.remove('active');
+    }
     const confEl = document.getElementById('rc-confidence');
     if (r.probability != null) {
       document.getElementById('rc-prob-val').textContent = r.probability;
@@ -1879,6 +1993,59 @@
       }
     } catch (e) {}
   })();
+
+  /* ════════════════════════════════════════
+     즐겨찾기
+  ════════════════════════════════════════ */
+  const FAV_KEY     = 'rx4u_favorites';
+  const CONSENT_KEY = 'rx4u_fav_consent';
+
+  function getFavorites() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
+  }
+  function saveFavorites(arr) {
+    localStorage.setItem(FAV_KEY, JSON.stringify(arr));
+  }
+  function isFavorite(drugcd) {
+    return getFavorites().includes(drugcd);
+  }
+  function updateFavBadge() {
+    const count = getFavorites().length;
+    const badge = document.getElementById('fav-badge');
+    if (!badge) return;
+    badge.textContent = count;
+    if (count > 0) badge.classList.add('show');
+    else badge.classList.remove('show');
+  }
+  function toggleFavorite(drugcd, btnEl) {
+    if (!drugcd) return;
+    const favs = getFavorites();
+    const idx  = favs.indexOf(drugcd);
+    const added = idx < 0;
+    if (added) {
+      favs.push(drugcd);
+      if (!localStorage.getItem(CONSENT_KEY)) showConsentBanner();
+    } else {
+      favs.splice(idx, 1);
+    }
+    saveFavorites(favs);
+    document.querySelectorAll(`.fav-btn[data-drugcd="${CSS.escape(drugcd)}"]`).forEach(b => {
+      if (added) b.classList.add('active');
+      else b.classList.remove('active');
+    });
+    updateFavBadge();
+    showToast(added ? '즐겨찾기에 추가했어요 ♥' : '즐겨찾기에서 제거했어요', added ? 'success' : 'error');
+  }
+  function showConsentBanner() {
+    const banner = document.getElementById('consent-banner');
+    if (banner) banner.classList.add('show');
+  }
+  function closeConsentBanner() {
+    const banner = document.getElementById('consent-banner');
+    if (banner) banner.classList.remove('show');
+    try { localStorage.setItem(CONSENT_KEY, '1'); } catch (e) {}
+  }
+  updateFavBadge();
 </script>
 </body>
 </html>
