@@ -683,7 +683,7 @@
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
             <p class="upload-label">클릭하여 이미지 선택</p>
-            <p class="upload-hint">PNG · JPG · WEBP</p>
+            <p class="upload-hint">PNG · JPG · JPEG · WEBP · HEIC</p>
           </div>
 
           <div id="previewWrapper" class="preview-wrapper" style="display:none">
@@ -1109,10 +1109,11 @@
     const keyword = document.querySelector('#searchInput').value.trim();
     const grid = document.getElementById('pillGrid');
 
-    if (!keyword) {
+    const isFiltersEmpty = Object.values(currentFilters).every(value => value === '');
+    if (!keyword && isFiltersEmpty) {
         grid.innerHTML = '';
-        // document.getElementById('resultCount').textContent = 0;
-        // return;
+        document.getElementById('resultCount').textContent = 0;
+        return;
     }
 
     grid.innerHTML = `<div class="empty-state">검색 중...</div>`;
