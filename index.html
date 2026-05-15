@@ -506,6 +506,55 @@
       color: var(--muted-fg);
       margin-top: 0.5rem;
     }
+
+    /* ════════════════════════════════════════
+      맨 위로 가기 버튼
+    ════════════════════════════════════════ */
+    .scroll-top-btn {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 3rem;
+      height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 9999px;
+      background: linear-gradient(135deg, var(--primary), oklch(0.78 0.1 300));
+      color: white;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(1rem);
+      transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, box-shadow 0.2s;
+      z-index: 500;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      box-shadow: 0 16px 50px -15px color-mix(in oklab, var(--primary) 70%, transparent);
+      transform: translateY(-3px);
+    }
+
+    .scroll-top-btn:active {
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+      .scroll-top-btn {
+        right: 1rem;
+        bottom: 1rem;
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1065,6 +1114,16 @@
   <div class="container">© 2026 RX4U · 알약 이미지 인식 서비스</div>
 </footer>
 
+<!-- ════════════════════════════════════════
+     맨 위로 가기 버튼
+════════════════════════════════════════ -->
+<button id="scroll-top-btn" class="scroll-top-btn" onclick="scrollToTop()" aria-label="맨 위로 가기">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+       stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+</button>
+
 <script>
   /* ════════════════════════════════════════
      ★ 모달 팝업 로직 (새로 추가)
@@ -1393,6 +1452,16 @@
 
       const data = await res.json();
       renderResult(data);
+
+      // ★ 결과 섹션으로 스크롤 (상단 80px 여백)
+      const resultSection = document.getElementById('result');
+      const yOffset = -20;  // 음수일수록 더 위쪽으로
+      const targetY = resultSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+      window.scrollTo({
+        top: targetY,
+        behavior: 'smooth'
+      });
     } catch {
       showToast('네트워크 오류가 발생했습니다', 'error');
       document.getElementById('resultLoading').style.display = 'none';
@@ -1467,6 +1536,22 @@
     c.appendChild(t);
     setTimeout(() => t.remove(), 3500);
   }
+
+  /* ════════════════════════════════════════
+    맨 위로 가기 버튼
+  ════════════════════════════════════════ */
+  function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  window.addEventListener('scroll', function() {
+    const btn = document.getElementById('scroll-top-btn');
+    if (window.pageYOffset > 400) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });  
 </script>
 </body>
 </html>
