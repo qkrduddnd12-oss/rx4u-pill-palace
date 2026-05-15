@@ -790,6 +790,24 @@
           <p class="rc-text" id="rc-precau-text" style="color:var(--muted-fg)"></p>
         </div>
 
+        <!-- DUR정보 -->
+        <div class="rc-card">
+          <p class="rc-card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
+            DUR 정보
+          </p>
+          <p class="rc-text" id="rc-dur-text" style="color:var(--muted-fg)">—</p>
+        </div>
+
+        <!-- 도핑정보 -->
+        <div class="rc-card">
+          <p class="rc-card-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            도핑 정보
+          </p>
+          <p class="rc-text" id="rc-doping-text" style="color:var(--muted-fg)">—</p>
+        </div>
+
         <!-- 동일 카테고리 -->
         <div class="rc-card rc-card-full" id="rc-same-card" style="display:block">
           <p class="rc-card-title">
@@ -1238,10 +1256,12 @@
       ingrList.innerHTML = `<span style="font-size:0.875rem;color:var(--muted-fg)">정보 없음</span>`;
     }
 
-    // 효능·효과 / 용법·용량 / 주의사항
-    document.getElementById('rc-effect-text').textContent = r.effect  || '—';
-    document.getElementById('rc-dosage-text').textContent = r.dosage  || '—';
-    document.getElementById('rc-precau-text').textContent = r.precau  || '—';
+    // 효능·효과 / 용법·용량 / 주의사항 / DUR / 도핑
+    document.getElementById('rc-effect-text').textContent  = r.effect  || '—';
+    document.getElementById('rc-dosage-text').textContent  = r.dosage  || '—';
+    document.getElementById('rc-precau-text').textContent  = r.precau  || '—';
+    document.getElementById('rc-dur-text').textContent     = r.durinf  || '—';
+    document.getElementById('rc-doping-text').textContent  = r.doping  || '—';
 
     // 동일 카테고리
     const sameList = r.same_catego_drugs || [];
