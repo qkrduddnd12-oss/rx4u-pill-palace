@@ -39,7 +39,6 @@
       --gradient-soft: linear-gradient(135deg, var(--peach), var(--lavender));
     }
 
-    /* ── 리셋 & 기본 ── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Quicksand", "Noto Sans KR", system-ui, sans-serif;
@@ -58,7 +57,6 @@
     input, textarea { font-family: inherit; }
     ul { list-style: none; }
 
-    /* ── 레이아웃 ── */
     .container { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
     /* ── Header ── */
@@ -101,7 +99,6 @@
     .btn-lg { padding: 0.75rem 1.75rem; font-size: 1rem; }
     .btn-full { width: 100%; }
 
-    /* ── 섹션 공통 ── */
     main { padding-bottom: 6rem; }
     section { margin-top: 2.5rem; }
 
@@ -186,7 +183,6 @@
     .chip.active { background-color: var(--primary); color: var(--primary-fg); box-shadow: var(--shadow-soft); }
     .color-dot { width: 0.75rem; height: 0.75rem; border-radius: 9999px; border: 1px solid var(--border); }
 
-    /* ── 결과 카운트 & 초기화 ── */
     .filter-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 1.5rem; }
     .result-count { font-size: 0.875rem; color: var(--muted-fg); }
     .result-count strong { color: var(--foreground); }
@@ -198,9 +194,10 @@
     .pill-card {
       border-radius: 1.5rem;
       background: linear-gradient(to bottom right, var(--card), color-mix(in oklab, var(--muted) 40%, transparent));
-      padding: 1.25rem; box-shadow: var(--shadow-card); transition: transform 0.2s;
+      padding: 1.25rem; box-shadow: var(--shadow-card); transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer; /* ★ 클릭 가능 표시 */
     }
-    .pill-card:hover { transform: translateY(-4px); }
+    .pill-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px -16px oklch(0.6 0.05 280 / 0.35); }
     .pill-card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
     .pill-color-icon { width: 3rem; height: 3rem; border-radius: 0.75rem; box-shadow: var(--shadow-soft); flex-shrink: 0; }
     .pill-card-name { font-weight: 800; line-height: 1.3; }
@@ -222,22 +219,14 @@
     .scan-grid { display: grid; gap: 2rem; }
     @media (min-width: 768px) { .scan-grid { grid-template-columns: 1fr 1fr; } }
 
-    /* ── 촬영 주의사항 ── */
     .tips-panel { border-radius: 1.5rem; background-color: color-mix(in oklab, var(--muted) 40%, transparent); padding: 1.5rem; }
     .tips-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.375rem; }
     .tips-sub { font-size: 0.875rem; color: var(--muted-fg); margin-bottom: 1.25rem; }
     .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .tip-card { border-radius: 1rem; background-color: var(--card); padding: 1rem; box-shadow: var(--shadow-card); }
-    .tip-card svg-wrap { display: block; overflow: hidden; border-radius: 0.75rem; margin-bottom: 0.75rem; }
     .tip-card-title { display: flex; align-items: center; gap: 0.375rem; font-size: 0.875rem; font-weight: 700; margin-bottom: 0.25rem; }
     .tip-card-desc { font-size: 0.75rem; color: var(--muted-fg); line-height: 1.5; }
-    .disclaimer {
-      display: flex; align-items: flex-start; gap: 0.5rem;
-      border-radius: 1rem; background-color: color-mix(in oklab, var(--accent) 60%, transparent);
-      padding: 1rem; font-size: 0.75rem; color: var(--accent-fg); margin-top: 1rem; line-height: 1.5;
-    }
 
-    /* ── 업로드 영역 ── */
     .upload-col { display: flex; flex-direction: column; gap: 1rem; }
     .upload-zone {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -265,7 +254,6 @@
     }
     .preview-clear:hover { background-color: var(--card); }
 
-    /* ── 분석 결과 ── */
     .result-area { margin-top: 2rem; }
     .result-title { display: flex; align-items: center; gap: 0.5rem; font-size: 1.125rem; font-weight: 700; margin-bottom: 1rem; }
     .result-empty {
@@ -283,96 +271,10 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { animation: spin 1s linear infinite; color: var(--primary); }
 
-    /* ── 탭 ── */
-    .tabs-list {
-      display: flex; flex-wrap: wrap; gap: 0.25rem; border-radius: 1rem;
-      background-color: color-mix(in oklab, var(--muted) 60%, transparent);
-      padding: 0.375rem; margin-bottom: 1rem;
-    }
-    .tab-btn {
-      display: flex; align-items: center; gap: 0.375rem;
-      border-radius: 0.75rem; padding: 0.5rem 0.75rem;
-      font-size: 0.75rem; font-weight: 600; transition: all 0.15s;
-      color: var(--muted-fg);
-    }
-    .tab-btn:hover { color: var(--foreground); }
-    .tab-btn.active { background-color: var(--card); color: var(--foreground); box-shadow: var(--shadow-card); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
-
-    /* ── 결과 탭 콘텐츠 ── */
-    .info-grid { display: grid; gap: 1rem; }
-    @media (min-width: 640px) { .info-grid { grid-template-columns: 1fr 1fr; } }
-    .info-box { border-radius: 1rem; background-color: color-mix(in oklab, var(--muted) 40%, transparent); padding: 1.25rem; }
-    .info-box.span2 { grid-column: 1 / -1; }
-    .info-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-fg); margin-bottom: 0.375rem; }
-    .info-value { font-size: 1.25rem; font-weight: 800; }
-    .badge-pill {
-      display: inline-block; border-radius: 9999px;
-      background-color: color-mix(in oklab, var(--primary) 10%, transparent);
-      color: var(--primary); padding: 0.25rem 0.75rem; font-size: 0.875rem; font-weight: 700;
-    }
-    .appearance-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 0.75rem; }
-    @media (min-width: 640px) { .appearance-grid { grid-template-columns: repeat(4, 1fr); } }
-    .appearance-item {
-      border-radius: 0.75rem; background-color: var(--card);
-      padding: 0.75rem; text-align: center; box-shadow: var(--shadow-card);
-    }
-    .appearance-item .lbl { font-size: 0.75rem; color: var(--muted-fg); }
-    .appearance-item .val { font-weight: 700; margin-top: 0.25rem; }
-
-    .ingredient-list { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.75rem; }
-    .ingredient-item {
-      display: flex; align-items: center; gap: 0.5rem;
-      border-radius: 0.75rem; background-color: var(--card);
-      padding: 0.625rem 1rem; box-shadow: var(--shadow-card); font-size: 0.875rem; font-weight: 600;
-    }
-    .dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; flex-shrink: 0; }
-    .dot-primary { background-color: var(--primary); }
-    .dot-sky { background-color: oklch(0.7 0.1 220); }
-
-    .effect-grid { display: grid; gap: 0.75rem; margin-top: 0.75rem; }
-    @media (min-width: 640px) { .effect-grid { grid-template-columns: 1fr 1fr; } }
-    .effect-item {
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      border-radius: 0.75rem; background-color: var(--card);
-      padding: 1rem; box-shadow: var(--shadow-card); font-size: 0.875rem;
-    }
-
-    .dur-level {
-      display: flex; align-items: center; gap: 0.75rem;
-      border-radius: 1rem; background-color: color-mix(in oklab, var(--muted) 40%, transparent);
-      padding: 1.25rem; margin-bottom: 1rem;
-    }
-    .dur-items { display: flex; flex-direction: column; gap: 1rem; }
-    .dur-group { border-radius: 1rem; background-color: color-mix(in oklab, var(--muted) 40%, transparent); padding: 1.25rem; }
-    .dur-group-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted-fg); margin-bottom: 0.75rem; }
-    .warn-item {
-      display: flex; align-items: flex-start; gap: 0.5rem;
-      border-radius: 0.75rem; background-color: var(--card);
-      padding: 0.625rem 1rem; box-shadow: var(--shadow-card); font-size: 0.875rem; margin-bottom: 0.5rem;
-    }
-
-    .doping-banner {
-      display: flex; align-items: center; gap: 1rem;
-      border-radius: 1rem; padding: 1.25rem; border-width: 1px; border-style: solid; margin-bottom: 1rem;
-    }
-    .doping-banned { background-color: #FEF2F2; border-color: #FECACA; }
-    .doping-ok { background-color: #F0FDF4; border-color: #BBF7D0; }
-
-    .precaution-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.75rem; }
-    .precaution-item {
-      display: flex; align-items: flex-start; gap: 0.75rem;
-      border-radius: 0.75rem; background-color: var(--card);
-      padding: 0.75rem 1rem; box-shadow: var(--shadow-card); font-size: 0.875rem;
-    }
-
-    /* ── 결과 카드 레이아웃 ── */
     .rc-header {
       display: grid; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center;
     }
     @media (min-width: 540px) { .rc-header { grid-template-columns: 180px 1fr; } }
-
     .rc-img-wrap {
       width: 100%; aspect-ratio: 1; border-radius: 1.5rem; overflow: hidden;
       background: color-mix(in oklab, var(--muted) 50%, transparent);
@@ -384,7 +286,6 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 0.5rem; color: var(--muted-fg); font-size: 0.75rem; width: 100%; height: 100%;
     }
-
     .rc-meta { display: flex; flex-direction: column; gap: 0.625rem; }
     .rc-drug-name { font-size: 1.5rem; font-weight: 800; line-height: 1.3; }
     .rc-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
@@ -394,26 +295,21 @@
       color: var(--primary); border-radius: 9999px;
       padding: 0.2rem 0.75rem; font-size: 0.8rem; font-weight: 700;
     }
-
     .rc-grid {
-      display: grid; gap: 1rem;
-      grid-template-columns: 1fr;
+      display: grid; gap: 1rem; grid-template-columns: 1fr;
     }
     @media (min-width: 640px) { .rc-grid { grid-template-columns: 1fr 1fr; } }
-
     .rc-card {
       border-radius: 1.25rem;
       background: color-mix(in oklab, var(--muted) 40%, transparent);
       padding: 1.25rem;
     }
     .rc-card-full { grid-column: 1 / -1; }
-
     .rc-card-title {
       display: flex; align-items: center; gap: 0.5rem;
       font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
       letter-spacing: 0.08em; color: var(--muted-fg); margin-bottom: 0.75rem;
     }
-    .rc-card-title svg { flex-shrink: 0; }
     .rc-text { font-size: 0.875rem; line-height: 1.75; white-space: pre-wrap; color: var(--foreground); }
     .rc-ingr-list { display: flex; flex-direction: column; gap: 0.375rem; }
     .rc-ingr-item {
@@ -423,8 +319,13 @@
       box-shadow: var(--shadow-card);
     }
     .rc-same-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .same-catego-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
-    .long-text { font-size: 0.875rem; line-height: 1.75; white-space: pre-wrap; color: var(--foreground); margin-top: 0.5rem; }
+    .dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; flex-shrink: 0; }
+    .dot-primary { background-color: var(--primary); }
+    .badge-pill {
+      display: inline-block; border-radius: 9999px;
+      background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+      color: var(--primary); padding: 0.25rem 0.75rem; font-size: 0.875rem; font-weight: 700;
+    }
 
     /* ── Features ── */
     .features-grid { display: grid; gap: 1.5rem; }
@@ -455,13 +356,12 @@
     .how-title { margin-top: 0.75rem; font-size: 1.125rem; font-weight: 800; }
     .how-desc { margin-top: 0.25rem; font-size: 0.875rem; opacity: 0.7; }
 
-    /* ── Footer ── */
     footer {
       border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
       padding: 2rem 0; text-align: center; font-size: 0.875rem; color: var(--muted-fg);
     }
 
-    /* ── Toast 알림 ── */
+    /* ── Toast ── */
     #toast-container {
       position: fixed; top: 1rem; left: 50%; transform: translateX(-50%);
       display: flex; flex-direction: column; gap: 0.5rem; z-index: 9999; pointer-events: none;
@@ -475,6 +375,137 @@
     .toast-error { border-left: 4px solid oklch(0.74 0.15 25); }
     .toast-success { border-left: 4px solid oklch(0.7 0.15 150); }
     @keyframes slideIn { from { opacity: 0; transform: translateY(-0.5rem); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ════════════════════════════════════════
+       ★ 모달 팝업 스타일 (새로 추가)
+    ════════════════════════════════════════ */
+
+    /* 오버레이 */
+    #drug-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 8000;
+      background: oklch(0.1 0.02 280 / 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      animation: fadeOverlay 0.2s ease-out;
+    }
+    #drug-modal-overlay.open {
+      display: flex;
+    }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* 모달 본체 */
+    #drug-modal {
+      background: var(--card);
+      border-radius: 2rem;
+      box-shadow: 0 32px 80px -16px oklch(0.3 0.06 280 / 0.45);
+      width: 100%;
+      max-width: 56rem;
+      max-height: 90vh;
+      overflow: hidden;                  /* ★ 변경: auto → hidden */
+      display: flex;
+      flex-direction: column;
+      animation: slideModal 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes slideModal {
+      from { opacity: 0; transform: translateY(1.5rem) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 스크롤바 꾸미기 */
+    .modal-body::-webkit-scrollbar { width: 6px; }                                          /* ★ 변경 */
+    .modal-body::-webkit-scrollbar-track { background: transparent; }                       /* ★ 변경 */
+    .modal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; } /* ★ 변경 */
+
+    /* 모달 헤더 (고정) */
+    .modal-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+      background: var(--card);
+      border-radius: 2rem 2rem 0 0;
+      flex-shrink: 0;                    /* ★ 추가: 헤더 크기 고정 */
+    }
+    .modal-topbar-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--muted-fg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .modal-close-btn {
+      width: 2.25rem; height: 2.25rem;
+      border-radius: 9999px;
+      background: color-mix(in oklab, var(--muted) 60%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .modal-close-btn:hover { background: var(--muted); }
+
+    /* 모달 콘텐츠 영역 */
+    .modal-body {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      overflow-y: auto;                  /* ★ 추가: 본문에만 스크롤 */
+      flex: 1;                           /* ★ 추가: 남은 공간 차지 */
+      min-height: 0;                     /* ★ 추가: flex 자식 스크롤 활성화 */
+    }
+
+    /* 모달 내 rc-header 재사용 */
+    .modal-rc-header {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    @media (min-width: 540px) {
+      .modal-rc-header { grid-template-columns: 160px 1fr; }
+    }
+
+    /* 로딩 스피너 (모달용) */
+    .modal-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 4rem;
+      color: var(--muted-fg);
+      font-size: 0.875rem;
+    }
+
+    /* 모달 내 그리드 */
+    .modal-rc-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 540px) {
+      .modal-rc-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* 클릭 힌트 오버레이 (카드 우상단 배지) */
+    .pill-card-click-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.7rem;
+      color: var(--muted-fg);
+      margin-top: 0.5rem;
+    }
   </style>
 </head>
 <body>
@@ -482,26 +513,166 @@
 <!-- ── Toast 컨테이너 ── -->
 <div id="toast-container"></div>
 
+<!-- ════════════════════════════════════════
+     ★ 약품 상세 모달 (새로 추가)
+════════════════════════════════════════ -->
+<div id="drug-modal-overlay" role="dialog" aria-modal="true" aria-label="약품 상세 정보">
+  <div id="drug-modal">
+
+    <!-- 상단 바 -->
+    <div class="modal-topbar">
+      <span class="modal-topbar-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+          <path d="m8.5 8.5 7 7"/>
+        </svg>
+        약품 상세 정보
+      </span>
+      <button class="modal-close-btn" onclick="closeModal()" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 모달 본문 -->
+    <div class="modal-body" id="modal-body">
+
+      <!-- 로딩 상태 -->
+      <div id="modal-loading" class="modal-loading">
+        <svg class="spinner" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+        </svg>
+        <p>약품 정보를 불러오는 중이에요...</p>
+      </div>
+
+      <!-- 콘텐츠 (로딩 후 표시) -->
+      <div id="modal-content" style="display:none; display:flex; flex-direction:column; gap:1.5rem;">
+
+        <!-- 헤더: 이미지 + 기본 정보 -->
+        <div class="modal-rc-header" id="modal-rc-header">
+          <div class="rc-img-wrap">
+            <img id="modal-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:0.75rem;" />
+            <div id="modal-img-placeholder" class="rc-img-placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="m21 15-5-5L5 21"/>
+              </svg>
+              <span>이미지 없음</span>
+            </div>
+          </div>
+          <div class="rc-meta">
+            <p class="rc-drug-name" id="modal-drug-name"></p>
+            <div class="rc-badges">
+              <span class="badge-pill" id="modal-catego"></span>
+            </div>
+            <div class="pill-tags" id="modal-aspect-tags" style="margin-top:0.25rem"></div>
+          </div>
+        </div>
+
+        <!-- 카드 그리드 -->
+        <div class="modal-rc-grid" id="modal-rc-grid">
+
+          <!-- 성분 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5a2 2 0 0 1-2-2V9m6 5h10a2 2 0 0 0 2-2V9m0 0H3"/>
+              </svg>
+              성분
+            </p>
+            <div class="rc-ingr-list" id="modal-ingr-list"></div>
+          </div>
+
+          <!-- 효능·효과 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              효능 · 효과
+            </p>
+            <p class="rc-text" id="modal-effect-text"></p>
+          </div>
+
+          <!-- 용법·용량 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+                <path d="m8.5 8.5 7 7"/>
+              </svg>
+              용법 · 용량
+            </p>
+            <p class="rc-text" id="modal-dosage-text"></p>
+          </div>
+
+          <!-- 주의사항 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <path d="M12 9v4"/><path d="M12 17h.01"/>
+              </svg>
+              주의사항
+            </p>
+            <p class="rc-text" id="modal-precau-text"></p>
+          </div>
+
+          <!-- DUR 정보 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="10"/>
+              </svg>
+              의약품 안전성 정보 (DUR)
+            </p>
+            <p class="rc-text" id="modal-dur-text"></p>
+          </div>
+
+          <!-- 도핑 정보 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              도핑금지 약물정보
+            </p>
+            <p class="rc-text" id="modal-doping-text"></p>
+          </div>
+
+          <!-- 동일 카테고리 -->
+          <div class="rc-card rc-card-full" id="modal-same-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>
+              </svg>
+              동일 카테고리 약품 (<span id="modal-same-count">0</span>개)
+            </p>
+            <div class="rc-same-chips" id="modal-same-chips"></div>
+          </div>
+
+        </div><!-- /modal-rc-grid -->
+      </div><!-- /modal-content -->
+    </div><!-- /modal-body -->
+  </div><!-- /drug-modal -->
+</div><!-- /drug-modal-overlay -->
+
+
 <!-- ── Header ── -->
 <header>
   <div class="container">
     <div class="header-inner">
       <div class="logo">
         <div class="logo-icon">
-          <!-- Pill icon -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
           </svg>
         </div>
         <span class="logo-text">RX4U</span>
       </div>
-      <nav>
-        <a href="#">서비스 소개</a>
-        <!-- <a href="#features">기능</a>
-        <a href="#how">이용방법</a>
-        <a href="#filter">조건 검색</a>
-        <a href="#scan">알약 검색</a> -->
-      </nav>
+      <nav></nav>
     </div>
   </div>
 </header>
@@ -514,7 +685,6 @@
     <section class="hero" style="margin: 0; padding-top: 0;">
       <div class="hero-content">
         <span class="hero-badge">
-          <!-- Sparkles -->
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
           AI 기반 알약 식별
         </span>
@@ -527,26 +697,18 @@
           <br></br>
           시력이나 지식의 장벽으로 인한 오투약 사고를 예방하고, 정보 격차 없이 모든 이를 포용하는 안전한 복약 환경을 추구합니다.
         </p>
-        <!-- <div class="hero-btns">
-          <button class="btn btn-primary btn-lg" onclick="document.getElementById('scan').scrollIntoView({behavior:'smooth'})">
-            지금 검색하기
-          </button>
-          <button class="btn btn-outline btn-lg" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
-            서비스 소개
-          </button>
-        </div> -->
       </div>
 
       <div class="hero-visual">
         <div class="hero-visual-bg"></div>
         <div class="glass-card">
           <div class="pill-grid">
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/web_img6/닥터베아제.png'); background-size: cover; background-position: center;" title="캡슐"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/web_img6/씬지로이드0.075mg.png'); background-size: cover; background-position: center;" title="정제"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--mint),white); background-image: url('/web_img6/이지엔6이브연질캡슐.png'); background-size: cover; background-position: center;" title="당의정"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--sky),white); background-image: url('/web_img6/지르텍정.png'); background-size: cover; background-position: center;" title="장용정"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--peach),white); background-image: url('/web_img6/타이레놀정500mg.png'); background-size: cover; background-position: center;" title="서방정"></div>
-            <div class="pill-swatch" style="background:linear-gradient(135deg,var(--lavender),white); background-image: url('/web_img6/탁센.png'); background-size: cover; background-position: center;" title="필름코팅"></div>
+            <div class="pill-swatch" style="background-image: url('/web_img6/닥터베아제.png'); background-size: cover; background-position: center;"></div>
+            <div class="pill-swatch" style="background-image: url('/web_img6/씬지로이드0.075mg.png'); background-size: cover; background-position: center;" ></div>
+            <div class="pill-swatch" style="background-image: url('/web_img6/이지엔6이브연질캡슐.png'); background-size: cover; background-position: center;" ></div>
+            <div class="pill-swatch" style="background-image: url('/web_img6/지르텍정.png'); background-size: cover; background-position: center;" ></div>
+            <div class="pill-swatch" style="background-image: url('/web_img6/타이레놀정500mg.png'); background-size: cover; background-position: center;" ></div>
+            <div class="pill-swatch" style="background-image: url('/web_img6/탁센.png'); background-size: cover; background-position: center;" ></div>
           </div>
           <p class="glass-caption">다양한 형태의 알약을 인식할 수 있어요</p>
         </div>
@@ -561,10 +723,8 @@
       </div>
 
       <div class="scan-grid">
-        <!-- 촬영 주의사항 -->
         <div class="tips-panel">
           <h3 class="tips-title">
-            <!-- Camera icon -->
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--primary)"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
             촬영 주의사항
           </h3>
@@ -572,7 +732,6 @@
           <div class="tips-grid">
             <div class="tip-card">
               <div style="overflow:hidden;border-radius:0.75rem;margin-bottom:0.75rem">
-                <!-- Lighting SVG -->
                 <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%">
                   <rect width="160" height="110" rx="10" fill="#FFFBEB"/>
                   <rect x="10" y="78" width="140" height="3" rx="1.5" fill="#D4B896"/>
@@ -599,7 +758,6 @@
             </div>
             <div class="tip-card">
               <div style="overflow:hidden;border-radius:0.75rem;margin-bottom:0.75rem">
-                <!-- Contrast SVG -->
                 <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%">
                   <rect width="160" height="110" rx="10" fill="#EFF6FF"/>
                   <rect x="18" y="15" width="124" height="82" rx="8" fill="white" stroke="#E5E7EB" stroke-width="1"/>
@@ -619,7 +777,6 @@
             </div>
             <div class="tip-card">
               <div style="overflow:hidden;border-radius:0.75rem;margin-bottom:0.75rem">
-                <!-- Position SVG -->
                 <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%">
                   <rect width="160" height="110" rx="10" fill="#F0FDF4"/>
                   <rect x="12" y="8" width="136" height="94" rx="10" fill="white" stroke="#D1D5DB" stroke-width="1.5"/>
@@ -643,7 +800,6 @@
             </div>
             <div class="tip-card">
               <div style="overflow:hidden;border-radius:0.75rem;margin-bottom:0.75rem">
-                <!-- Size SVG -->
                 <svg viewBox="0 0 160 110" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%">
                   <rect width="160" height="110" rx="10" fill="#FAF5FF"/>
                   <rect x="12" y="6" width="136" height="96" rx="10" fill="white" stroke="#D1D5DB" stroke-width="1.5"/>
@@ -672,14 +828,12 @@
           </div>
         </div>
 
-        <!-- 업로드 + 분석 -->
         <div class="upload-col">
           <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileChange(event)" />
 
           <div id="uploadZone" class="upload-zone" onclick="document.getElementById('fileInput').click()"
                ondragover="event.preventDefault()" ondrop="handleDrop(event)">
             <div class="upload-icon">
-              <!-- Upload icon -->
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
             <p class="upload-label">클릭하여 이미지 선택</p>
@@ -699,8 +853,6 @@
           </button>
         </div>
       </div>
-
-     
     </section>
 
     <!-- 결과 섹션 -->
@@ -712,7 +864,6 @@
         </h2>
       </div>
 
-       <!-- 분석 결과 -->
       <div class="result-area">
         <div id="resultEmpty" class="result-empty">
           <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
@@ -724,99 +875,62 @@
           <p style="font-size:0.875rem;color:var(--muted-fg)">AI가 알약을 분석하는 중이에요...</p>
         </div>
 
-              <!-- 헤더: 이미지 + 기본정보 -->
-      <div class="rc-header" id="rc-header" style="display:none">
-        <div class="rc-img-wrap">
-          <img id="rc-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:0.75rem;" />
-          <div id="rc-img-placeholder" class="rc-img-placeholder">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-            <span>이미지 없음</span>
-          </div>
-        </div>
-        <div class="rc-meta">
-          <p class="rc-drug-name" id="rc-drug-name"></p>
-          <div class="rc-badges">
-            <span class="badge-pill" id="rc-catego"></span>
-            <span class="rc-confidence" id="rc-confidence" style="display:none">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-              신뢰도 <span id="rc-prob-val">0</span>%
-            </span>
-          </div>
-          <div class="pill-tags" id="rc-aspect-tags" style="margin-top:0.25rem"></div>
-        </div>
-      </div>
-
-      <!-- 카드 그리드 -->
-      <div class="rc-grid" id="rc-grid" style="display:none">
-
-        <!-- 성분 -->
-        <div class="rc-card">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5a2 2 0 0 1-2-2V9m6 5h10a2 2 0 0 0 2-2V9m0 0H3"/></svg>
-            성분
-          </p>
-          <div class="rc-ingr-list" id="rc-ingr-list">
-            <div class="rc-ingr-item">
-              <span class="dot dot-primary"></span>
-              <span style="color:var(--muted-fg)"></span>
+        <div class="rc-header" id="rc-header" style="display:none">
+          <div class="rc-img-wrap">
+            <img id="rc-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:0.75rem;" />
+            <div id="rc-img-placeholder" class="rc-img-placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              <span>이미지 없음</span>
             </div>
           </div>
+          <div class="rc-meta">
+            <p class="rc-drug-name" id="rc-drug-name"></p>
+            <div class="rc-badges">
+              <span class="badge-pill" id="rc-catego"></span>
+              <span class="rc-confidence" id="rc-confidence" style="display:none">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                신뢰도 <span id="rc-prob-val">0</span>%
+              </span>
+            </div>
+            <div class="pill-tags" id="rc-aspect-tags" style="margin-top:0.25rem"></div>
+          </div>
         </div>
 
-        <!-- 효능·효과 -->
-        <div class="rc-card">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            효능 · 효과
-          </p>
-          <p class="rc-text" id="rc-effect-text" style="color:var(--muted-fg)"></p>
+        <div class="rc-grid" id="rc-grid" style="display:none">
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5a2 2 0 0 1-2-2V9m6 5h10a2 2 0 0 0 2-2V9m0 0H3"/></svg>
+              성분
+            </p>
+            <div class="rc-ingr-list" id="rc-ingr-list">
+              <div class="rc-ingr-item"><span class="dot dot-primary"></span><span style="color:var(--muted-fg)"></span></div>
+            </div>
+          </div>
+          <div class="rc-card">
+            <p class="rc-card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>효능 · 효과</p>
+            <p class="rc-text" id="rc-effect-text" style="color:var(--muted-fg)"></p>
+          </div>
+          <div class="rc-card">
+            <p class="rc-card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>용법 · 용량</p>
+            <p class="rc-text" id="rc-dosage-text" style="color:var(--muted-fg)"></p>
+          </div>
+          <div class="rc-card">
+            <p class="rc-card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>주의사항</p>
+            <p class="rc-text" id="rc-precau-text" style="color:var(--muted-fg)"></p>
+          </div>
+          <div class="rc-card">
+            <p class="rc-card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>의약품 안전성 정보 (DUR)</p>
+            <p class="rc-text" id="rc-dur-text" style="color:var(--muted-fg)">—</p>
+          </div>
+          <div class="rc-card">
+            <p class="rc-card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>도핑금지 약물정보</p>
+            <p class="rc-text" id="rc-doping-text" style="color:var(--muted-fg)">—</p>
+          </div>
+          <div class="rc-card rc-card-full" id="rc-same-card" style="display:block">
+            <p class="rc-card-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>동일 카테고리 약품 (<span id="rc-same-count">0</span>개)</p>
+            <div class="rc-same-chips" id="rc-same-chips"></div>
+          </div>
         </div>
-
-        <!-- 용법·용량 -->
-        <div class="rc-card">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
-            용법 · 용량
-          </p>
-          <p class="rc-text" id="rc-dosage-text" style="color:var(--muted-fg)"></p>
-        </div>
-
-        <!-- 주의사항 -->
-        <div class="rc-card">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-            주의사항
-          </p>
-          <p class="rc-text" id="rc-precau-text" style="color:var(--muted-fg)"></p>
-        </div>
-
-        <!-- DUR정보 -->
-        <div class="rc-card">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="10"/></svg>
-            의약품 안전성 정보 (DUR)
-          </p>
-          <p class="rc-text" id="rc-dur-text" style="color:var(--muted-fg)">—</p>
-        </div>
-
-        <!-- 도핑정보 -->
-        <div class="rc-card">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            도핑금지 약물정보
-          </p>
-          <p class="rc-text" id="rc-doping-text" style="color:var(--muted-fg)">—</p>
-        </div>
-
-        <!-- 동일 카테고리 -->
-        <div class="rc-card rc-card-full" id="rc-same-card" style="display:block">
-          <p class="rc-card-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
-            동일 카테고리 약품 (<span id="rc-same-count">0</span>개)
-          </p>
-          <div class="rc-same-chips" id="rc-same-chips"></div>
-        </div>
-
       </div>
     </section>
 
@@ -824,7 +938,6 @@
     <section id="filter" class="card-section">
       <div class="section-head">
         <div class="section-eyebrow">
-          <!-- Filter icon -->
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
           조건으로 찾기
         </div>
@@ -833,85 +946,59 @@
       </div>
 
       <div class="search-bar">
-          <button onclick="renderPills_api()" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          </button>
-          <input 
-              type="text" 
-              id="searchInput" 
-              placeholder="약 이름, 성분으로 검색"
-              onkeydown="if(event.key === 'Enter') renderPills_api()"
-          />
+        <button onclick="renderPills_api()" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <input type="text" id="searchInput" placeholder="약 이름, 성분으로 검색"
+               onkeydown="if(event.key === 'Enter') renderPills_api()" />
       </div>
 
       <div class="filter-grid">
         <div>
           <p class="filter-label">모양</p>
-          <div class="filter-chips" id="chips-shape">
-            <button class="chip" data-filter="shape" data-value="타원 계열">타원 계열</button>
-            <button class="chip" data-filter="shape" data-value="원형 계열">원형 계열</button>
-            <button class="chip" data-filter="shape" data-value="삼각형">삼각형</button>
-            <button class="chip" data-filter="shape" data-value="사각형">사각형</button>
-            <button class="chip" data-filter="shape" data-value="팔각형">팔각형</button>
-            <button class="chip" data-filter="shape" data-value="아몬드 계열">아몬드 계열</button>
+          <div class="filter-chips" id="chips-shcate">
+            <button class="chip" data-filter="shcate" data-value="타원 계열">타원 계열</button>
+            <button class="chip" data-filter="shcate" data-value="원형 계열">원형 계열</button>
+            <button class="chip" data-filter="shcate" data-value="삼각형">삼각형</button>
+            <button class="chip" data-filter="shcate" data-value="사각형">사각형</button>
+            <button class="chip" data-filter="shcate" data-value="팔각형">팔각형</button>
+            <button class="chip" data-filter="shcate" data-value="아몬드 계열">아몬드 계열</button>
           </div>
         </div>
         <div>
           <p class="filter-label">색상</p>
-          <div class="filter-chips" id="chips-color">
-            <button class="chip" data-filter="color" data-value="백/회색 계열">
-              <span class="color-dot" style="background: oklch(0.98 0.01 280)"></span>백/회색 계열
-            </button>
-
-            <button class="chip" data-filter="color" data-value="황색 계열">
-              <span class="color-dot" style="background: oklch(0.89 0.15 95)"></span>황색 계열
-            </button>
-
-            <button class="chip" data-filter="color" data-value="적색 계열">
-              <span class="color-dot" style="background: oklch(0.75 0.18 25)"></span>적색 계열
-            </button>
-
-            <button class="chip" data-filter="color" data-value="청/녹색 계열">
-              <span class="color-dot" style="background: oklch(0.82 0.12 195)"></span>청/녹색 계열
-            </button>
-
-            <button class="chip" data-filter="color" data-value="자색 계열">
-              <span class="color-dot" style="background: oklch(0.78 0.1 300)"></span>자색 계열
-            </button>
+          <div class="filter-chips" id="chips-clcate">
+            <button class="chip" data-filter="clcate" data-value="백/회색 계열"><span class="color-dot" style="background: oklch(0.98 0.01 280)"></span>백/회색 계열</button>
+            <button class="chip" data-filter="clcate" data-value="황색 계열"><span class="color-dot" style="background: oklch(0.89 0.15 95)"></span>황색 계열</button>
+            <button class="chip" data-filter="clcate" data-value="적색 계열"><span class="color-dot" style="background: oklch(0.75 0.18 25)"></span>적색 계열</button>
+            <button class="chip" data-filter="clcate" data-value="청/녹색 계열"><span class="color-dot" style="background: oklch(0.82 0.12 195)"></span>청/녹색 계열</button>
+            <button class="chip" data-filter="clcate" data-value="자색 계열"><span class="color-dot" style="background: oklch(0.78 0.1 300)"></span>자색 계열</button>
           </div>
         </div>
-        <!-- <div>
-          <p class="filter-label">크기</p>
-          <div class="filter-chips" id="chips-size">
-            <button class="chip" data-filter="size" data-value="소" onclick="toggleFilter('size','소')">소</button>
-            <button class="chip" data-filter="size" data-value="중" onclick="toggleFilter('size','중')">중</button>
-            <button class="chip" data-filter="size" data-value="대" onclick="toggleFilter('size','대')">대</button>
-          </div>
-        </div> -->
         <div>
           <p class="filter-label">제형</p>
-          <div class="filter-chips" id="chips-dosageForm">
-            <button class="chip" data-filter="dosageForm" data-value="정제" >정제</button>
-            <button class="chip" data-filter="dosageForm" data-value="경질 캡슐" >경질 캡슐</button>
-            <button class="chip" data-filter="dosageForm" data-value="연질 캡슐" >연질 캡슐</button>
+          <div class="filter-chips" id="chips-dfcate">
+            <button class="chip" data-filter="dfcate" data-value="정제">정제</button>
+            <button class="chip" data-filter="dfcate" data-value="경질 캡슐">경질 캡슐</button>
+            <button class="chip" data-filter="dfcate" data-value="연질 캡슐">연질 캡슐</button>
           </div>
         </div>
         <div>
           <p class="filter-label">카테고리</p>
-          <div class="filter-chips" id="chips-category">
-            <button class="chip" data-filter="category" data-value="감기/알레르기" >감기/알레르기</button>
-            <button class="chip" data-filter="category" data-value="정신과" >정신과</button>
-            <button class="chip" data-filter="category" data-value="비뇨기" >비뇨기</button>
-            <button class="chip" data-filter="category" data-value="심혈관/대사" >심혈관/대사</button>
-            <button class="chip" data-filter="category" data-value="소화기" >소화기</button>
-            <button class="chip" data-filter="category" data-value="진통/해열" >진통/해열</button>
-            <button class="chip" data-filter="category" data-value="호흡기/천식" >호흡기/천식</button>
-            <button class="chip" data-filter="category" data-value="간/담도" >간/담도</button>
-            <button class="chip" data-filter="category" data-value="항생제" >항생제</button>
-            <button class="chip" data-filter="category" data-value="근골격" >근골격</button>
-            <button class="chip" data-filter="category" data-value="눈/귀" >눈/귀</button>
-            <button class="chip" data-filter="category" data-value="피부" >피부</button>
-            <button class="chip" data-filter="category" data-value="갑상선" >갑상선</button>
+          <div class="filter-chips" id="chips-catego">
+            <button class="chip" data-filter="catego" data-value="감기/알레르기">감기/알레르기</button>
+            <button class="chip" data-filter="catego" data-value="정신과">정신과</button>
+            <button class="chip" data-filter="catego" data-value="비뇨기">비뇨기</button>
+            <button class="chip" data-filter="catego" data-value="심혈관/대사">심혈관/대사</button>
+            <button class="chip" data-filter="catego" data-value="소화기">소화기</button>
+            <button class="chip" data-filter="catego" data-value="진통/해열">진통/해열</button>
+            <button class="chip" data-filter="catego" data-value="호흡기/천식">호흡기/천식</button>
+            <button class="chip" data-filter="catego" data-value="간/담도">간/담도</button>
+            <button class="chip" data-filter="catego" data-value="항생제">항생제</button>
+            <button class="chip" data-filter="catego" data-value="근골격">근골격</button>
+            <button class="chip" data-filter="catego" data-value="눈/귀">눈/귀</button>
+            <button class="chip" data-filter="catego" data-value="피부">피부</button>
+            <button class="chip" data-filter="catego" data-value="갑상선">갑상선</button>
           </div>
         </div>
       </div>
@@ -919,7 +1006,6 @@
       <div class="filter-footer">
         <p class="result-count">총 <strong id="resultCount">0</strong>개의 결과</p>
         <button class="btn btn-ghost" onclick="resetFilters()">
-          <!-- X icon -->
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           필터 초기화
         </button>
@@ -932,23 +1018,17 @@
     <section id="features" style="margin-top:5rem">
       <div class="features-grid">
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-          </div>
+          <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v6"/><path d="M8 11h6"/></svg></div>
           <h3 class="feature-title">정확한 인식</h3>
           <p class="feature-desc">색상·모양·각인까지 종합 분석합니다.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
-          </div>
+          <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg></div>
           <h3 class="feature-title">친절한 설명</h3>
           <p class="feature-desc">용도와 주의사항을 쉽게 안내해요.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-          </div>
+          <div class="feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></div>
           <h3 class="feature-title">안전 우선</h3>
           <p class="feature-desc">전문가 상담을 항상 함께 권장합니다.</p>
         </div>
@@ -962,7 +1042,7 @@
         <div class="how-card">
           <div class="how-num">01</div>
           <h3 class="how-title">사진 촬영</h3>
-          <p class="how-desc">밝은 곳에서 알약이 잘 보이게 찍어주세요.</br> 각인이 보일수록 더 정확해요.</p>
+          <p class="how-desc">밝은 곳에서 알약이 잘 보이게 찍어주세요.<br>각인이 보일수록 더 정확해요.</p>
         </div>
         <div class="how-card">
           <div class="how-num">02</div>
@@ -977,202 +1057,272 @@
       </div>
     </section>
 
-  </div><!-- /container -->
+  </div>
+ 
 </main>
 
 <footer>
-  <div class="container">
-    © 2026 RX4U · 알약 이미지 인식 서비스
-  </div>
+  <div class="container">© 2026 RX4U · 알약 이미지 인식 서비스</div>
 </footer>
 
 <script>
-  /* ── 데이터 ── */
-  const PILL_DB = [
-    { name:"타이레놀 500mg",   shape:"장방형", color:"흰색",   size:"중", type:"필름코팅", imprint:"TYLENOL 500", use:"해열·진통" },
-    { name:"애드빌 200mg",     shape:"타원형", color:"주황색", size:"소", type:"당의정",   imprint:"ADVIL",       use:"소염·진통" },
-    { name:"아스피린 100mg",   shape:"원형",   color:"흰색",   size:"소", type:"정제",     imprint:"BAYER",       use:"혈전 예방" },
-    { name:"오메프라졸 20mg",  shape:"캡슐",   color:"분홍색", size:"중", type:"캡슐",     imprint:"OME 20",      use:"위산 분비 억제" },
-    { name:"세트리진 10mg",    shape:"타원형", color:"흰색",   size:"소", type:"필름코팅", imprint:"C 10",        use:"알레르기" },
-    { name:"메트포르민 500mg", shape:"원형",   color:"흰색",   size:"중", type:"필름코팅", imprint:"M 500",       use:"당뇨 관리" },
-    { name:"암로디핀 5mg",     shape:"원형",   color:"노란색", size:"소", type:"정제",     imprint:"AML 5",       use:"고혈압" },
-    { name:"비타민D 1000IU",   shape:"캡슐",   color:"노란색", size:"소", type:"캡슐",     imprint:"VD",          use:"영양 보충" },
-    { name:"아목시실린 500mg", shape:"캡슐",   color:"파란색", size:"대", type:"캡슐",     imprint:"AMOX 500",    use:"항생제" },
-    { name:"로라타딘 10mg",    shape:"원형",   color:"분홍색", size:"소", type:"당의정",   imprint:"L 10",        use:"알레르기" },
-    { name:"로수바스타틴 10mg",shape:"원형",   color:"분홍색", size:"소", type:"필름코팅", imprint:"RSV 10",      use:"콜레스테롤" },
-    { name:"이부프로펜 400mg", shape:"장방형", color:"주황색", size:"중", type:"필름코팅", imprint:"IBU 400",     use:"소염·진통" },
-  ];
+  /* ════════════════════════════════════════
+     ★ 모달 팝업 로직 (새로 추가)
+  ════════════════════════════════════════ */
 
-  const COLOR_SWATCH = {
-    "흰색":   "oklch(0.98 0 0)",
-    "노란색": "oklch(0.88 0.09 50)",
-    "분홍색": "oklch(0.88 0.07 10)",
-    "파란색": "oklch(0.9 0.07 230)",
-    "주황색": "oklch(0.85 0.1 50)",
-  };
+  // 모달 열기
+  function openModal() {
+    const overlay = document.getElementById('drug-modal-overlay');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden'; // 배경 스크롤 잠금
+  }
 
-  /* ── 필터 상태 ── */
-  const filters = { shape: null, color: null, size: null, type: null };
+  // 모달 닫기
+  function closeModal() {
+    const overlay = document.getElementById('drug-modal-overlay');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // 오버레이 배경 클릭 시 닫기
+  document.getElementById('drug-modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // ESC 키 닫기
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // 모달 로딩 상태 전환
+  function setModalLoading(isLoading) {
+    document.getElementById('modal-loading').style.display  = isLoading ? 'flex'  : 'none';
+    document.getElementById('modal-content').style.display  = isLoading ? 'none'  : 'flex';
+  }
+
+  // 모달에 약품 데이터 렌더링 (분석결과 renderResult와 동일 구조)
+  function renderModal(r) {
+    // 이미지
+    const imgEl = document.getElementById('modal-img');
+    const phEl  = document.getElementById('modal-img-placeholder');
+    if (r.imgurl) {
+      imgEl.src = r.imgurl;
+      imgEl.alt = r.drugnm || '';
+      imgEl.style.display = 'block';
+      phEl.style.display  = 'none';
+      imgEl.onerror = () => { imgEl.style.display = 'none'; phEl.style.display = 'flex'; };
+    } else {
+      imgEl.style.display = 'none';
+      phEl.style.display  = 'flex';
+    }
+
+    // 약품명 / 카테고리
+    document.getElementById('modal-drug-name').textContent = r.drugnm || '—';
+    document.getElementById('modal-catego').textContent    = r.catego || '—';
+
+    // 외형 태그
+    const aspectEl = document.getElementById('modal-aspect-tags');
+    aspectEl.innerHTML = r.aspect
+      ? r.aspect.split(' ').filter(Boolean).map(a => `<span class="pill-tag">${a}</span>`).join('')
+      : '';
+
+    // 성분
+    const ingrKor  = r.ingrkr ? r.ingrkr.split('/').map(s => s.trim()).filter(Boolean) : [];
+    const ingrEng  = r.ingren ? r.ingren.split('/').map(s => s.trim()).filter(Boolean) : [];
+    const ingrList = document.getElementById('modal-ingr-list');
+    ingrList.innerHTML = ingrKor.length
+      ? ingrKor.map((k, i) => `
+          <div class="rc-ingr-item">
+            <span class="dot dot-primary"></span>
+            <span>${k}</span>
+            ${ingrEng[i] ? `<span style="margin-left:auto;font-size:0.75rem;color:var(--muted-fg);font-family:monospace">${ingrEng[i]}</span>` : ''}
+          </div>`).join('')
+      : `<span style="font-size:0.875rem;color:var(--muted-fg)">정보 없음</span>`;
+
+    // 텍스트 필드들
+    document.getElementById('modal-effect-text').textContent  = r.effect  || '—';
+    document.getElementById('modal-dosage-text').textContent  = r.dosage  || '—';
+    document.getElementById('modal-precau-text').textContent  = r.precau  || '—';
+    document.getElementById('modal-dur-text').textContent     = r.durinf  || '—';
+    document.getElementById('modal-doping-text').textContent  = r.doping  || '—';
+
+    // 동일 카테고리
+    const sameList = r.same_catego_drugs || [];
+    const sameCard = document.getElementById('modal-same-card');
+    if (sameList.length > 0) {
+      document.getElementById('modal-same-count').textContent = sameList.length;
+      document.getElementById('modal-same-chips').innerHTML   = sameList.map(nm => `<span class="pill-tag">${nm}</span>`).join('');
+      sameCard.style.display = '';
+    } else {
+      sameCard.style.display = 'none';
+    }
+  }
+
+  // drugcd로 API 호출 후 모달 표시
+  async function openDrugModal(drugcd) {
+    openModal();
+    setModalLoading(true);
+
+    try {
+      // ★ drugcd를 쿼리 파라미터로 인코딩하여 URL에 포함
+      const url = `/api/drugs/detail?drugcd=${encodeURIComponent(drugcd)}`;
+
+      const res = await fetch(url, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (!res.ok) {
+        const msg = await res.text();
+        closeModal();
+        showToast(msg || '약품 정보를 불러오지 못했습니다', 'error');
+        return;
+      }
+
+      const json = await res.json();
+
+      // ★ status 체크 + data 꺼내기
+      if (json.status !== 'success' || !json.data) {
+        closeModal();
+        showToast('약품 정보를 찾을 수 없습니다', 'error');
+        return;
+      }
+
+      renderModal(json.data);
+      setModalLoading(false);
+
+    } catch {
+      closeModal();
+      showToast('네트워크 오류가 발생했습니다', 'error');
+    }
+  }
+
+  /* ════════════════════════════════════════
+     기존 필터 / 검색 / 이미지 분석 로직
+  ════════════════════════════════════════ */
+
+  let currentFilters = { shcate: '', clcate: '', dfcate: '', catego: '' };
   let previewDataUrl = null;
   let imageFile = null;
 
-  /* ── 필터 토글 ── */
-  function toggleFilter(key, val) {
-    filters[key] = filters[key] === val ? null : val;
-    document.querySelectorAll(`[data-filter="${key}"]`).forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.value === filters[key]);
+  // 필터 칩 클릭
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      const parentGroup = this.closest('.filter-chips');
+
+      // 이미 active인 칩을 다시 누르면 해제 (토글)
+      if (this.classList.contains('active')) {
+        this.classList.remove('active');
+        currentFilters[this.dataset.filter] = '';
+      } else {
+        parentGroup.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        this.classList.add('active');
+        currentFilters[this.dataset.filter] = this.dataset.value || this.innerText.trim();
+      }
+
+      renderPills_api();
     });
-    renderPills();
-  }
+  });
 
   function resetFilters() {
-    Object.keys(filters).forEach(k => filters[k] = null);
     document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    currentFilters = { shcate: '', clcate: '', dfcate: '', catego: '' };
     // document.getElementById('searchInput').value = '';
-    currentFilters = {
-        shape: '',
-        color: '',
-        dosageForm: '',
-        category: ''
-    };
+    // document.getElementById('pillGrid').innerHTML = '';
+    // document.getElementById('resultCount').textContent = 0;
     renderPills_api();
   }
 
-  /* ── 알약 목록 렌더링 ── */
-  function renderPills() {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = PILL_DB.filter(p => {
-      if (filters.shape && p.shape !== filters.shape) return false;
-      if (filters.color && p.color !== filters.color) return false;
-      if (filters.size  && p.size  !== filters.size)  return false;
-      if (filters.type  && p.type  !== filters.type)  return false;
-      if (q && !(`${p.name} ${p.imprint} ${p.use}`.toLowerCase().includes(q))) return false;
-      return true;
-    });
-
-    document.getElementById('resultCount').textContent = filtered.length;
-    const grid = document.getElementById('pillGrid');
-
-    if (filtered.length === 0) {
-      grid.innerHTML = `<div class="empty-state">조건에 맞는 알약을 찾지 못했어요. 필터를 조정해 보세요.</div>`;
-      return;
-    }
-
-    grid.innerHTML = filtered.map(p => `
-      <div class="pill-card">
-        <div class="pill-card-header">
-          <div class="pill-color-icon" style="background:linear-gradient(135deg,${COLOR_SWATCH[p.color]},white)"></div>
-          <div>
-            <p class="pill-card-name">${p.name}</p>
-            <p class="pill-card-imprint">각인: ${p.imprint}</p>
-          </div>
-        </div>
-        <p class="pill-card-use">${p.use}</p>
-        <div class="pill-tags">
-          ${[p.shape, p.color, p.size, p.type].map(t => `<span class="pill-tag">${t}</span>`).join('')}
-        </div>
-      </div>
-    `).join('');
-  }
-
-  // 필터링 기능
-  let currentFilters = {
-    shape: '',
-    color: '',
-    dosageForm: '',
-    category: ''
-  };
-
-  const filterChips = document.querySelectorAll('.chip');
-
-  filterChips.forEach(chip => {
-      chip.addEventListener('click', function() {
-          // 해당 필터 그룹 내에서만 active 클래스 토글 (다중 그룹 대응)
-          const parentGroup = this.closest('.filter-chips');
-          parentGroup.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-          this.classList.add('active');
-          // 필터 종류(data-type)와 값(data-value) 가져오기
-          // 예: <div class="chip" data-type="color" data-value="white">...</div>
-          const filterType = this.dataset.filter; // shape, color, category 등
-          const filterValue = this.dataset.value || this.innerText.trim();
-
-          // 필터 상태 업데이트
-          currentFilters[filterType] = filterValue;
-
-          // 모든 필터 조건이 담긴 객체를 인자로 전달하여 API 호출
-          renderPills_api();
-      });
-  });
-
-  // 검색기능
+  // ★ 검색 결과 카드 렌더링 (drugcd 속성 추가, 클릭 이벤트 연결)
   async function renderPills_api() {
     const keyword = document.querySelector('#searchInput').value.trim();
-    const grid = document.getElementById('pillGrid');
+    const grid    = document.getElementById('pillGrid');
 
-    const isFiltersEmpty = Object.values(currentFilters).every(value => value === '');
+    const isFiltersEmpty = Object.values(currentFilters).every(v => v === '');
     if (!keyword && isFiltersEmpty) {
-        grid.innerHTML = '';
-        document.getElementById('resultCount').textContent = 0;
-        return;
+      grid.innerHTML = '';
+      document.getElementById('resultCount').textContent = 0;
+      return;
     }
 
     grid.innerHTML = `<div class="empty-state">검색 중...</div>`;
 
     try {
-        const response = await fetch('/api/drugs/select_drug', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ keyword: keyword, filters: currentFilters })
-        });
+      // ★ 쿼리 파라미터 구성
+      const params = new URLSearchParams();
+      if (keyword) params.append('keyword', keyword);
 
-        if (!response.ok) throw new Error('서버 오류');
+      // 필터 값들 중 비어있지 않은 것만 추가
+      Object.entries(currentFilters).forEach(([key, value]) => {
+        if (value) params.append(key, value);
+      });
 
-        const result = await response.json();
-        const data = result.data; // ✅ result.data 배열 접근
+      const url = `/api/drugs/select_drug?${params.toString()}`;
 
-        if (!data || data.length === 0) {
-            document.getElementById('resultCount').textContent = 0;
-            grid.innerHTML = `<div class="empty-state">조건에 맞는 알약을 찾지 못했어요.</div>`;
-            return;
-        }
+      const response = await fetch(url, {
+        method: 'GET',
+        headers: { 'Accept': 'application/json' }
+      });
 
-        document.getElementById('resultCount').textContent = result.count;
+      if (!response.ok) throw new Error('서버 오류');
 
-        grid.innerHTML = data.map(p => `
-            <div class="pill-card">
-                <div class="pill-card-header">
-                    <div class="pill-color-icon" style="
-                        background: linear-gradient(135deg, var(--muted), white);
-                        overflow: hidden;
-                        display: flex; align-items: center; justify-content: center;
-                    ">
-                        ${p.imgurl
-                            ? `<img src="${p.imgurl}" alt="${p.drugnm}" style="width:100%;height:100%;object-fit:contain;">`
-                            : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
-                        }
-                    </div>
-                    <div>
-                        <p class="pill-card-name">${p.drugnm || '—'}</p>
-                        <p class="pill-card-imprint" style="color:var(--muted-fg);font-size:0.75rem;">${p.ingrkr || '—'}</p>
-                    </div>
-                </div>
-                <p class="pill-card-use">${p.catego || '—'}</p>
-                <div class="pill-tags">
-                    ${p.aspect
-                        ? p.aspect.split(' ').map(a => `<span class="pill-tag">${a}</span>`).join('')
-                        : ''
-                    }
-                </div>
+      const result = await response.json();
+      const data   = result.data;
+
+      if (!data || data.length === 0) {
+        document.getElementById('resultCount').textContent = 0;
+        grid.innerHTML = `<div class="empty-state">조건에 맞는 알약을 찾지 못했어요.</div>`;
+        return;
+      }
+
+      document.getElementById('resultCount').textContent = result.count;
+
+      grid.innerHTML = data.map(p => `
+        <div class="pill-card" data-drugcd="${p.drugcd || ''}" onclick="handlePillCardClick(this)">
+          <div class="pill-card-header">
+            <div class="pill-color-icon" style="
+              background: linear-gradient(135deg, var(--muted), white);
+              overflow: hidden;
+              display: flex; align-items: center; justify-content: center;
+            ">
+              ${p.imgurl
+                ? `<img src="${p.imgurl}" alt="${p.drugnm}" style="width:100%;height:100%;object-fit:contain;">`
+                : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:0.3"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>`
+              }
             </div>
-        `).join('');
+            <div>
+              <p class="pill-card-name">${p.drugnm || '—'}</p>
+              <p class="pill-card-imprint" style="color:var(--muted-fg);font-size:0.75rem;">${p.ingrkr || '—'}</p>
+            </div>
+          </div>
+          <p class="pill-card-use">${p.catego || '—'}</p>
+          <div class="pill-tags">
+            ${p.aspect ? p.aspect.split(' ').map(a => `<span class="pill-tag">${a}</span>`).join('') : ''}
+          </div>
+          <p class="pill-card-click-hint">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            클릭하여 상세 정보 보기
+          </p>
+        </div>
+      `).join('');
 
     } catch (err) {
-        console.error('검색 실패:', err);
-        grid.innerHTML = `<div class="empty-state">오류가 발생했어요. 잠시 후 다시 시도해 주세요.</div>`;
+      console.error('검색 실패:', err);
+      grid.innerHTML = `<div class="empty-state">오류가 발생했어요. 잠시 후 다시 시도해 주세요.</div>`;
     }
+  }  
+
+  // ★ 카드 클릭 핸들러
+  function handlePillCardClick(cardEl) {
+    const drugcd = cardEl.dataset.drugcd;
+    if (!drugcd) {
+      showToast('약품 코드 정보가 없습니다', 'error');
+      return;
+    }
+    openDrugModal(drugcd);
   }
 
-  /* ── 이미지 처리 ── */
+  /* ── 이미지 업로드 / 분석 ── */
   function handleFileChange(e) {
     const file = e.target.files?.[0];
     if (file) loadFile(file);
@@ -1186,13 +1336,12 @@
 
   function loadFile(file) {
     if (!file.type.startsWith('image/')) { showToast('이미지 파일을 업로드해 주세요', 'error'); return; }
-    imageFile = file
+    imageFile = file;
     const reader = new FileReader();
     reader.onload = () => {
       previewDataUrl = reader.result;
       document.getElementById('uploadZone').style.display = 'none';
-      const wrap = document.getElementById('previewWrapper');
-      wrap.style.display = 'block';
+      document.getElementById('previewWrapper').style.display = 'block';
       document.getElementById('previewImg').src = previewDataUrl;
       document.getElementById('analyzeBtn').disabled = false;
       document.getElementById('resultLoading').style.display = 'none';
@@ -1210,13 +1359,12 @@
     document.getElementById('resultLoading').style.display = 'none';
   }
 
-  /* ── AI 분석 ── */
   async function onAnalyze() {
     if (!previewDataUrl) return;
 
-    document.getElementById('resultEmpty').style.display = 'none';
-    document.getElementById('rc-header').style.display = 'none';
-    document.getElementById('rc-grid').style.display = 'none';
+    document.getElementById('resultEmpty').style.display   = 'none';
+    document.getElementById('rc-header').style.display     = 'none';
+    document.getElementById('rc-grid').style.display       = 'none';
     document.getElementById('resultLoading').style.display = 'flex';
 
     const btn = document.getElementById('analyzeBtn');
@@ -1236,7 +1384,7 @@
 
       if (!res.ok) {
         const msg = await res.text();
-        if (res.status === 429) showToast('요청이 많습니다. 잠시 후 다시 시도해 주세요.', 'error');
+        if      (res.status === 429) showToast('요청이 많습니다. 잠시 후 다시 시도해 주세요.', 'error');
         else if (res.status === 402) showToast('크레딧이 소진되었습니다.', 'error');
         else showToast(msg || '분석에 실패했습니다', 'error');
         document.getElementById('resultLoading').style.display = 'none';
@@ -1256,96 +1404,69 @@
     }
   }
 
-  /* ── 결과 렌더링 ── */
   function renderResult(r) {
     document.getElementById('resultLoading').style.display = 'none';
-    // ✅ 결과 표시
-    document.getElementById('rc-header').style.display = 'grid';
-    document.getElementById('rc-grid').style.display = 'grid';
+    document.getElementById('rc-header').style.display     = 'grid';
+    document.getElementById('rc-grid').style.display       = 'grid';
 
-    // 이미지
     const imgEl = document.getElementById('rc-img');
     const phEl  = document.getElementById('rc-img-placeholder');
     if (r.imgurl) {
-      imgEl.src = r.imgurl;
-      imgEl.alt = r.drugnm || '';
-      imgEl.style.display = 'block';
-      phEl.style.display  = 'none';
+      imgEl.src = r.imgurl; imgEl.alt = r.drugnm || '';
+      imgEl.style.display = 'block'; phEl.style.display = 'none';
       imgEl.onerror = () => { imgEl.style.display = 'none'; phEl.style.display = 'flex'; };
     } else {
-      imgEl.style.display = 'none';
-      phEl.style.display  = 'flex';
+      imgEl.style.display = 'none'; phEl.style.display = 'flex';
     }
 
-    // 약품명 / 카테고리 / 신뢰도
     document.getElementById('rc-drug-name').textContent = r.drugnm || '—';
     document.getElementById('rc-catego').textContent    = r.catego || '—';
     const confEl = document.getElementById('rc-confidence');
     if (r.probability != null) {
       document.getElementById('rc-prob-val').textContent = r.probability;
       confEl.style.display = 'inline-flex';
-    } else {
-      confEl.style.display = 'none';
-    }
+    } else { confEl.style.display = 'none'; }
 
-    // 외형 태그 (aspect)
     const aspectEl = document.getElementById('rc-aspect-tags');
-    if (r.aspect) {
-      aspectEl.innerHTML = r.aspect
-        .split(' ')
-        .filter(Boolean)
-        .map(a => `<span class="pill-tag">${a}</span>`)
-        .join('');
-    } else {
-      aspectEl.innerHTML = '';
-    }
+    aspectEl.innerHTML = r.aspect
+      ? r.aspect.split(' ').filter(Boolean).map(a => `<span class="pill-tag">${a}</span>`).join('')
+      : '';
 
-    // 성분
-    const ingrKor = r.ingrkr ? r.ingrkr.split('/').map(s=>s.trim()).filter(Boolean) : [];
-    const ingrEng = r.ingren ? r.ingren.split('/').map(s=>s.trim()).filter(Boolean) : [];
+    const ingrKor  = r.ingrkr ? r.ingrkr.split('/').map(s => s.trim()).filter(Boolean) : [];
+    const ingrEng  = r.ingren ? r.ingren.split('/').map(s => s.trim()).filter(Boolean) : [];
     const ingrList = document.getElementById('rc-ingr-list');
-    if (ingrKor.length) {
-      ingrList.innerHTML = ingrKor.map((k,i) => `
-        <div class="rc-ingr-item">
-          <span class="dot dot-primary"></span>
-          <span>${k}</span>
-          ${ingrEng[i] ? `<span style="margin-left:auto;font-size:0.75rem;color:var(--muted-fg);font-family:monospace">${ingrEng[i]}</span>` : ''}
-        </div>`).join('');
-    } else {
-      ingrList.innerHTML = `<span style="font-size:0.875rem;color:var(--muted-fg)">정보 없음</span>`;
-    }
+    ingrList.innerHTML = ingrKor.length
+      ? ingrKor.map((k, i) => `
+          <div class="rc-ingr-item">
+            <span class="dot dot-primary"></span><span>${k}</span>
+            ${ingrEng[i] ? `<span style="margin-left:auto;font-size:0.75rem;color:var(--muted-fg);font-family:monospace">${ingrEng[i]}</span>` : ''}
+          </div>`).join('')
+      : `<span style="font-size:0.875rem;color:var(--muted-fg)">정보 없음</span>`;
 
-    // 효능·효과 / 용법·용량 / 주의사항 / DUR / 도핑
     document.getElementById('rc-effect-text').textContent  = r.effect  || '—';
     document.getElementById('rc-dosage-text').textContent  = r.dosage  || '—';
     document.getElementById('rc-precau-text').textContent  = r.precau  || '—';
     document.getElementById('rc-dur-text').textContent     = r.durinf  || '—';
     document.getElementById('rc-doping-text').textContent  = r.doping  || '—';
 
-    // 동일 카테고리
     const sameList = r.same_catego_drugs || [];
     const sameCard = document.getElementById('rc-same-card');
     if (sameList.length > 0) {
       document.getElementById('rc-same-count').textContent = sameList.length;
-      document.getElementById('rc-same-chips').innerHTML = sameList.map(nm => `<span class="pill-tag">${nm}</span>`).join('');
+      document.getElementById('rc-same-chips').innerHTML   = sameList.map(nm => `<span class="pill-tag">${nm}</span>`).join('');
       sameCard.style.display = '';
-    } else {
-      sameCard.style.display = 'none';
-    }
+    } else { sameCard.style.display = 'none'; }
   }
 
   /* ── Toast ── */
   function showToast(msg, type = 'error') {
     const c = document.getElementById('toast-container');
     const t = document.createElement('div');
-    t.className = `toast toast-${type}`;
+    t.className   = `toast toast-${type}`;
     t.textContent = msg;
     c.appendChild(t);
     setTimeout(() => t.remove(), 3500);
   }
-
-  /* ── 초기 렌더링 ── */
-  // renderPills();
 </script>
 </body>
 </html>
