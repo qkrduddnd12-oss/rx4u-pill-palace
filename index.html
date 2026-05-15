@@ -272,6 +272,16 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .spinner { animation: spin 1s linear infinite; color: var(--primary); }
 
+    .disclaimer {
+      display: flex; align-items: flex-start; gap: 0.5rem;
+      margin-top: 1rem; padding: 1rem;
+      border-radius: 1rem;
+      background-color: color-mix(in oklab, var(--accent) 60%, transparent);
+      color: var(--accent-fg);
+      font-size: 0.75rem; line-height: 1.5;
+    }
+    .disclaimer svg { width: 1rem; height: 1rem; flex-shrink: 0; margin-top: 0.125rem; }
+
     .rc-header {
       display: grid; gap: 1.5rem; margin-bottom: 1.5rem; align-items: center;
     }
@@ -1335,6 +1345,11 @@
             <div class="rc-same-chips" id="rc-same-chips"></div>
           </div>
         </div>
+
+        <div class="disclaimer" id="rc-disclaimer" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <p>본 결과는 참고용이며, 실제 복용 전에는 반드시 약사 또는 의사와 상담하세요.</p>
+        </div>
       </div>
     </section>
 
@@ -1828,6 +1843,7 @@
     document.getElementById('resultEmpty').style.display   = 'none';
     document.getElementById('rc-header').style.display     = 'none';
     document.getElementById('rc-grid').style.display       = 'none';
+    document.getElementById('rc-disclaimer').style.display = 'none';
     document.getElementById('resultLoading').style.display = 'flex';
 
     const btn = document.getElementById('analyzeBtn');
@@ -1881,6 +1897,7 @@
     document.getElementById('resultLoading').style.display = 'none';
     document.getElementById('rc-header').style.display     = 'grid';
     document.getElementById('rc-grid').style.display       = 'grid';
+    document.getElementById('rc-disclaimer').style.display = 'flex';
 
     const imgEl = document.getElementById('rc-img');
     const phEl  = document.getElementById('rc-img-placeholder');
