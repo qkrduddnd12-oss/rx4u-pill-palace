@@ -625,7 +625,7 @@
 
     /* ★ 광고 펼친 상태: 광고 위쪽으로 이동 */
     body:has(.ad-banner:not(.collapsed)) .scroll-top-btn {
-      bottom: 7.5rem;  /* 광고 높이 96px + 여유 */
+      bottom: calc(var(--ad-banner-h, 96px) + 1.5rem);
     }
 
     /* ★ 광고 접힌 상태: 토글 버튼 높이만큼만 위로 */
@@ -642,7 +642,7 @@
       }
 
       body:has(.ad-banner:not(.collapsed)) .scroll-top-btn {
-        bottom: 6rem;  /* 모바일은 광고가 더 낮음 */
+        bottom: calc(var(--ad-banner-h, 96px) + 1rem);
       }
 
       body:has(.ad-banner.collapsed) .scroll-top-btn {
@@ -659,7 +659,6 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      height: 96px;
       overflow: hidden;
       z-index: 200;
       transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
@@ -716,7 +715,7 @@
     /* 펼친 상태: 버튼이 배너 위쪽으로 이동 */
     .ad-banner:not(.collapsed) ~ .ad-banner-toggle,
     body:has(.ad-banner:not(.collapsed)) .ad-banner-toggle {
-      bottom: 96px;  /* 배너 높이만큼 위로 */
+      bottom: var(--ad-banner-h, 96px);
     }
 
     .ad-banner-toggle svg {
@@ -1493,7 +1492,7 @@
 ════════════════════════════════════════ -->
 <div id="ad-banner" class="ad-banner">
   <a href="https://ms-academy.kr/#s20251103a3f162a83dd40" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;">
-    <img src="/web_img6/ms.png" alt="광고 배너" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    <img src="/web_img6/ms.png" alt="광고 배너" style="width:100%;height:auto;display:block;" />
   </a>
 </div>
 
@@ -1958,6 +1957,21 @@
   /* ════════════════════════════════════════
     하단 광고 배너 토글
   ════════════════════════════════════════ */
+  function syncAdBannerHeight() {
+    const banner = document.getElementById('ad-banner');
+    if (!banner || banner.classList.contains('collapsed')) return;
+    document.documentElement.style.setProperty('--ad-banner-h', banner.offsetHeight + 'px');
+  }
+
+  (function () {
+    const adImg = document.querySelector('#ad-banner img');
+    if (adImg) {
+      adImg.addEventListener('load', syncAdBannerHeight);
+      if (adImg.complete) syncAdBannerHeight();
+    }
+    window.addEventListener('resize', syncAdBannerHeight);
+  })();
+
   function toggleAdBanner() {
     const banner = document.getElementById('ad-banner');
     const toggleText = document.getElementById('ad-toggle-text');
