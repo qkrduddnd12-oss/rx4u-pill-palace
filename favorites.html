@@ -585,8 +585,10 @@
     }
   }
 
-  document.getElementById('drug-modal-overlay').addEventListener('click', function(e) {
-    if (e.target === this) closeModal();
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('drug-modal-overlay').addEventListener('click', function(e) {
+      if (e.target === this) closeModal();
+    });
   });
 
   document.addEventListener('keydown', function(e) {
