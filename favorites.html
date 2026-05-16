@@ -276,6 +276,46 @@
     }
     .modal-rc-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
     @media (min-width: 540px) { .modal-rc-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ── 커스텀 확인 다이얼로그 ── */
+    #confirm-overlay {
+      display: none; position: fixed; inset: 0; z-index: 9000;
+      background: oklch(0.1 0.02 280 / 0.45);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1.5rem;
+    }
+    #confirm-overlay.open { display: flex; }
+    #confirm-dialog {
+      background: var(--card); border-radius: 1.75rem;
+      box-shadow: 0 32px 80px -16px oklch(0.3 0.06 280 / 0.4);
+      width: 100%; max-width: 22rem; padding: 2rem;
+      display: flex; flex-direction: column; align-items: center; gap: 1.25rem;
+      animation: slideModal 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+      text-align: center;
+    }
+    .confirm-icon-wrap {
+      width: 3.5rem; height: 3.5rem; border-radius: 9999px;
+      background: oklch(0.95 0.04 25); display: flex; align-items: center; justify-content: center;
+    }
+    .confirm-icon-wrap svg { color: oklch(0.6 0.18 25); }
+    .confirm-title { font-size: 1.05rem; font-weight: 800; }
+    .confirm-desc  { font-size: 0.85rem; color: var(--muted-fg); line-height: 1.6; }
+    .confirm-actions { display: flex; gap: 0.625rem; width: 100%; margin-top: 0.25rem; }
+    .confirm-cancel {
+      flex: 1; padding: 0.65rem; border-radius: 9999px;
+      background: color-mix(in oklab, var(--muted) 70%, transparent);
+      color: var(--foreground); font-weight: 600; font-size: 0.875rem;
+      font-family: inherit; cursor: pointer; border: none;
+      transition: background 0.15s;
+    }
+    .confirm-cancel:hover { background: var(--muted); }
+    .confirm-ok {
+      flex: 1; padding: 0.65rem; border-radius: 9999px;
+      background: oklch(0.62 0.2 25); color: #fff;
+      font-weight: 700; font-size: 0.875rem; font-family: inherit;
+      cursor: pointer; border: none; transition: opacity 0.15s;
+    }
+    .confirm-ok:hover { opacity: 0.88; }
   </style>
 </head>
 <body>
@@ -354,9 +394,15 @@
   }
 
   function clearAll() {
-    if (!confirm('즐겨찾기를 모두 삭제할까요?')) return;
+    document.getElementById('confirm-overlay').classList.add('open');
+  }
+  function confirmClearAll() {
+    document.getElementById('confirm-overlay').classList.remove('open');
     saveFavorites([]);
     renderPage();
+  }
+  function cancelClearAll() {
+    document.getElementById('confirm-overlay').classList.remove('open');
   }
 
   async function fetchDrug(drugcd) {
@@ -597,6 +643,23 @@
 
   renderPage();
 </script>
+
+<!-- ── 전체삭제 확인 다이얼로그 ── -->
+<div id="confirm-overlay">
+  <div id="confirm-dialog" role="alertdialog" aria-modal="true">
+    <div class="confirm-icon-wrap">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/><path d="m19 6-.867 12.142A2 2 0 0 1 16.138 20H7.862a2 2 0 0 1-1.995-1.858L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2"/>
+      </svg>
+    </div>
+    <p class="confirm-title">즐겨찾기 전체 삭제</p>
+    <p class="confirm-desc">저장된 즐겨찾기를 모두 삭제할까요?<br>이 작업은 되돌릴 수 없어요.</p>
+    <div class="confirm-actions">
+      <button class="confirm-cancel" onclick="cancelClearAll()">취소</button>
+      <button class="confirm-ok" onclick="confirmClearAll()">삭제</button>
+    </div>
+  </div>
+</div>
 
 <!-- ── 약품 상세 모달 ── -->
 <div id="drug-modal-overlay" role="dialog" aria-modal="true" aria-label="약품 상세 정보">
