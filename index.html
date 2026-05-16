@@ -330,6 +330,10 @@
       box-shadow: var(--shadow-card);
     }
     .rc-same-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .rc-same-chips .pill-tag {
+      background-color: color-mix(in oklab, var(--lavender) 70%, transparent);
+      color: oklch(0.32 0.06 305);
+    }
     .dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; flex-shrink: 0; }
     .dot-primary { background-color: var(--primary); }
     .badge-pill {
