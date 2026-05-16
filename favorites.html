@@ -160,6 +160,122 @@
       border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
       padding: 2rem 0; text-align: center; font-size: 0.875rem; color: var(--muted-fg);
     }
+
+    /* ── 즐겨찾기 하트 버튼 ── */
+    .fav-btn {
+      width: 2rem; height: 2rem; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9999px; background: var(--card);
+      box-shadow: var(--shadow-card); transition: transform 0.15s;
+    }
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn svg { fill: none; color: var(--muted-fg); transition: fill 0.15s, color 0.15s; }
+    .fav-btn.active svg { fill: #ef4444; color: #ef4444; }
+
+    /* ── 클릭 힌트 ── */
+    .pill-card-click-hint {
+      display: flex; align-items: center; gap: 0.25rem;
+      font-size: 0.7rem; color: var(--muted-fg); margin-top: 0.5rem;
+    }
+
+    /* ── rc 공통 (모달 내부 사용) ── */
+    .rc-img-wrap {
+      width: 100%; aspect-ratio: 1; border-radius: 1.5rem; overflow: hidden;
+      background: color-mix(in oklab, var(--muted) 50%, transparent);
+      box-shadow: var(--shadow-card); display: flex; align-items: center; justify-content: center;
+    }
+    .rc-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 0.75rem; }
+    .rc-img-placeholder {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem; color: var(--muted-fg); font-size: 0.75rem; width: 100%; height: 100%;
+    }
+    .rc-meta { display: flex; flex-direction: column; gap: 0.625rem; }
+    .rc-drug-name { font-size: 1.5rem; font-weight: 800; line-height: 1.3; }
+    .rc-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+    .rc-card { border-radius: 1.25rem; background: color-mix(in oklab, var(--muted) 40%, transparent); padding: 1.25rem; }
+    .rc-card-full { grid-column: 1 / -1; }
+    .rc-card-title {
+      display: flex; align-items: center; gap: 0.5rem;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted-fg); margin-bottom: 0.75rem;
+    }
+    .rc-text { font-size: 0.875rem; line-height: 1.75; white-space: pre-wrap; color: var(--foreground); }
+    .rc-ingr-list { display: flex; flex-direction: column; gap: 0.375rem; }
+    .rc-ingr-item {
+      display: flex; align-items: center; gap: 0.5rem;
+      background: var(--card); border-radius: 0.625rem;
+      padding: 0.5rem 0.75rem; font-size: 0.8rem; font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+    .rc-same-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .rc-same-chips .pill-tag {
+      background-color: color-mix(in oklab, var(--lavender) 70%, transparent);
+      color: oklch(0.32 0.06 305);
+    }
+    .dot { width: 0.375rem; height: 0.375rem; border-radius: 9999px; flex-shrink: 0; }
+    .dot-primary { background-color: var(--primary); }
+    .badge-pill {
+      display: inline-block; border-radius: 9999px;
+      background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+      color: var(--primary); padding: 0.25rem 0.75rem; font-size: 0.875rem; font-weight: 700;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spinner { animation: spin 1s linear infinite; color: var(--primary); }
+
+    /* ── 모달 팝업 ── */
+    #drug-modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 8000;
+      background: oklch(0.1 0.02 280 / 0.55);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      align-items: center; justify-content: center; padding: 1rem;
+      animation: fadeOverlay 0.2s ease-out;
+    }
+    #drug-modal-overlay.open { display: flex; }
+    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+    #drug-modal {
+      background: var(--card); border-radius: 2rem;
+      box-shadow: 0 32px 80px -16px oklch(0.3 0.06 280 / 0.45);
+      width: 100%; max-width: 56rem; max-height: 90vh; overflow: hidden;
+      display: flex; flex-direction: column;
+      animation: slideModal 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes slideModal {
+      from { opacity: 0; transform: translateY(1.5rem) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-body::-webkit-scrollbar { width: 6px; }
+    .modal-body::-webkit-scrollbar-track { background: transparent; }
+    .modal-body::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; }
+    .modal-topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 1.75rem;
+      border-bottom: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+      background: var(--card); border-radius: 2rem 2rem 0 0; flex-shrink: 0;
+    }
+    .modal-topbar-title {
+      font-size: 0.875rem; font-weight: 700; color: var(--muted-fg);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .modal-close-btn {
+      width: 2.25rem; height: 2.25rem; border-radius: 9999px;
+      background: color-mix(in oklab, var(--muted) 60%, transparent);
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s; flex-shrink: 0;
+    }
+    .modal-close-btn:hover { background: var(--muted); }
+    .modal-body {
+      padding: 1.75rem; display: flex; flex-direction: column; gap: 1.5rem;
+      overflow-y: auto; flex: 1; min-height: 0;
+    }
+    .modal-rc-header { display: grid; gap: 1.5rem; align-items: center; }
+    @media (min-width: 540px) { .modal-rc-header { grid-template-columns: 160px 1fr; } }
+    .modal-loading {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 1rem; padding: 4rem;
+      color: var(--muted-fg); font-size: 0.875rem;
+    }
+    .modal-rc-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+    @media (min-width: 540px) { .modal-rc-grid { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
@@ -271,8 +387,8 @@
   function renderCard(p) {
     const tags = p.aspect ? p.aspect.split(' ').filter(Boolean).map(a => `<span class="pill-tag">${a}</span>`).join('') : '';
     return `
-      <div class="pill-card">
-        <button class="remove-btn" onclick="removeItem('${p.drugcd}')" aria-label="즐겨찾기 해제">
+      <div class="pill-card" style="cursor:pointer" onclick="openDrugModal('${p.drugcd}')">
+        <button class="remove-btn" onclick="event.stopPropagation(); removeItem('${p.drugcd}')" aria-label="즐겨찾기 해제">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
           </svg>
@@ -291,6 +407,10 @@
         </div>
         <p class="pill-card-use">${p.catego || '—'}</p>
         <div class="pill-tags">${tags}</div>
+        <p class="pill-card-click-hint">
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          탭하면 상세정보를 볼 수 있어요
+        </p>
       </div>`;
   }
 
@@ -329,7 +449,301 @@
     grid.innerHTML = cards.join('');
   }
 
+  /* ════════════════════════════════════════
+     모달 팝업 로직
+  ════════════════════════════════════════ */
+
+  function isFavorite(drugcd) {
+    return getFavorites().includes(drugcd);
+  }
+
+  function toggleFavorite(drugcd, btnEl) {
+    if (!drugcd) return;
+    const favs = getFavorites();
+    const idx  = favs.indexOf(drugcd);
+    const added = idx < 0;
+    if (added) {
+      favs.push(drugcd);
+    } else {
+      favs.splice(idx, 1);
+    }
+    saveFavorites(favs);
+    if (added) {
+      btnEl.classList.add('active');
+      showToast('즐겨찾기에 추가했어요 ♥', 'success');
+    } else {
+      // 즐겨찾기 페이지에서 제거하면 모달 닫고 목록 갱신
+      closeModal();
+      showToast('즐겨찾기에서 제거했어요', 'error');
+      renderPage();
+    }
+  }
+
+  function openModal() {
+    const overlay = document.getElementById('drug-modal-overlay');
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    const overlay = document.getElementById('drug-modal-overlay');
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function setModalLoading(isLoading) {
+    document.getElementById('modal-loading').style.display  = isLoading ? 'flex'  : 'none';
+    document.getElementById('modal-content').style.display  = isLoading ? 'none'  : 'flex';
+  }
+
+  function renderModal(r) {
+    const imgEl = document.getElementById('modal-img');
+    const phEl  = document.getElementById('modal-img-placeholder');
+    if (r.imgurl) {
+      imgEl.src = r.imgurl;
+      imgEl.alt = r.drugnm || '';
+      imgEl.style.display = 'block';
+      phEl.style.display  = 'none';
+      imgEl.onerror = () => { imgEl.style.display = 'none'; phEl.style.display = 'flex'; };
+    } else {
+      imgEl.style.display = 'none';
+      phEl.style.display  = 'flex';
+    }
+
+    document.getElementById('modal-drug-name').textContent = r.drugnm || '—';
+    document.getElementById('modal-catego').textContent    = r.catego || '—';
+
+    const modalFavBtn = document.getElementById('modal-fav-btn');
+    if (modalFavBtn && r.drugcd) {
+      modalFavBtn.dataset.drugcd = r.drugcd;
+      if (isFavorite(r.drugcd)) modalFavBtn.classList.add('active');
+      else modalFavBtn.classList.remove('active');
+    }
+
+    const aspectEl = document.getElementById('modal-aspect-tags');
+    aspectEl.innerHTML = r.aspect
+      ? r.aspect.split(' ').filter(Boolean).map(a => `<span class="pill-tag">${a}</span>`).join('')
+      : '';
+
+    const ingrKor  = r.ingrkr ? r.ingrkr.split('/').map(s => s.trim()).filter(Boolean) : [];
+    const ingrEng  = r.ingren ? r.ingren.split('/').map(s => s.trim()).filter(Boolean) : [];
+    const ingrList = document.getElementById('modal-ingr-list');
+    ingrList.innerHTML = ingrKor.length
+      ? ingrKor.map((k, i) => `
+          <div class="rc-ingr-item">
+            <span class="dot dot-primary"></span>
+            <span>${k}</span>
+            ${ingrEng[i] ? `<span style="margin-left:auto;font-size:0.75rem;color:var(--muted-fg);font-family:monospace">${ingrEng[i]}</span>` : ''}
+          </div>`).join('')
+      : `<span style="font-size:0.875rem;color:var(--muted-fg)">정보 없음</span>`;
+
+    document.getElementById('modal-effect-text').textContent  = r.effect  || '—';
+    document.getElementById('modal-dosage-text').textContent  = r.dosage  || '—';
+    document.getElementById('modal-precau-text').textContent  = r.precau  || '—';
+    document.getElementById('modal-dur-text').textContent     = r.durinf  || '—';
+    document.getElementById('modal-doping-text').textContent  = r.doping  || '—';
+
+    const sameList = r.same_catego_drugs || [];
+    const sameCard = document.getElementById('modal-same-card');
+    if (sameList.length > 0) {
+      document.getElementById('modal-same-count').textContent = sameList.length;
+      document.getElementById('modal-same-chips').innerHTML   = sameList.map(nm => `<span class="pill-tag">${nm}</span>`).join('');
+      sameCard.style.display = '';
+    } else {
+      sameCard.style.display = 'none';
+    }
+  }
+
+  async function openDrugModal(drugcd) {
+    openModal();
+    setModalLoading(true);
+
+    try {
+      const url = `/api/drugs/detail?drugcd=${encodeURIComponent(drugcd)}`;
+      const res = await fetch(url, { method: 'GET', headers: { 'Accept': 'application/json' } });
+
+      if (!res.ok) {
+        const msg = await res.text();
+        closeModal();
+        showToast(msg || '약품 정보를 불러오지 못했습니다', 'error');
+        return;
+      }
+
+      const json = await res.json();
+      if (json.status !== 'success' || !json.data) {
+        closeModal();
+        showToast('약품 정보를 찾을 수 없습니다', 'error');
+        return;
+      }
+
+      renderModal(json.data);
+      setModalLoading(false);
+
+    } catch {
+      closeModal();
+      showToast('네트워크 오류가 발생했습니다', 'error');
+    }
+  }
+
+  document.getElementById('drug-modal-overlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
   renderPage();
 </script>
+
+<!-- ── 약품 상세 모달 ── -->
+<div id="drug-modal-overlay" role="dialog" aria-modal="true" aria-label="약품 상세 정보">
+  <div id="drug-modal">
+
+    <!-- 상단 바 -->
+    <div class="modal-topbar">
+      <span class="modal-topbar-title">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+          <path d="m8.5 8.5 7 7"/>
+        </svg>
+        약품 상세 정보
+      </span>
+      <button class="modal-close-btn" onclick="closeModal()" aria-label="닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 모달 본문 -->
+    <div class="modal-body" id="modal-body">
+
+      <!-- 로딩 상태 -->
+      <div id="modal-loading" class="modal-loading">
+        <svg class="spinner" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+        </svg>
+        <p>약품 정보를 불러오는 중이에요...</p>
+      </div>
+
+      <!-- 콘텐츠 (로딩 후 표시) -->
+      <div id="modal-content" style="display:none; display:flex; flex-direction:column; gap:1.5rem;">
+
+        <!-- 헤더: 이미지 + 기본 정보 -->
+        <div class="modal-rc-header" id="modal-rc-header" style="position:relative">
+          <button class="fav-btn" id="modal-fav-btn" data-drugcd="" onclick="toggleFavorite(this.dataset.drugcd, this)" aria-label="즐겨찾기" style="position:absolute;top:0;right:0;z-index:1;background:color-mix(in oklab, var(--muted) 50%, transparent)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+          </button>
+          <div class="rc-img-wrap">
+            <img id="modal-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:contain; padding:0.75rem;" />
+            <div id="modal-img-placeholder" class="rc-img-placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <path d="m21 15-5-5L5 21"/>
+              </svg>
+              <span>이미지 없음</span>
+            </div>
+          </div>
+          <div class="rc-meta">
+            <p class="rc-drug-name" id="modal-drug-name"></p>
+            <div class="rc-badges">
+              <span class="badge-pill" id="modal-catego"></span>
+            </div>
+            <div class="pill-tags" id="modal-aspect-tags" style="margin-top:0.25rem"></div>
+          </div>
+        </div>
+
+        <!-- 카드 그리드 -->
+        <div class="modal-rc-grid" id="modal-rc-grid">
+
+          <!-- 성분 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v11m0 0H5a2 2 0 0 1-2-2V9m6 5h10a2 2 0 0 0 2-2V9m0 0H3"/>
+              </svg>
+              성분
+            </p>
+            <div class="rc-ingr-list" id="modal-ingr-list"></div>
+          </div>
+
+          <!-- 효능·효과 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              효능 · 효과
+            </p>
+            <p class="rc-text" id="modal-effect-text"></p>
+          </div>
+
+          <!-- 용법·용량 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>
+                <path d="m8.5 8.5 7 7"/>
+              </svg>
+              용법 · 용량
+            </p>
+            <p class="rc-text" id="modal-dosage-text"></p>
+          </div>
+
+          <!-- 주의사항 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                <path d="M12 9v4"/><path d="M12 17h.01"/>
+              </svg>
+              주의사항
+            </p>
+            <p class="rc-text" id="modal-precau-text"></p>
+          </div>
+
+          <!-- DUR 정보 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="10"/>
+              </svg>
+              의약품 안전성 정보 (DUR)
+            </p>
+            <p class="rc-text" id="modal-dur-text"></p>
+          </div>
+
+          <!-- 도핑 정보 -->
+          <div class="rc-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              도핑금지 약물정보
+            </p>
+            <p class="rc-text" id="modal-doping-text"></p>
+          </div>
+
+          <!-- 동일 카테고리 -->
+          <div class="rc-card rc-card-full" id="modal-same-card">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/>
+              </svg>
+              동일 카테고리 약품 (<span id="modal-same-count">0</span>개)
+            </p>
+            <div class="rc-same-chips" id="modal-same-chips"></div>
+          </div>
+
+        </div><!-- /modal-rc-grid -->
+      </div><!-- /modal-content -->
+    </div><!-- /modal-body -->
+  </div><!-- /drug-modal -->
+</div><!-- /drug-modal-overlay -->
+
 </body>
 </html>
