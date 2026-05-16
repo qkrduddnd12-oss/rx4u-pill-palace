@@ -2001,17 +2001,6 @@
     } catch (e) {}
   }
 
-  (function initAdBanner() {
-    try {
-      const saved = localStorage.getItem('ad-banner-collapsed');
-      if (saved === '1') {
-        const banner = document.getElementById('ad-banner');
-        const toggleText = document.getElementById('ad-toggle-text');
-        banner.classList.add('collapsed');
-        if (toggleText) toggleText.textContent = '광고 열기';
-      }
-    } catch (e) {}
-  })();
 
   /* ════════════════════════════════════════
      즐겨찾기
