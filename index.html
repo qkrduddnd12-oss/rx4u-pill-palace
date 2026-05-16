@@ -1847,15 +1847,7 @@
       const data = await res.json();
       renderResult(data);
 
-      // ★ 결과 섹션으로 스크롤 (상단 80px 여백)
-      const resultSection = document.getElementById('result');
-      const yOffset = -20;  // 음수일수록 더 위쪽으로
-      const targetY = resultSection.getBoundingClientRect().top + window.pageYOffset + yOffset;
-
-      window.scrollTo({
-        top: targetY,
-        behavior: 'smooth'
-      });
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
     } catch {
       showToast('네트워크 오류가 발생했습니다', 'error');
       document.getElementById('resultLoading').style.display = 'none';
