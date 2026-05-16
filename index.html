@@ -659,20 +659,12 @@
       right: 0;
       bottom: 0;
       width: 100%;
-      background:
-        linear-gradient(135deg,
-          color-mix(in oklab, var(--card) 92%, transparent) 0%,
-          color-mix(in oklab, var(--peach) 22%, var(--card)) 45%,
-          color-mix(in oklab, var(--lavender) 22%, var(--card)) 100%);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      height: 96px;
+      overflow: hidden;
       z-index: 200;
       transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
-      font-family: "Quicksand", "Noto Sans KR", system-ui, sans-serif;
       border-radius: 1.5rem 1.5rem 0 0;
-      box-shadow:
-        0 -1px 0 0 color-mix(in oklab, var(--primary) 18%, transparent) inset,
-        0 -20px 60px -15px oklch(0.3 0.06 280 / 0.22);
+      box-shadow: 0 -20px 60px -15px oklch(0.3 0.06 280 / 0.22);
     }
 
     .ad-banner::before {
@@ -1500,28 +1492,9 @@
      하단 풀폭 광고 배너 (개선)
 ════════════════════════════════════════ -->
 <div id="ad-banner" class="ad-banner">
-  <div class="ad-banner-inner">
-    <div class="ad-banner-side">
-      <span class="ad-banner-label">SPONSORED</span>
-      <span class="ad-banner-mini">광고</span>
-    </div>
-    <a href="https://example.com" target="_blank" rel="noopener" class="ad-banner-link">
-      <div class="ad-banner-img-wrap">
-        <img src="/web_img6/ad_banner.jpg" alt="광고 배너" class="ad-banner-img" />
-      </div>
-      <div class="ad-banner-text">
-        <p class="ad-banner-headline">초기비용 0원, 3년 타고 계약 종료 후 중고 판매 또는 반납</p>
-        <p class="ad-banner-sub">
-          <span>지금 바로 확인하기</span>
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-               stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"/>
-            <polyline points="12 5 19 12 12 19"/>
-          </svg>
-        </p>
-      </div>
-    </a>
-  </div>
+  <a href="https://ms-academy.kr/#s20251103a3f162a83dd40" target="_blank" rel="noopener" style="display:block;width:100%;height:100%;">
+    <img src="/web_img6/ms.png" alt="광고 배너" style="width:100%;height:100%;object-fit:cover;display:block;" />
+  </a>
 </div>
 
 <!-- ★ 토글 버튼을 배너 바깥, 형제 요소로 -->
