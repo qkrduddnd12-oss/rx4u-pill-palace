@@ -686,11 +686,10 @@
       position: fixed;
       left: 0;
       right: 0;
-      bottom: 0;
+      bottom: var(--vv-bottom, 0px);
       width: 100%;
       overflow: hidden;
       z-index: 200;
-      padding-bottom: env(safe-area-inset-bottom);
       transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
       border-radius: 1.5rem 1.5rem 0 0;
       box-shadow: 0 -20px 60px -15px oklch(0.3 0.06 280 / 0.22);
@@ -719,7 +718,7 @@
     .ad-banner-toggle {
       position: fixed;
       left: 1.5rem;
-      bottom: env(safe-area-inset-bottom);
+      bottom: var(--vv-bottom, 0px);
       height: 34px;
       padding: 0 1rem;
       display: flex;
@@ -745,7 +744,7 @@
     /* 펼친 상태: 버튼이 배너 위쪽으로 이동 */
     .ad-banner:not(.collapsed) ~ .ad-banner-toggle,
     body:has(.ad-banner:not(.collapsed)) .ad-banner-toggle {
-      bottom: var(--ad-banner-h, 96px);
+      bottom: calc(var(--ad-banner-h, 96px) + var(--vv-bottom, 0px));
     }
 
     .ad-banner-toggle svg {
@@ -901,10 +900,7 @@
         justify-content: center;
       }
       body:has(.ad-banner:not(.collapsed)) .ad-banner-toggle {
-        bottom: var(--ad-banner-h, 80px);
-      }
-      .ad-banner-toggle {
-        bottom: env(safe-area-inset-bottom);
+        bottom: calc(var(--ad-banner-h, 80px) + var(--vv-bottom, 0px));
       }
       .ad-toggle-text {
         display: none;
@@ -2009,6 +2005,21 @@
       btn.classList.remove('visible');
     }
   });  
+
+  /* ════════════════════════════════════════
+    visualViewport: 크롬 브라우저 UI hide/show 추적
+  ════════════════════════════════════════ */
+  (function () {
+    var vv = window.visualViewport;
+    if (!vv) return;
+    function syncVV() {
+      var offset = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      document.documentElement.style.setProperty('--vv-bottom', offset + 'px');
+    }
+    vv.addEventListener('resize', syncVV);
+    vv.addEventListener('scroll', syncVV);
+    syncVV();
+  })();
 
   /* ════════════════════════════════════════
     하단 광고 배너 토글
