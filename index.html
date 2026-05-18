@@ -104,7 +104,13 @@
 
     /* ── Hero ── */
     .hero { display: grid; gap: 2.5rem; padding: 3rem 0 5rem; }
-    @media (min-width: 768px) { .hero { grid-template-columns: 1fr 1fr; padding: 5rem 0; } }
+    @media (min-width: 768px) {
+      .hero { grid-template-columns: 1fr 1fr; padding: 5rem 0; }
+      .hero-visual { display: flex; flex-direction: column; }
+      .hero-visual .glass-card { flex: 1; display: flex; flex-direction: column; }
+      .hero-visual .pill-grid { flex: 1; grid-auto-rows: 1fr; }
+      .hero-visual .pill-swatch { aspect-ratio: unset; }
+    }
     .hero-content { display: flex; flex-direction: column; justify-content: center; }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 0.5rem;
