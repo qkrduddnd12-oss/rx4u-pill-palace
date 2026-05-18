@@ -1962,12 +1962,16 @@
     const banner = document.getElementById('ad-banner');
     const isCollapsed = !banner || banner.classList.contains('collapsed');
     const isMobile = window.innerWidth <= 768;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+
+    let bottomPx;
     if (isCollapsed) {
-      btn.style.bottom = isMobile ? 'calc(34px + 0.75rem)' : '1.5rem';
+      bottomPx = isMobile ? 34 + 0.75 * rem : 1.5 * rem;
     } else {
-      const h = banner.offsetHeight || parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ad-banner-h')) || 96;
-      btn.style.bottom = isMobile ? `calc(${h}px + 1rem)` : `calc(${h}px + 1.5rem)`;
+      const h = banner.offsetHeight || parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ad-banner-h') || '0') || 96;
+      bottomPx = isMobile ? h + rem : h + 1.5 * rem;
     }
+    btn.style.bottom = bottomPx + 'px';
   }
 
   function syncAdBannerHeight() {
