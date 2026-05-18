@@ -409,6 +409,17 @@
     .fav-btn.active svg { fill: #ef4444; color: #ef4444; }
     .pill-card .fav-btn { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; }
 
+    /* ── 공유 버튼 ── */
+    .share-btn {
+      width: 2rem; height: 2rem; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border-radius: 9999px; background: var(--card);
+      box-shadow: var(--shadow-card); transition: transform 0.15s;
+    }
+    .share-btn:hover { transform: scale(1.15); }
+    .share-btn svg { color: var(--muted-fg); transition: color 0.15s; }
+    .share-btn:hover svg { color: var(--foreground); }
+
     /* ── 헤더 즐겨찾기 버튼 ── */
     .fav-nav-btn {
       display: inline-flex; align-items: center; gap: 0.4rem;
@@ -937,6 +948,11 @@
 
         <!-- 헤더: 이미지 + 기본 정보 -->
         <div class="modal-rc-header" id="modal-rc-header" style="position:relative">
+          <button class="share-btn" id="modal-share-btn" data-drugcd="" data-drugname="" onclick="shareDrug(this.dataset.drugcd, this.dataset.drugname)" aria-label="공유하기" style="position:absolute;top:0;right:2.5rem;z-index:1;background:color-mix(in oklab, var(--muted) 50%, transparent)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+          </button>
           <button class="fav-btn" id="modal-fav-btn" data-drugcd="" onclick="toggleFavorite(this.dataset.drugcd, this)" aria-label="즐겨찾기" style="position:absolute;top:0;right:0;z-index:1;background:color-mix(in oklab, var(--muted) 50%, transparent)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
@@ -1301,6 +1317,11 @@
         </div>
 
         <div class="rc-header" id="rc-header" style="display:none; position:relative">
+          <button class="share-btn" id="rc-share-btn" data-drugcd="" data-drugname="" onclick="shareDrug(this.dataset.drugcd, this.dataset.drugname)" aria-label="공유하기" style="position:absolute;top:0;right:2.5rem;z-index:1;background:color-mix(in oklab, var(--muted) 50%, transparent)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
+            </svg>
+          </button>
           <button class="fav-btn" id="rc-fav-btn" data-drugcd="" onclick="toggleFavorite(this.dataset.drugcd, this)" aria-label="즐겨찾기" style="position:absolute;top:0;right:0;z-index:1;background:color-mix(in oklab, var(--muted) 50%, transparent)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
@@ -1565,6 +1586,11 @@
       modalFavBtn.dataset.drugcd = r.drugcd;
       if (isFavorite(r.drugcd)) modalFavBtn.classList.add('active');
       else modalFavBtn.classList.remove('active');
+    }
+    const modalShareBtn = document.getElementById('modal-share-btn');
+    if (modalShareBtn && r.drugcd) {
+      modalShareBtn.dataset.drugcd = r.drugcd;
+      modalShareBtn.dataset.drugname = r.drugnm || '';
     }
 
     // 외형 태그
@@ -1884,6 +1910,11 @@
       if (isFavorite(r.drugcd)) rcFavBtn.classList.add('active');
       else rcFavBtn.classList.remove('active');
     }
+    const rcShareBtn = document.getElementById('rc-share-btn');
+    if (rcShareBtn && r.drugcd) {
+      rcShareBtn.dataset.drugcd = r.drugcd;
+      rcShareBtn.dataset.drugname = r.drugnm || '';
+    }
     const confEl = document.getElementById('rc-confidence');
     if (r.probability != null) {
       document.getElementById('rc-prob-val').textContent = r.probability;
@@ -2040,6 +2071,40 @@
     try { localStorage.setItem(CONSENT_KEY, '1'); } catch (e) {}
   }
   updateFavBadge();
+
+  /* ════════════════════════════════════════
+     공유하기
+  ════════════════════════════════════════ */
+  async function shareDrug(drugcd, drugName) {
+    if (!drugcd) return;
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.searchParams.set('drugcd', drugcd);
+    const shareUrl = url.toString();
+    const shareData = {
+      title: `RX4U — ${drugName || '약품 정보'}`,
+      text: `${drugName || '약품'} 정보를 확인해보세요`,
+      url: shareUrl
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); }
+      catch (e) { if (e.name !== 'AbortError') copyLink(shareUrl); }
+    } else {
+      copyLink(shareUrl);
+    }
+  }
+
+  function copyLink(text) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('링크가 복사됐습니다', 'success'))
+      .catch(() => showToast('공유에 실패했습니다', 'error'));
+  }
+
+  /* 공유 링크로 진입 시 팝업 자동 오픈 */
+  (function () {
+    const drugcd = new URLSearchParams(window.location.search).get('drugcd');
+    if (drugcd) openDrugModal(drugcd);
+  })();
 </script>
 </body>
 </html>
