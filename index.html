@@ -646,7 +646,7 @@
       }
 
       body:has(.ad-banner.collapsed) .scroll-top-btn {
-        bottom: 4rem;  /* 토글 버튼(34px)과 안 겹치게 살짝 위로 */
+        bottom: calc(34px + 0.75rem);
       }
     }
 
@@ -871,7 +871,7 @@
         justify-content: center;
       }
       body:has(.ad-banner:not(.collapsed)) .ad-banner-toggle {
-        bottom: 80px;  /* 모바일은 배너가 더 낮음 */
+        bottom: var(--ad-banner-h, 80px);
       }
       .ad-toggle-text {
         display: none;
@@ -1978,6 +1978,7 @@
     banner.classList.toggle('collapsed');
 
     const isCollapsed = banner.classList.contains('collapsed');
+    if (!isCollapsed) syncAdBannerHeight();
     if (toggleText) {
       toggleText.textContent = isCollapsed ? '광고 열기' : '광고 닫기';
     }
