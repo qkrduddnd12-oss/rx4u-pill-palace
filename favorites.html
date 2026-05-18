@@ -681,11 +681,10 @@
 
   async function shareDrug(drugcd, drugName) {
     if (!drugcd) return;
-    const url = new URL(window.location.href);
-    url.search = '';
+    const url = new URL(window.location.origin);
     url.searchParams.set('drugcd', drugcd);
     const shareUrl = url.toString();
-    const shareData = { title: `RX4U — ${drugName || '약품 정보'}`, url: shareUrl };
+    const shareData = { title: `RX4U — ${drugName || '약품 정보'}`, text: `${drugName || '약품'} 정보를 RX4U에서 확인해보세요`, url: shareUrl };
     if (navigator.share) {
       try { await navigator.share(shareData); }
       catch (e) { if (e.name !== 'AbortError') copyLink(shareUrl); }
