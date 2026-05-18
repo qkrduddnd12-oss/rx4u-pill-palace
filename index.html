@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>RX4U 알약 이미지 인식 서비스</title>
   <meta name="description" content="RX4U는 알약 사진 한 장으로 약물 정보를 빠르게 알려주는 AI 알약 인식 서비스입니다." />
   <meta property="og:title" content="RX4U — 알약 이미지 인식" />
@@ -690,6 +690,7 @@
       width: 100%;
       overflow: hidden;
       z-index: 200;
+      padding-bottom: env(safe-area-inset-bottom);
       transition: transform 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
       border-radius: 1.5rem 1.5rem 0 0;
       box-shadow: 0 -20px 60px -15px oklch(0.3 0.06 280 / 0.22);
@@ -718,7 +719,7 @@
     .ad-banner-toggle {
       position: fixed;
       left: 1.5rem;
-      bottom: 0;
+      bottom: env(safe-area-inset-bottom);
       height: 34px;
       padding: 0 1rem;
       display: flex;
@@ -901,6 +902,9 @@
       }
       body:has(.ad-banner:not(.collapsed)) .ad-banner-toggle {
         bottom: var(--ad-banner-h, 80px);
+      }
+      .ad-banner-toggle {
+        bottom: env(safe-area-inset-bottom);
       }
       .ad-toggle-text {
         display: none;
