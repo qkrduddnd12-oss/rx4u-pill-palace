@@ -1956,10 +1956,25 @@
   /* ════════════════════════════════════════
     하단 광고 배너 토글
   ════════════════════════════════════════ */
+  function syncScrollTopPos() {
+    const btn = document.getElementById('scroll-top-btn');
+    if (!btn) return;
+    const banner = document.getElementById('ad-banner');
+    const isCollapsed = !banner || banner.classList.contains('collapsed');
+    const isMobile = window.innerWidth <= 768;
+    if (isCollapsed) {
+      btn.style.bottom = isMobile ? 'calc(34px + 0.75rem)' : '1.5rem';
+    } else {
+      const h = banner.offsetHeight || parseInt(getComputedStyle(document.documentElement).getPropertyValue('--ad-banner-h')) || 96;
+      btn.style.bottom = isMobile ? `calc(${h}px + 1rem)` : `calc(${h}px + 1.5rem)`;
+    }
+  }
+
   function syncAdBannerHeight() {
     const banner = document.getElementById('ad-banner');
     if (!banner || banner.classList.contains('collapsed')) return;
     document.documentElement.style.setProperty('--ad-banner-h', banner.offsetHeight + 'px');
+    syncScrollTopPos();
   }
 
   (function () {
@@ -1968,7 +1983,8 @@
       adImg.addEventListener('load', syncAdBannerHeight);
       if (adImg.complete) syncAdBannerHeight();
     }
-    window.addEventListener('resize', syncAdBannerHeight);
+    window.addEventListener('resize', () => { syncAdBannerHeight(); syncScrollTopPos(); });
+    syncScrollTopPos();
   })();
 
   function toggleAdBanner() {
@@ -1979,6 +1995,7 @@
 
     const isCollapsed = banner.classList.contains('collapsed');
     if (!isCollapsed) syncAdBannerHeight();
+    syncScrollTopPos();
     if (toggleText) {
       toggleText.textContent = isCollapsed ? '광고 열기' : '광고 닫기';
     }
