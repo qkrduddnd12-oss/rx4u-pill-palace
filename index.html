@@ -75,7 +75,7 @@
     .logo-text { font-size: 1.25rem; font-weight: 700; }
     nav { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; color: var(--muted-fg); }
     nav a:hover { color: var(--foreground); }
-    @media (max-width: 768px) { nav { display: flex; } }
+    @media (max-width: 768px) { nav a:not(.fav-nav-btn) { display: none; } }
 
     /* ── 버튼 ── */
     .btn {
