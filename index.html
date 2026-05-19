@@ -15,7 +15,7 @@
   <meta name="twitter:image" content="https://rx-for-you.koreacentral.cloudapp.azure.com/web_img6/web_share.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" />
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <style>
     /* ── CSS 변수 ── */
@@ -78,7 +78,10 @@
       flex-shrink: 0;
     }
     .logo-icon svg { color: var(--primary-fg); }
-    .logo-text { font-size: 1.25rem; font-weight: 700; }
+    .logo-text {
+      font-family: "Jua", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 1.45rem; font-weight: 400; letter-spacing: 0.01em;
+    }
     nav { display: flex; align-items: center; gap: 2rem; font-size: 0.875rem; color: var(--muted-fg); }
     nav a:hover { color: var(--foreground); }
     @media (max-width: 768px) { nav a:not(.fav-nav-btn) { display: none; } }
