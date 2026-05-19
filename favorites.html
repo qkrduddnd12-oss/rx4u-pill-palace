@@ -635,7 +635,13 @@
     document.getElementById('modal-precau-text').textContent  = r.precau  || '—';
     document.getElementById('modal-dur-text').textContent     = r.durinf  || '—';
     document.getElementById('modal-doping-text').textContent  = r.doping  || '—';
-    document.getElementById('modal-intact-text').textContent  = r.intact  || '—';
+    const modalIntactCard = document.getElementById('modal-intact-card');
+    if (r.intact) {
+      document.getElementById('modal-intact-text').textContent = r.intact;
+      modalIntactCard.style.display = '';
+    } else {
+      modalIntactCard.style.display = 'none';
+    }
 
     const sameList = r.same_catego_drugs || [];
     const sameCard = document.getElementById('modal-same-card');
@@ -867,7 +873,7 @@
           </div>
 
           <!-- 상호복용 -->
-          <div class="rc-card rc-card-full">
+          <div class="rc-card rc-card-full" id="modal-intact-card">
             <p class="rc-card-title">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>
