@@ -635,6 +635,7 @@
     document.getElementById('modal-precau-text').textContent  = r.precau  || '—';
     document.getElementById('modal-dur-text').textContent     = r.durinf  || '—';
     document.getElementById('modal-doping-text').textContent  = r.doping  || '—';
+    document.getElementById('modal-intact-text').textContent  = r.intact  || '—';
 
     const sameList = r.same_catego_drugs || [];
     const sameCard = document.getElementById('modal-same-card');
@@ -863,6 +864,17 @@
               도핑금지 약물정보
             </p>
             <p class="rc-text" id="modal-doping-text"></p>
+          </div>
+
+          <!-- 상호복용 -->
+          <div class="rc-card rc-card-full">
+            <p class="rc-card-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/>
+              </svg>
+              상호복용
+            </p>
+            <p class="rc-text" id="modal-intact-text"></p>
           </div>
 
           <!-- 동일 카테고리 -->
