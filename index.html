@@ -125,10 +125,13 @@
       font-size: 0.875rem; font-weight: 600;
       box-shadow: var(--shadow-card); margin-bottom: 1.25rem; width: fit-content;
     }
-    .hero-title { font-size: clamp(2.5rem, 6vw, 2.5rem); font-weight: 800; line-height: 1.15; }
+    .hero-title {
+      font-size: clamp(1.875rem, 5vw, 3.25rem);
+      font-weight: 800; line-height: 1.25; letter-spacing: -0.015em;
+    }
     .hero-title-grad {
       background: linear-gradient(to right, var(--primary), oklch(0.78 0.1 300), oklch(0.78 0.1 200));
-      -webkit-background-clip: text; background-clip: text; color: transparent; font-size: clamp(2.5rem, 6vw, 3.3rem)
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .hero-desc { margin-top: 2rem; max-width: 33rem; font-size: 1.125rem; color: var(--muted-fg); line-height: 1.65; word-break: keep-all}
     .hero-btns { margin-top: 2rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
