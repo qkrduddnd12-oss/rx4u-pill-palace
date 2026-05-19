@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>RX4U 알약 이미지 인식 서비스</title>
-  <meta name="description" content="RX4U는 알약 사진 한 장으로 약물 정보를 빠르게 알려주는 AI 알약 인식 서비스입니다." />
-  <meta property="og:title" content="RX4U — 알약 이미지 인식" />
+  <title>이약뭐약 알약 이미지 인식 서비스</title>
+  <meta name="description" content="이약뭐약는 알약 사진 한 장으로 약물 정보를 빠르게 알려주는 AI 알약 인식 서비스입니다." />
+  <meta property="og:title" content="이약뭐약 - 알약 이미지 인식" />
   <meta property="og:description" content="사진으로 알약을 식별하세요. 빠르고 안전하게." />
   <meta property="og:image" content="https://rx-for-you.koreacentral.cloudapp.azure.com/web_img6/web_share.png" />
   <meta property="og:image:width" content="1200" />
@@ -1209,7 +1209,7 @@
             <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
           </svg>
         </div>
-        <span class="logo-text">RX4U</span>
+        <span class="logo-text">이약뭐약</span>
       </div>
       <nav>
         <a href="#scan">알약 분석</a>
@@ -1243,7 +1243,7 @@
           <span class="hero-title-grad">안전한 복약 가이드</span>
         </h1>
         <p class="hero-desc">
-          RX4U는 알약의 특성을 AI로 분석해 사용자의 알약 정보를 제공합니다.
+          이약뭐약은 알약의 특성을 AI로 분석해 사용자의 알약 정보를 제공합니다.
         </p>
         <p class="hero-desc" style="margin-top: 1rem;">
           지식의 장벽으로 인한 오투약 사고를 예방하고, 
@@ -1635,7 +1635,7 @@
 </main>
 
 <footer>
-  <div class="container">© 2026 RX4U · 알약 이미지 인식 서비스</div>
+  <div class="container">© 2026 이약뭐약 · 알약 이미지 인식 서비스</div>
 </footer>
 
 <!-- ════════════════════════════════════════
@@ -2225,8 +2225,8 @@
   /* ════════════════════════════════════════
      즐겨찾기
   ════════════════════════════════════════ */
-  const FAV_KEY     = 'rx4u_favorites';
-  const CONSENT_KEY = 'rx4u_fav_consent';
+  const FAV_KEY     = '이약뭐약_favorites';
+  const CONSENT_KEY = '이약뭐약_fav_consent';
 
   function getFavorites() {
     try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
@@ -2285,7 +2285,7 @@
     url.searchParams.set('drugcd', drugcd);
     const shareUrl = url.toString();
     const shareData = {
-      title: `RX4U — ${drugName || '약품 정보'}`,
+      title: `이약뭐약 - ${drugName || '약품 정보'}`,
       text: `${drugName || '약품'} 정보를 확인해보세요.`,
       url: shareUrl
     };
