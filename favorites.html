@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>즐겨찾기 - 이약뭐약</title>
-  <meta property="og:title" content="이약뭐약 - 알약 이미지 인식" />
+  <title>즐겨찾기 - 이약머약</title>
+  <meta property="og:title" content="이약머약 - 알약 이미지 인식" />
   <meta property="og:description" content="사진으로 알약을 식별하세요. 빠르고 안전하게." />
   <meta property="og:image" content="https://rx-for-you.koreacentral.cloudapp.azure.com/web_img6/web_share.png" />
   <meta property="og:image:width" content="1200" />
@@ -431,7 +431,7 @@
             <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>
           </svg>
         </div>
-        <span class="logo-text">이약뭐약</span>
+        <span class="logo-text">이약머약</span>
       </div>
       <div class="header-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="#ef4444" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -459,11 +459,11 @@
 </main>
 
 <footer>
-  <div class="container">© 2026 이약뭐약 · 알약 이미지 인식 서비스</div>
+  <div class="container">© 2026 이약머약 · 알약 이미지 인식 서비스</div>
 </footer>
 
 <script>
-  const FAV_KEY = '이약뭐약_favorites';
+  const FAV_KEY = '이약머약_favorites';
 
   function getFavorites() {
     try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
@@ -788,7 +788,7 @@
     const url = new URL(window.location.origin);
     url.searchParams.set('drugcd', drugcd);
     const shareUrl = url.toString();
-    const shareData = { title: `이약뭐약 - ${drugName || '약품 정보'}`, text: `${drugName || '약품'} 정보를 확인해보세요.`, url: shareUrl };
+    const shareData = { title: `이약머약 - ${drugName || '약품 정보'}`, text: `${drugName || '약품'} 정보를 확인해보세요.`, url: shareUrl };
     if (navigator.share) {
       try { await navigator.share(shareData); }
       catch (e) { if (e.name !== 'AbortError') copyLink(shareUrl); }
