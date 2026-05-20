@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Pill, Heart, ArrowLeft, Trash2 } from "lucide-react";
-import { PILL_DB, COLOR_SWATCH, getFavorites, saveFavorites } from "@/lib/pill-data";
+import { toast } from "sonner";
+import { PILL_DB, COLOR_SWATCH, getFavorites, saveFavorites, CONSENT_KEY } from "@/lib/pill-data";
 
 export const Route = createFileRoute("/favorites")({
   head: () => ({
@@ -13,7 +14,19 @@ export const Route = createFileRoute("/favorites")({
 function Favorites() {
   const [favorites, setFavorites] = useState<string[]>(getFavorites);
 
+  const notifyConsentOnce = () => {
+    const isFirst = !localStorage.getItem(CONSENT_KEY);
+    if (isFirst) {
+      localStorage.setItem(CONSENT_KEY, "1");
+      toast.info("즐겨찾기는 이 기기의 브라우저 로컬스토리지에 저장됩니다.", {
+        duration: Infinity,
+        closeButton: true,
+      });
+    }
+  };
+
   const toggleFavorite = (name: string) => {
+    notifyConsentOnce();
     setFavorites((prev) => {
       const next = prev.filter((n) => n !== name);
       saveFavorites(next);

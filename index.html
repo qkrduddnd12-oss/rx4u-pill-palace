@@ -471,16 +471,16 @@
 
     /* ── 이용 고지 배너 ── */
     #consent-banner {
-      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+      position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
       width: calc(100% - 3rem); max-width: 36rem;
       background: var(--card); border-radius: 1rem;
       box-shadow: 0 8px 32px -8px oklch(0.3 0.06 280 / 0.35);
       border: 1px solid var(--border); padding: 1rem 1.25rem;
-      display: none; align-items: center; gap: 0.75rem; z-index: 7000;
+      display: none; align-items: center; gap: 0.75rem; z-index: 10000;
     }
-    #consent-banner.show { display: flex; animation: slideInUp 0.3s ease-out; }
-    @keyframes slideInUp {
-      from { opacity: 0; transform: translateX(-50%) translateY(1rem); }
+    #consent-banner.show { display: flex; animation: slideInDown 0.3s ease-out; }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateX(-50%) translateY(-1rem); }
       to   { opacity: 1; transform: translateX(-50%) translateY(0); }
     }
     .consent-icon {

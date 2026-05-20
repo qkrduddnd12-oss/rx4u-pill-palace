@@ -168,6 +168,36 @@
     .toast-success { border-left: 4px solid oklch(0.7 0.15 150); }
     @keyframes slideIn { from { opacity: 0; transform: translateY(-0.5rem); } to { opacity: 1; transform: translateY(0); } }
 
+    /* 즐겨찾기 이용 고지 배너 */
+    #consent-banner {
+      position: fixed; top: 1.5rem; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 3rem); max-width: 36rem;
+      background: var(--card); border-radius: 1rem;
+      box-shadow: 0 8px 32px -8px oklch(0.3 0.06 280 / 0.35);
+      border: 1px solid var(--border); padding: 1rem 1.25rem;
+      display: none; align-items: center; gap: 0.75rem; z-index: 10000;
+    }
+    #consent-banner.show { display: flex; animation: slideInDown 0.3s ease-out; }
+    @keyframes slideInDown {
+      from { opacity: 0; transform: translateX(-50%) translateY(-1rem); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    .consent-icon {
+      width: 2rem; height: 2rem; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 0.5rem; background: oklch(0.95 0.05 10);
+    }
+    .consent-text { flex: 1; }
+    .consent-text strong { font-size: 0.875rem; font-weight: 700; display: block; margin-bottom: 0.2rem; }
+    .consent-text p { font-size: 0.78rem; color: var(--muted-fg); line-height: 1.4; }
+    .consent-close {
+      width: 1.75rem; height: 1.75rem; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 9999px; color: var(--muted-fg); transition: background 0.15s;
+      background: transparent; border: none; cursor: pointer;
+    }
+    .consent-close:hover { background: var(--muted); color: var(--foreground); }
+
     footer {
       border-top: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
       padding: 2rem 0; text-align: center; font-size: 0.875rem; color: var(--muted-fg);
@@ -420,6 +450,27 @@
 
 <div id="toast-container"></div>
 
+<!-- 즐겨찾기 이용 고지 배너 -->
+<div id="consent-banner" role="alert">
+  <div class="consent-icon">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+    </svg>
+  </div>
+  <div class="consent-text">
+    <strong>즐겨찾기 저장 안내</strong>
+    <p>즐겨찾기 목록은 이 기기의 브라우저 저장소(Local storage)에 저장됩니다.
+       <br />
+       브라우저 데이터 삭제 시 초기화될 수 있습니다.
+    </p>
+  </div>
+  <button class="consent-close" onclick="closeConsentBanner()" aria-label="닫기">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+    </svg>
+  </button>
+</div>
+
 <header>
   <div class="container">
     <div class="header-inner">
@@ -467,6 +518,17 @@
 
 <script>
   const FAV_KEY = '이약머약_favorites';
+  const CONSENT_KEY = '이약머약_fav_consent';
+
+  function showConsentBanner() {
+    const banner = document.getElementById('consent-banner');
+    if (banner) banner.classList.add('show');
+  }
+  function closeConsentBanner() {
+    const banner = document.getElementById('consent-banner');
+    if (banner) banner.classList.remove('show');
+    try { localStorage.setItem(CONSENT_KEY, '1'); } catch (e) {}
+  }
 
   function getFavorites() {
     try { return JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); } catch { return []; }
@@ -603,6 +665,7 @@
 
   function toggleFavorite(drugcd, btnEl) {
     if (!drugcd) return;
+    try { if (!localStorage.getItem(CONSENT_KEY)) showConsentBanner(); } catch (e) {}
     const favs = getFavorites();
     const idx  = favs.indexOf(drugcd);
     const added = idx < 0;
